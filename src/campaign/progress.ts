@@ -230,6 +230,8 @@ export function nextMission(s: StoryDef, p: StoryProgress): MissionPlace | null 
 export const completedCount = (s: StoryDef, p: StoryProgress): number => storyMissions(s).filter((x) => missionProgress(p, x.chapterId, x.missionId)?.completed).length;
 export const isStoryComplete = (s: StoryDef, p: StoryProgress): boolean => completedCount(s, p) === storyMissions(s).length;
 export const chapterCompletedCount = (c: CampaignDef, p: StoryProgress): number => c.missions.filter((m) => missionProgress(p, c.id, m.id)?.completed).length;
+/** Chapters of the story that are finished, out of all it has (also those announced but not playable yet: they are not done). */
+export const chaptersDone = (s: StoryDef, p: StoryProgress): { done: number; total: number } => ({ done: playableChapters(s).filter((c) => isChapterComplete(c, p)).length, total: s.chapters.length });
 export const isChapterComplete = (c: CampaignDef, p: StoryProgress): boolean => chapterCompletedCount(c, p) === c.missions.length;
 
 function withMission(p: StoryProgress, chapterId: string, missionId: string, patch: Partial<MissionProgress>): StoryProgress {

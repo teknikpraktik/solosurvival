@@ -10,6 +10,7 @@ import { defaultParams, type MatchParams } from "@/play/config";
 import { openDb } from "@/play/idb";
 import { HELI_APPROACH_LEAD_S, PlaySession, type SoundEvent } from "@/play/session";
 import type { GameEvent } from "@/engine/core/types";
+import { SOUND_RULES } from "@/play/sound-rules";
 
 // The session's sound moments (what the soundscape is told, and when), on real map data with a fake clock. Not field evidence.
 const root = path.join(import.meta.dirname, "..", "..", "..", "public", "data", "v1", "varmland");
@@ -84,6 +85,22 @@ describe("sound moments from the session", () => {
     t.handle([{ type: "zombie_spawned", zombieId: "x" }]);
     t.handle([{ type: "zombie_spawned", zombieId: "y" }]);
     expect(t.of("infected")).toEqual([{ type: "infected", stale: false }, { type: "infected", stale: false }]);
+  }, 60_000);
+
+  it("a new infected is heard first and on the map three seconds later; the ones the match began with are there at once", async () => {
+    const t = await make();
+    await t.begin("mission");
+    const near = () => t.session.getView().match!.zombiesNear.map((z) => z.id);
+    const all = t.session.live!.state.zombies.map((z) => z.id).sort();
+    expect(near().sort()).toEqual(all);
+    const id = [...t.session.getView().match!.zombiesNear].pop()!.id; // the furthest one, as if it had just come
+    t.handle([{ type: "zombie_spawned", zombieId: id }]);
+    expect(t.of("infected")).toHaveLength(1);
+    t.advance(600); // the next view
+    expect(near()).not.toContain(id);
+    expect(t.session.getView().match!.zombieCount).toBe(all.length - 1);
+    t.play(SOUND_RULES.reveal.delayS + 1);
+    expect(near()).toContain(id);
   }, 60_000);
 
   it("checkpoint: for a checkpoint only (home and B are the win, with their own sound)", async () => {

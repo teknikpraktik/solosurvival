@@ -69,7 +69,7 @@ describe("close-range steps after the field test", () => {
   });
 });
 
-describe("close-zombie layer (breathing and steps within 300 m)", () => {
+describe("close-zombie layer (breathing within 300 m)", () => {
   type Hit = { t: number; kind: string; gain: number };
   /** Feeds one distance per second for `secs` s; returns the sounds with their time. `busyS`: how long each take holds its kind. */
   const feed = (p: Prowl, from: number, secs: number, d: number | null, random = () => 0.5, running = true, busyS = 0): Hit[] => {
@@ -84,27 +84,24 @@ describe("close-zombie layer (breathing and steps within 300 m)", () => {
   const gaps = (h: Hit[]) => h.slice(1).map((x, i) => x.t - h[i].t);
   const R = SOUND_RULES.prowl;
 
-  it("nothing beyond 300 m; at the edge a steps passage about every 45 s and breathing about every 50 s, both quiet", () => {
-    expect([R.steps.enterM, R.steps.exitM, R.breath.enterM, R.breath.exitM]).toEqual([300, 330, 300, 330]);
+  it("nothing beyond 300 m; at the edge breathing about every 50 s, quiet; no steps", () => {
+    expect([R.breath.enterM, R.breath.exitM]).toEqual([300, 330]);
+    expect(R).not.toHaveProperty("steps");
     const p = new Prowl();
     expect(feed(p, 0, 60, 320)).toEqual([]);
     const far = feed(p, 60, 600, 295);
-    const steps = of(far, "steps"), breath = of(far, "breath");
+    const breath = of(far, "breath");
     expect(breath[0].t - 60).toBeGreaterThanOrEqual(3);
     expect(breath[0].t - 60).toBeLessThanOrEqual(8);
-    expect(steps[0].t - 60).toBeGreaterThanOrEqual(8);
-    expect(steps[0].t - 60).toBeLessThanOrEqual(14);
-    for (const g of gaps(steps)) { expect(g).toBeGreaterThanOrEqual(35); expect(g).toBeLessThanOrEqual(55); }
     for (const g of gaps(breath)) { expect(g).toBeGreaterThanOrEqual(39); expect(g).toBeLessThanOrEqual(61); }
-    expect(steps[0].gain).toBeLessThan(0.25);
     expect(breath[0].gain).toBeLessThan(0.25);
   });
 
-  it("closer: both more often and louder, and still quiet (breathing stays in the background)", () => {
+  it("closer: more often and louder, and still quiet (breathing stays in the background)", () => {
     const at = (d: number) => feed(new Prowl(), 0, 600, d);
-    for (const k of ["steps", "breath"]) {
+    for (const k of ["breath"] as const) {
       expect(of(at(50), k).length).toBeGreaterThan(of(at(290), k).length * 1.3);
-      expect(of(at(50), k)[1].gain).toBeCloseTo(R[k as "steps" | "breath"].gain[1]);
+      expect(of(at(50), k)[1].gain).toBeCloseTo(R[k].gain[1]);
     }
     expect(R.breath.gain[1]).toBeLessThanOrEqual(0.5);
   });

@@ -189,6 +189,14 @@ try {
   const v2 = await page.evaluate(() => { const m = window.__outbreak.getView().match; return { mode: m.mode, total: m.objectives?.total, any: m.objectives?.anyOrder, home: m.objectives?.progress.hasHome }; });
   check("mission 02 has three supply sites in any order and no way home", v2.mode === "mission" && v2.total === 3 && v2.any === true && v2.home === false, JSON.stringify(v2));
   await shot("c09-supply-run");
+  // A new infected: first the scream, then (3 s later) its marker, swelling into view.
+  const marks = () => page.locator(".zmark").count();
+  const before = await marks();
+  await page.evaluate(() => { const s = window.__outbreak; const far = s.getView().match.zombiesNear.at(-1); s.endMatch([{ type: "zombie_spawned", zombieId: far.id }]); });
+  await gps(4);
+  const hidden = await marks();
+  for (let i = 0; i < 20 && (await page.locator(".zmark.znew").count()) === 0; i++) await gps(1);
+  check("a new infected is heard before its marker appears", before > 1 && hidden === before - 1 && (await marks()) >= before && (await page.locator(".zmark.znew").count()) === 1, `${before} → ${hidden} → ${await marks()}`);
   await jumpToEnd(1);
   await waitDialog("MISSION FAILED");
   await page.waitForTimeout(500);
@@ -287,6 +295,14 @@ try {
     const award = { earnedAt: 1, missions: ids.map((id) => `the-fall/${id}`) };
     localStorage.setItem("outbreak.story.regenesis", JSON.stringify({ v: 2, storyId: "regenesis", difficulty: "hard", started: true, completedAt: 1, chapters: { "the-fall": { missions, completedAt: 1 } }, awards: { easy: award, normal: award } }));
   });
+  await page.goto(BASE + "/campaigns");
+  await page.locator(".campcard .cine-k", { hasText: "1 / 5" }).waitFor({ timeout: 15000 });
+  const story = await page.locator(".campcard").innerText();
+  check("one finished chapter of five: REGENESIS is in progress, not completed", story.includes("IN PROGRESS") && story.includes("1 / 5 CHAPTERS COMPLETED"), story.replace(/\s+/g, " "));
+  await shot("c13c-one-chapter-done");
+  await page.goto(BASE + "/campaigns/regenesis");
+  await page.locator('.chaptercard[data-complete]').waitFor({ timeout: 15000 });
+  check("the story page: 1 / 5 chapters, THE FALL completed", (await page.locator(".camphero .campbar-n").innerText()) === "1 / 5 CHAPTERS COMPLETED" && (await page.locator(".chaptercard").first().locator(".campchip").innerText()) === "COMPLETED");
   await page.goto(BASE + "/campaigns/the-fall");
   await page.locator(".campaward").waitFor({ timeout: 15000 });
   check("the highest award is shown: VETERAN, with LEGEND as the next goal", (await page.locator(".campaward-name").innerText()) === "VETERAN" && (await page.locator(".campaward-sub").innerText()).includes("LEGEND"));

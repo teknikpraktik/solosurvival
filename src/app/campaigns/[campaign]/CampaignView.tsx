@@ -4,8 +4,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { chapterPlace, findCampaign, findMission, storyOfChapter } from "@/campaign";
 import {
-  canPlay, chapterCompletedCount, completedCount, DIFFICULTY_ORDER, highestAward, isChapterComplete, markIntroSeen, missionProgress, missionStatus,
-  nextMission, setDifficulty, storyMissions, type StoryProgress,
+  canPlay, chapterCompletedCount, DIFFICULTY_ORDER, highestAward, isChapterComplete, markIntroSeen, missionProgress, missionStatus,
+  nextMission, setDifficulty, type StoryProgress,
 } from "@/campaign/progress";
 import type { StoryDef } from "@/campaign/stories";
 import { missionParams } from "@/campaign/setup";
@@ -220,8 +220,6 @@ export default function CampaignView({ id }: { id: string }) {
   const complete = isChapterComplete(c, progress);
   const next = nextMission(story, progress);
   const nextDef = next ? findMission({ id: next.chapterId, mission: next.missionId }) : null;
-  const storyDone = completedCount(story, progress);
-  const storyTotal = storyMissions(story).length;
   const award = highestAward(progress);
   const choosing = ready && progress.difficulty === null;
   const goNext = () => {
@@ -261,14 +259,14 @@ export default function CampaignView({ id }: { id: string }) {
 
       {ready && nextDef && (
         <div className="campnext">
-          <span className="campnext-k">{S.storyProgress(story.title, storyDone, storyTotal)}</span>
+          <span className="campnext-k">{S.chapterProgress(c.title, done, c.missions.length)}</span>
           <button type="button" className="btn cta camp-cta big campcontinue" onClick={goNext} aria-label={`${progress.started ? S.continue : S.begin}: ${S.mission(nextDef.mission.id)} ${nextDef.mission.title}`}>
             <b>{progress.started ? S.continue : S.begin}</b>
             <span>{S.mission(nextDef.mission.id)} · {nextDef.mission.title}</span>
           </button>
         </div>
       )}
-      {ready && !next && <p className="campnext-k campnext-done">{S.storyProgress(story.title, storyDone, storyTotal)}{award !== "hard" ? ` · ${S.improveHint}` : ""}</p>}
+      {ready && !next && <p className="campnext-k campnext-done">{S.chapterProgress(c.title, done, c.missions.length)}{award !== "hard" ? ` · ${S.improveHint}` : ""}</p>}
 
       {complete && (
         <section className="epilogue" aria-label={c.epilogue.title}>

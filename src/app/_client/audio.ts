@@ -39,14 +39,14 @@ export const AUDIO = {
   zombieNear: "/audio/zombie-near.mp3",
   revealed: "/audio/position-revealed.mp3",
   checkpoint: "/audio/checkpoint-reached.mp3",
-  /** A new infected: someone attacked, bitten and turning (10–12 s each; the jump scare's old screams are no longer used). */
-  infected: [1, 2, 3, 4].map((n) => `/audio/infected-${n}.mp3`),
+  /** A new infected: someone attacked, bitten and turning (12 s each). Numbers 1 (a man, more groaning than
+   * screaming) and 2 (a woman who sounded surprised) were removed after the player had heard them; their sources are kept. */
+  infected: [3, 4].map((n) => `/audio/infected-${n}.mp3`),
   /** The close-zombie layer (SOUND_RULES.prowl); never the same take twice in a row. */
-  /** Slow dragging passages (six, ≈ 28–30 s) and slow, dry breathing (five, 24–30 s). */
-  prowlSteps: [1, 2, 3, 4, 5, 6].map((n) => `/audio/prowl-steps-${n}.mp3`),
+  /** Slow, dry breathing (five, 24–30 s). The dragging steps are gone since 2026-12-31. */
   prowlBreath: [1, 2, 3, 4, 5].map((n) => `/audio/prowl-breath-${n}.mp3`),
 } as const;
-const PROWL: Record<ProwlKind, readonly string[]> = { steps: AUDIO.prowlSteps, breath: AUDIO.prowlBreath };
+const PROWL: Record<ProwlKind, readonly string[]> = { breath: AUDIO.prowlBreath };
 
 /**
  * The operator's recorded radio lines. The radio effect, static and squelch are in the files (checked: 80–94 % of the energy in
@@ -77,7 +77,7 @@ const COUNT_LINES: readonly VoiceLine[] = Object.values(COUNT_LINE);
 
 /** Every match: decoded while the player sets up the match. */
 export const MATCH_SOUNDS: readonly string[] = [
-  ...AUDIO.infected, ...AUDIO.prowlSteps, ...AUDIO.prowlBreath, AUDIO.captured, AUDIO.safeDoor, AUDIO.zombieNear, AUDIO.revealed, AUDIO.checkpoint,
+  ...AUDIO.infected, ...AUDIO.prowlBreath, AUDIO.captured, AUDIO.safeDoor, AUDIO.zombieNear, AUDIO.revealed, AUDIO.checkpoint,
   VOICE.safehouseOnMap.url, VOICE.checkpointSecured.url, VOICE.getToSafehouse.url, VOICE.insideSafehouse.url, VOICE.keepMoving.url,
   VOICE.checkpointStart.url, VOICE.zombiesApproaching.url, ...COUNT_LINES.map((l) => VOICE[l].url),
 ];
@@ -87,8 +87,8 @@ export const HELI_SOUNDS: readonly string[] = [AUDIO.heliApproach, AUDIO.heliLoo
 /**
  * The mix. The files are levelled (scripts/build-audio.mjs: one-shots ≈ −14 LUFS momentary peak, the waiting helicopter −20 LUFS integrated, true peak ≤ −1 dBTP); these gains place them against each other and under the voice.
  */
-/** `threat`: the close-zombie layer (steps, breathing), lowered under the radio like the music. */
-export const MIX: Record<Bus, number> = { music: 0.32, threat: 1, heli: 0.8, fx: 1, voice: 1 };
+/** `music`: +2.4 dB since 2026-12-31 (0.32 before): it carries the mood, with fewer effects over it. `threat`: the close-zombie layer (breathing), lowered under the radio like the music. */
+export const MIX: Record<Bus, number> = { music: 0.42, threat: 1, heli: 0.8, fx: 1, voice: 1 };
 /** Per sound, on its bus (linear). */
 export const GAIN = {
   heliLoop: 0.7, heliApproach: 0.9, heliSuccess: 1, captured: 1, safeDoor: 1, zombieNear: 0.8, revealed: 0.75, checkpoint: 0.7,
@@ -97,7 +97,7 @@ export const GAIN = {
   // A new infected: someone attacked, bitten and screaming (10–12 s, levelled a little above the other one-shots), placed further off
   // (≈ −4.4 dB): someone out there.
   infected: 0.6,
-  // The close-zombie layer; SOUND_RULES.prowl sets each sound's own level by distance on top (breathing and steps files ≈ −22 LUFS
+  // The close-zombie layer; SOUND_RULES.prowl sets each sound's own level by distance on top (breathing files ≈ −22 LUFS
   // integrated; it is a presence, not an alarm).
   prowl: 0.8,
   // Campaign: the soft chime that says "a radio message came in" while a line has no recording yet.
@@ -275,11 +275,11 @@ export class MatchAudio {
   private lastRoarS = -Infinity;
   private infectedVariant: number | null = null;
   private readonly prowl = new Prowl();
-  private prowlVariant: Record<ProwlKind, number | null> = { steps: null, breath: null };
+  private prowlVariant: Record<ProwlKind, number | null> = { breath: null };
   /** The take of each kind that may still be playing (one of each at a time). */
-  private prowlVoice: Record<ProwlKind, Voice | null> = { steps: null, breath: null };
+  private prowlVoice: Record<ProwlKind, Voice | null> = { breath: null };
   /** A take asked for and still loading (so a second one is not asked for meanwhile). */
-  private prowlPending: Record<ProwlKind, boolean> = { steps: false, breath: false };
+  private prowlPending: Record<ProwlKind, boolean> = { breath: false };
   /** The layer's sounds that may still play (stopped with the match's loops: quit, the end, the app hidden). */
   private readonly prowlVoices = new Set<Voice>();
   /** The last distance step said (spoken countdown 50…10 m). */
@@ -320,7 +320,7 @@ export class MatchAudio {
     const warn = this.approaching.update(t, i.nearestM, i.activity, run);
     if (roar) { this.lastRoarS = t; void this.s.play(AUDIO.zombieNear, "fx", GAIN.zombieNear); }
     else if (warn) void this.radio.say("zombiesApproaching", { urgent: true });
-    // Within 300 m long takes of slow breathing and long passages of dragging steps (SOUND_RULES.prowl): one of each at a time, never
+    // Within 300 m long takes of slow breathing (SOUND_RULES.prowl): one at a time, never
     // starting on top of the roar.
     const held = (k: ProwlKind) => !!this.prowlVoice[k]?.playing || this.prowlPending[k] || t - this.lastRoarS < SOUND_RULES.prowl.afterRoarS;
     for (const p of this.prowl.update(t, i.nearestM, run, this.random, held)) {
@@ -339,8 +339,8 @@ export class MatchAudio {
       });
     }
     // The sound goes away with the zombie: out of a kind's range, its take still playing fades out. Paused or over: the whole layer does.
-    if (!run && this.prowlVoices.size) { for (const v of this.prowlVoices) v.stop(SOUND_RULES.prowl.fadeOutS); this.prowlVoices.clear(); this.prowlVoice = { steps: null, breath: null }; }
-    else for (const k of ["steps", "breath"] as const) {
+    if (!run && this.prowlVoices.size) { for (const v of this.prowlVoices) v.stop(SOUND_RULES.prowl.fadeOutS); this.prowlVoices.clear(); this.prowlVoice = { breath: null }; }
+    else for (const k of ["breath"] as const) {
       const v = this.prowlVoice[k];
       if (v && !this.prowl.inside(k)) { v.stop(SOUND_RULES.prowl.fadeOutS); this.prowlVoices.delete(v); this.prowlVoice[k] = null; }
     }
@@ -515,7 +515,7 @@ export class MatchAudio {
     this.approach = null;
     for (const v of this.prowlVoices) v.stop(fadeS);
     this.prowlVoices.clear();
-    this.prowlVoice = { steps: null, breath: null };
+    this.prowlVoice = { breath: null };
   }
 
   /** A match begins (after START, not on the setup step): the opening line for its mode. */
@@ -544,8 +544,8 @@ export class MatchAudio {
     this.lastRoarS = -Infinity;
     this.prowl.reset();
     this.prowlLog.length = 0;
-    this.prowlVariant = { steps: null, breath: null };
-    this.prowlPending = { steps: false, breath: false };
+    this.prowlVariant = { breath: null };
+    this.prowlPending = { breath: false };
     this.matchId = i.id;
     this.done = false;
     this.endedWith = null;
@@ -629,9 +629,10 @@ export function soundscape(): Soundscape {
  *   the two Fragile Three-Note Motifs), never the one just heard.
  * - Match start: if the full theme is still playing (it opens the app), it plays on to its end. Otherwise the short theme or the
  *   Three-Note Motif (which builds from near silence), crossfaded from the menu.
- * - Mid-match: a pass after each silence of 1–2.5 minutes for as long as the match lasts, drawn at random from the theme's two shorter
- *   versions and the darker pieces (Frostborne Silence 1, the Three-Note Motif, Stairwell Silence, Untitled 1, The Missing Footstep). After the field test the threat pulse is gone and the
- *   music is the match's backdrop instead (before: at most two passes, 4–9 minutes apart). Dirty Riff was removed (too bright and upbeat).
+ * - Mid-match: music nearly all the time (since 2026-12-31), a new pass after only 8–25 s of silence (before: 1–2.5 min), drawn at random
+ *   from the theme's two shorter versions, Frostborne Silence 1, the Three-Note Motif, the two Fragile Motifs, Stairwell Silence and
+ *   Untitled 1. The Missing Footstep, a 12 s cue, would come back too often this way and is no longer used in a match. Dirty Riff was
+ *   removed (too bright and upbeat).
  * - The helicopter has landed (Survival, FINAL EXTRACTION): Relentless Groove at once, for the run to it.
  * - Over: the full theme after a win, Final Silence after a lost match (caught, out of time), each after the ending's own sounds.
  */
@@ -656,9 +657,9 @@ export const MUSIC_PLAYLIST: MusicSource = {
   fadeOutS: 2.5,
   endFadeS: 2.5,
   // During a match: the silence before each pass in mid-match.
-  gapS: [60, 150],
+  gapS: [8, 25],
   menu: [0, 1, 2, 3, 4, 5],
-  match: { start: [2, 6], keep: [0], mid: [1, 2, 3, 6, 7, 8, 9], midPasses: Infinity, end: 0, lost: 11, moments: { extraction: 10 } },
+  match: { start: [2, 6], keep: [0], mid: [1, 2, 3, 4, 5, 6, 7, 8], midPasses: Infinity, end: 0, lost: 11, moments: { extraction: 10 } },
 };
 /** Every music file (fetched before a match, so the match's pieces play offline too). */
 export const MUSIC_URLS: readonly string[] = MUSIC_TRACKS.map((t) => t.url);

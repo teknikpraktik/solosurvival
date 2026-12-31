@@ -414,12 +414,13 @@ export default function GameMap(props: GameMapProps) {
     if (!map || !a) return;
     const frames = a.frames();
     const live = new Set<string>();
+    const underWay = zMarkers.current.size > 0; // not the first zombies of the match
     for (const f of frames) {
       live.add(f.id);
       let z = zMarkers.current.get(f.id);
       if (!z) {
         const el = document.createElement("div");
-        el.className = "zmark";
+        el.className = underWay ? "zmark znew" : "zmark"; // a new infected swells into view (globals.css)
         el.style.zIndex = "3";
         el.innerHTML = `${propsRef.current.enemySvg?.(f.id) ?? zombieFaceHtml(f.id)}<span class="zdir">${ZOMBIE_DIR_SVG}</span><span class="zlabel"></span>`;
         z = { m: new Marker({ element: el, rotationAlignment: "viewport", pitchAlignment: "viewport" }).setLngLat([f.lon, f.lat]).addTo(map), el, dir: el.querySelector(".zdir") as HTMLElement, label: el.querySelector(".zlabel") as HTMLElement, lat: f.lat, lon: f.lon, text: "", chasing: f.chasing };

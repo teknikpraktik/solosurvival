@@ -21,11 +21,11 @@ Källfiler, nivåer och storlekar: [`assets/audio/README.md`](../assets/audio/RE
 
 | Ljud | Spelhändelse (kod) | Regel |
 | --- | --- | --- |
-| theme-frostborne (hela, 209 s), -fade (155 s), -short (138 s) och soundtracket `music-*.mp3` (nio stycken) | Hela appen utom `/field` och `/dev` | Alla nivåanpassas mot temat (≈ −16,3 LUFS) med `gain` i `MUSIC_TRACKS`, högst +4 dB. Samma plan gäller Free Play och alla kampanjuppdrag (`MUSIC_PLAYLIST`, `src/app/_client/audio.ts`). **Meny:** hela temat öppnar appen; därefter korstonade pass ur de lugna styckena (temats tre versioner, Frostborne Silence 1, The Fragile Three-Note Motif och dess version 1), aldrig samma två gånger i rad. **Matchstart:** spelar hela temat fortfarande får det spela klart (`keep` i planen); annars korta temat eller Three-Note Motif. **Mitt i matchen** (ändrat efter fälttestet): ett pass efter varje tystnad på 1–2,5 minuter, så länge matchen pågår, slumpat ur temats två kortare versioner (-fade och -short) och de mörkare styckena Frostborne Silence 1, Three-Note Motif, Stairwell Silence, Untitled 1 och The Missing Footstep. Musiken har ersatt hotpulsen som matchens ljudbakgrund (förut: högst två pass med 4–9 minuters tystnad). Dirty Riff är borttagen, eftersom den upplevdes som för glad och uptempo; källfilen ligger kvar i `assets/audio/source/`. **Helikoptern har landat** (Survival, FINAL EXTRACTION): Relentless Groove direkt, korstonad. **Efter matchen**, när slutets egna ljud är klara: hela temat efter vinst (under debriefen), Final Silence efter förlust (fångad eller tiden slut; korstonas in om musik redan spelar). **Nedladdning:** menyns stycken hämtas när appen öppnas; resten hämtas på NEW GAME och i ett uppdrags briefing, så att de finns offline under matchen. |
+| theme-frostborne (hela, 209 s), -fade (155 s), -short (138 s) och soundtracket `music-*.mp3` (nio stycken) | Hela appen utom `/field` och `/dev` | Alla nivåanpassas mot temat (≈ −16,3 LUFS) med `gain` i `MUSIC_TRACKS`, högst +4 dB. Samma plan gäller Free Play och alla kampanjuppdrag (`MUSIC_PLAYLIST`, `src/app/_client/audio.ts`). **Meny:** hela temat öppnar appen; därefter korstonade pass ur de lugna styckena (temats tre versioner, Frostborne Silence 1, The Fragile Three-Note Motif och dess version 1), aldrig samma två gånger i rad. **Matchstart:** spelar hela temat fortfarande får det spela klart (`keep` i planen); annars korta temat eller Three-Note Motif. **Mitt i matchen** (ändrat 2026-12-31): musik nästan hela tiden, ett nytt pass efter bara 8–25 s tystnad (förut 1–2,5 minuter), slumpat ur temats två kortare versioner (-fade och -short), Frostborne Silence 1, Three-Note Motif, de två Fragile Motif, Stairwell Silence och Untitled 1. The Missing Footstep (12 s) används inte längre under match, den skulle återkomma för ofta. Dirty Riff är borttagen, eftersom den upplevdes som för glad och uptempo; källfilen ligger kvar i `assets/audio/source/`. **Helikoptern har landat** (Survival, FINAL EXTRACTION): Relentless Groove direkt, korstonad. **Efter matchen**, när slutets egna ljud är klara: hela temat efter vinst (under debriefen), Final Silence efter förlust (fångad eller tiden slut; korstonas in om musik redan spelar). **Nedladdning:** menyns stycken hämtas när appen öppnas; resten hämtas på NEW GAME och i ett uppdrags briefing, så att de finns offline under matchen. |
 | (threat-pulse-1…14) | – | Borttagen efter fälttestet: musiken spelas oftare i stället. Källfilerna finns kvar i `assets/audio/source/`. |
-| prowl-breath-1…5 (24–30 s), prowl-steps-1…6 (≈ 28–30 s) | Under match: närmaste zombie inom 300 m | Närlagret på bussen `threat`: långsam, torr andning i bakgrunden och långa passager med hasande steg, en av varje i taget. Se avsnittet Närlager. |
-| zombie-near ("ROAR", gläfsande zombies) | Närmaste zombie inom **100 m**, för både gång och cykel (ut igen bortom 130 m) | En gång per närmande, 45 s cooldown, högst 8 per match. Följer bara närmaste avståndet, så många zombier ger ett ljud. Flyttat efter fälttestet; förut 100 m till fots och 200 m på cykel. |
-| infected-1…4 ("ny smittad", 10–12 s) | `zombie_spawned` under matchen (inte zombierna matchen börjar med): någon har just blivit biten | En hel attack på avstånd: kamp, bett, ett långt skrik som övergår i ett omänskligt läte. Aldrig samma variant två gånger i rad, på nivå 0,6 (≈ −4,4 dB). Högst var 20:e sekund. Händelser från bakgrunden ger inget ljud. Genererade med ElevenLabs (`scripts/prowl-generate.ts`); de gamla skriken `jump-scare-1…3` används inte längre (källfilerna finns kvar). |
+| prowl-breath-1…5 (24–30 s) | Under match: närmaste zombie inom 300 m | Närlagret på bussen `threat`: långsam, torr andning i bakgrunden, en tagning i taget. Stegen (`prowl-steps-1…6`) är borttagna. Se avsnittet Närlager. |
+| zombie-near ("ROAR", gläfsande zombies) | Närmaste zombie inom **100 m**, för både gång och cykel (ut igen bortom 130 m) | En gång per närmande, 90 s cooldown, högst 8 per match. Följer bara närmaste avståndet, så många zombier ger ett ljud. Flyttat efter fälttestet; förut 100 m till fots och 200 m på cykel. |
+| infected-3 och -4 ("ny smittad", 12 s) | `zombie_spawned` under matchen (inte zombierna matchen börjar med): någon har just blivit biten | En hel attack på avstånd: kamp, bett, ett långt skrik som övergår i ett omänskligt läte. Skriket kommer först; markören visas 3 s senare och växer fram (`SOUND_RULES.reveal`). Aldrig samma variant två gånger i rad, på nivå 0,6 (≈ −4,4 dB). Högst var 20:e sekund. Händelser från bakgrunden ger inget ljud. Genererade med ElevenLabs (`scripts/prowl-generate.ts`); de gamla skriken `jump-scare-1…3` används inte längre (källfilerna finns kvar). |
 | zombies-approaching ("Zombies approaching!", inspelad röst) | Närmaste zombie inom **200 m**, för både gång och cykel (ut igen bortom 260 m) | En gång per närmande, 45 s cooldown, högst 8 per match. Spelas på röstkanalen som brådskande, precis som nedräkningen. Om zombien dyker upp direkt inom 100 m hörs bara gläfsandet. |
 | position-revealed | Första `zombie_detected` i matchen (jakten börjar, zombierna har positionen) och `off_network: exposed` ("Zombies have found you") | 60 s cooldown. Väntar tills operatörens röst ("Game on") har talat klart, högst 4 s. Det periodiska `reveal`-eventet används inte: med magnetjakt vet zombierna redan var spelaren är, så det vore ett ljud utan innebörd (V2.2-ANALYS 5). |
 | checkpoint-reached | `objective_reached` för ett mål av typen checkpoint | En gång per nådd checkpoint. Hem och B räknas inte, de ger vinstljudet. Den befintliga rösten "Checkpoint" följer efter 1 s. |
@@ -43,7 +43,7 @@ Bilder och ljud utgår från samma händelse. Inget ljud väntar på att en bild
 
 De gamla genererade ljuden (`captured-scream`, `jump-scream`, `sprint-shriek`, `tension`, `checkpoint`, `zombie-near` i WAV) och `scripts/make-audio.mjs` är borttagna. Det har följande konsekvenser:
 
-- **Jump scare** (den slumpade skrämbilden) är tyst sedan fälttestet: bara bilden och vibrationen. Dess tre skrik (`jump-scare-1…3`) hördes ett tag när en ny smittad kom in; sedan fälttest 3 är det i stället fyra längre attacker (`infected-1…4`). **Zombiespurt** ger zombievrålet (`zombie-near`, inte inom 8 s efter ett vrål), och **smittkontakt** varningsljudet `position-revealed` (högst var 10:e sekund) – de två saknar ännu egna ljudfiler.
+- **Jump scare** (den slumpade skrämbilden) är tyst sedan fälttestet: bara bilden och vibrationen. Dess tre skrik (`jump-scare-1…3`) hördes ett tag när en ny smittad kom in; sedan fälttest 3 är det i stället fyra längre attacker (`infected-1…4`). **Zombiespurt** ger zombievrålet (`zombie-near`, inte inom 45 s efter ett vrål), och **smittkontakt** varningsljudet `position-revealed` (högst var 30:e sekund) – de två saknar ännu egna ljudfiler.
 - **Zombiespurt** hade ett skrik. Nu finns bara vibrationen (ingen röst).
 - **"tension"** vid inzoomningen ersätts av zombie-near vid samma gränser.
 - Det gamla närhetsljudet (en gång per match vid 500/1 000 m) är nu bara vibration. 500 m är inte "nära håll".
@@ -97,12 +97,21 @@ Radiobruset upplevdes för högt. Två ändringar:
 - **Brusdämpning i filerna:** varsam nedåtexpansion vid bygget (`VOICE_GATE` i `scripts/build-audio.mjs`). Brus långt under talet sänks 2:1, högst 9 dB. Uppmätt: talet är oförändrat (±0,0 dB), och bruset mellan orden har sänkts 4–9 dB i sex filer. I keep-moving och get-to-helicopter ligger bruset nära talets nivå, så där blev sänkningen bara 0,6–1,2 dB.
 - **Lägre nivå i mixen:** alla repliker ligger 2,5 dB lägre (röstnivå 0,75).
 
-## Närlager: andning och steg (inom 300 m)
+## Närlager: andning (inom 300 m)
 
 Ersätter hotpulsen med enstaka ljud i stället för en matta. Regeln är `SOUND_RULES.prowl` och `Prowl` i `src/play/sound-rules.ts`;
 `MatchAudio` spelar dem på bussen `threat` (sänks under radiorösterna som musiken, följer reglaget Effects).
 
-**Efter fälttest 4 (2026-11-27):** andningen lät som att zombierna kräktes (blöta, gurglande, rosslande tagningar); mer steg i längre
+**Efter hela kapitel 1 (2026-12-31):** mer stämningsfull musik, färre upprepade ljud, andningen kvar.
+
+- **Stegen är borttagna** (`prowl-steps-1…6`). Andningen är oförändrad.
+- **Två skrik är borttagna:** `infected-1` (en man som stönar mer än han skriker) och `infected-2` (en kvinna som låter överraskad; den
+  beställdes också som "a sharp cry of surprise"). Kvar är 3 och 4. Mannen är utpekad med ljudklassificering, inte genom lyssning:
+  `infected-1` klassades tydligast som stön (0,82, mot 0,64 och 0,57 för 3 och 4). Källfilerna finns kvar.
+- **Musiken** bär stämningen: kortare tystnad, +2,4 dB, fler lugna stycken (se tabellen Händelser).
+- **Vrålet och kontaktvarningen** kommer mer sällan. Nedräkningen och "Zombies approaching!" är oförändrade, de är spelinformation.
+
+**Efter fälttest 4 (2026-11-27, stegen ersatta av ovan):** andningen lät som att zombierna kräktes (blöta, gurglande, rosslande tagningar); mer steg i längre
 sekvenser önskades. Nu:
 
 - **Andning:** fem nya tagningar på 24–30 s, långsam och torr ("no gurgling, no retching, no wet sounds"), en i taget inom 300 m.
@@ -149,8 +158,8 @@ Hotpulsen (skurar inom 300 m till fots och 600 m på cykel) togs bort efter fäl
 
 | Buss | Nivå | Duckas under tal |
 | --- | --- | --- |
-| music | 0,32 | ja |
-| threat | 1,0 (närlagret: steg och andning) | ja |
+| music | 0,42 | ja |
+| threat | 1,0 (närlagret: andning) | ja |
 | heli | 0,80 | ja |
 | fx (händelser, radio) | 1,0 | nej |
 
@@ -202,6 +211,6 @@ ger ersättning, avstängt ljud, bakgrund, duckning släpps), `sound-events.test
 6. Att ingen kvarhängande duckning ligger kvar efter en avbruten replik.
 7. Positionsljudet vid matchstart: känns det motiverat, eller är det ett ljud för mycket direkt efter startrepliken?
 8. Dörrsmällen är limiterad och ändå ≈ 5 dB svagare än de andra händelseljuden. Är den tillräckligt tydlig?
-9. Musiken mitt i matchen: är 1–2,5 minuters tystnad mellan passen lagom, eller blir det för mycket musik?
+9. Musiken mitt i matchen: är nästan ständig musik på nivå 0,42 rätt, eller täcker den andningen?
 10. Radiorepliker: nivån mot musik och helikopter; att transkriptionen stämmer. Talet börjar 1,6–3,9 s in i filerna efter brus och knaster, så "You're inside" kommer cirka 4 s efter dörrsmällen. Är det rätt tempo?
 11. Survival-vinsten: "Lifting off" spelas samtidigt med helikopterns lyftljud. Hörs rösten tydligt?
