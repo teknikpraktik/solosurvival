@@ -13,6 +13,10 @@
  * raises her voice when the player is about to be caught. RAVEN TWO (the helicopter crew) is clipped aviation radio. A line is also shown
  * as text while the player is moving, so it must be readable at a glance.
  *
+ * Who says what between two missions, so nothing is told twice: the last RADIO line is the moment itself and the operator's news; SUCCESS
+ * is what the player finds after it, and never repeats that line; the next INTRO is the new situation, later in time, understandable on its
+ * own for a player who comes back another day; the first radio line of the match gives the practical start, not the background again.
+ *
  * Voice files: one per beat, /campaign/the-fall/voice/<beat id>.mp3 (see docs/CAMPAIGN-THE-FALL.md). Ids are permanent.
  */
 import type { CampaignDef, MissionDef } from "./types";
@@ -43,7 +47,7 @@ const firstContact: MissionDef = {
   objective: "Stay on the move and away from the infected for 15 minutes, until the survivors can let you in.",
   hud: "Survive",
   ending: "plain",
-  success: "The cellar door opens and you are pulled inside. Eleven strangers, hiding in the dark. Two of them are sick, and the medicine is gone. At first light, Watchtower has a job for you.",
+  success: "The door is barred behind you. Eleven strangers, sitting in the dark. Two of them are sick, and the medicine is gone. No one sleeps.",
   beats: [
     { id: "tf-m01-start", speaker: "watchtower", trigger: { on: "start" }, fallbackVoice: "keepMoving",
       text: "Any station, this is Watchtower. If you can hear me: stay outside, keep moving, and do not approach anyone." },
@@ -83,18 +87,18 @@ const supplyRun: MissionDef = {
   image: `${IMG}/mission-02.jpg`,
   imagePosition: "45% 66%",
   intro: [
-    "Morning. You spent the night in the cellar with eleven strangers.",
-    "Two of them will not last the day without medicine. Watchtower has found three places near you where supplies were left behind.",
+    "Morning in the cellar. The two who are sick have grown worse. They will not last the day.",
+    "Overnight, Watchtower has found three places near you where supplies were left behind.",
     "You are the only one who can still move.",
   ],
   objective: "Reach the three supply sites, in any order. Plan your way around the infected.",
   hud: "Supplies",
   goalReached: "Supplies collected",
   ending: "plain",
-  success: "The supplies are in. The group can hold out, but the evacuation routes are closing.",
+  success: "The medicine works. By midday the fever is breaking, and for a moment the cellar is almost calm. Then, out on the evacuation road, the engines stop.",
   beats: [
     { id: "tf-m02-start", speaker: "watchtower", trigger: { on: "start" }, fallbackVoice: "checkpointStart",
-      text: "Morning, Runner Seven. The cellar needs medicine. Three supply sites on your map, any order. Look where the infected are before you choose." },
+      text: "Runner Seven, this is Watchtower. The sites are on your map. Look where the infected are before you choose the first one." },
     { id: "tf-m02-plan", speaker: "watchtower", trigger: { on: "time", atS: 75 },
       text: "The short way is not always the safe way. Go around them if you have to." },
     { id: "tf-m02-first", speaker: "watchtower", trigger: { on: "objective", which: "first" },
@@ -137,7 +141,7 @@ const noWayBack: MissionDef = {
   objective: "Reach the safe zone before it is sealed. Some infected will try to cut you off: change your route to fool them.",
   hud: "Safe zone",
   ending: "safehouse",
-  success: "You are inside the Waystation. But the evacuation force has gone silent.",
+  success: "Inside the Waystation, people sit along the walls with their bags packed, waiting to be taken out of here. No one has told them yet.",
   beats: [
     { id: "tf-m03-start", speaker: "watchtower", trigger: { on: "start" }, fallbackVoice: "safehouseOnMap",
       text: "Runner Seven, the east road is gone. New safe zone on your map. Get there before they seal it." },
@@ -184,15 +188,15 @@ const lastSignal: MissionDef = {
   image: `${IMG}/mission-04.jpg`,
   imagePosition: "60% 20%",
   intro: [
-    "No one has heard from the evacuation force in six hours.",
-    "An old relay network still has power. Three sites. Each has to be brought on the air by hand.",
+    "Six hours. Still nothing from the evacuation force.",
+    "The old relay network has power, but each of its three sites has to be brought on the air by hand.",
     "A signal that strong will be heard by everything out there.",
   ],
   objective: "Reach each relay site and stay inside its zone while the signal is established. Leaving the zone only pauses it.",
   hud: "Relay",
   goalReached: "Relay live",
   ending: "plain",
-  success: "The signal is out. A helicopter is coming, if you can stay alive until it lands.",
+  success: "For the first time since this began, someone is coming for you. But they were not the only ones who heard the signal.",
   beats: [
     { id: "tf-m04-start", speaker: "watchtower", trigger: { on: "start" }, fallbackVoice: "checkpointStart",
       text: "Three relay sites on your map, in order. At each one, stay inside the zone while I push the signal out. If it gets too close, leave. The signal will wait for you." },
@@ -238,14 +242,14 @@ const finalExtraction: MissionDef = {
   image: `${IMG}/mission-05.jpg`,
   imagePosition: "55% 34%",
   intro: [
-    "Raven Two is in the air. Twenty-two minutes out.",
-    "The district is being overrun. Every street has them now.",
-    "One aircraft. One pickup. They will not wait.",
+    "They are coming in from every side. No street is clear now.",
+    "Somewhere beyond the fires, a helicopter is on its way to you.",
+    "It will land once. It will not come back.",
   ],
   objective: "Stay alive until the helicopter lands, then reach the landing zone before it has to leave.",
   hud: "Extraction",
   ending: "heli",
-  success: "You are aboard. Raven Two is lifting off.",
+  success: "The ground falls away beneath you.",
   beats: [
     { id: "tf-m05-start", speaker: "watchtower", trigger: { on: "start" }, fallbackVoice: "keepMoving",
       text: "Runner Seven, Raven Two is airborne. Twenty-two minutes. The whole district is turning. Stay alive until they land." },

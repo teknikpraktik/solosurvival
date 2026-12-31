@@ -17,6 +17,8 @@ class Narrator {
   private state: NarratorState = IDLE;
   private voice: Voice | null = null;
   private token = 0;
+  /** What has been read without being asked for ("occasion": one won match's debrief, one mission's briefing), since the app was opened. */
+  private readonly told = new Set<string>();
   private readonly listeners = new Set<() => void>();
 
   get = (): NarratorState => this.state;
@@ -53,6 +55,15 @@ class Narrator {
     s.setDuck(DUCK_KEY, true, ((buf?.duration ?? 30) + 3) * 1000);
     this.set({ id, status: "playing" });
     return "played";
+  }
+
+  /**
+   * Reads `id` by itself, once per occasion: coming back to a screen (from SHOW MATCH, from the overview, RETRY) does not read it again.
+   * Only a read that was actually heard to begin counts, so one held back by the browser or the sound switch is not lost.
+   */
+  async playOnce(campaignId: string, id: string, occasion: string): Promise<void> {
+    if (this.told.has(occasion)) return;
+    if ((await this.play(campaignId, id)) === "played") this.told.add(occasion);
   }
 
   /** Stops the read (a short fade), if any. */

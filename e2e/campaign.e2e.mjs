@@ -156,9 +156,17 @@ try {
   const p1 = await progress();
   check("winning mission 01 is saved on EASY and unlocks mission 02", mp(p1, "01").completed === true && mp(p1, "01").bestDifficulty === "easy" && mp(p1, "02").completed === false);
   check("result in story order: the radio's last line, then what happens after it", (await page.locator(".radiolog + .outcome").count()) === 1
-    && (await page.locator(".outcome").innerText()).includes("The cellar door opens") && (await page.locator(".radiolog").innerText()).includes("opening the cellar door"));
+    && (await page.locator(".outcome").innerText()).includes("The door is barred behind you") && (await page.locator(".radiolog").innerText()).includes("opening the cellar door"));
   await page.locator('.modal .narrate[data-state="playing"]').waitFor({ timeout: 15000 }).catch(() => undefined);
   check("the narrator reads what the win achieved", (await page.locator('.narrate[data-state="playing"]').count()) === 1 && [200, 206].includes(voices.get("tf-m01-debrief")), `status ${voices.get("tf-m01-debrief")}`);
+  // Looking at the match and coming back: the result is there, but it is not read a second time.
+  await page.getByRole("link", { name: "SHOW MATCH" }).click();
+  await page.waitForURL("**/recap?**");
+  await page.locator(".recapbar").waitFor({ timeout: 15000 });
+  await page.locator('main.recap a[href="/play"]').first().click();
+  await waitDialog("MISSION COMPLETE");
+  await page.waitForTimeout(2500);
+  check("back from SHOW MATCH the debrief is not read again, but can be listened to", (await page.locator('.modal .narrate[data-state="idle"]').count()) === 1 && (await page.getByRole("button", { name: "LISTEN" }).count()) === 1);
   check("result offers the next mission and the campaign", (await page.getByRole("link", { name: "NEXT: THE SUPPLY RUN" }).count()) === 1 && (await page.getByRole("link", { name: "BACK TO CAMPAIGN" }).count()) === 1);
 
   // --- Mission 02: checkpoints in any order, fail, retry ---
@@ -174,6 +182,8 @@ try {
   check("the overview shows mission 01 won on EASY", (await page.locator('.missioncard[data-status="completed"] .campchip').first().innerText()).includes("EASY"));
   await page.locator(".campcontinue").click();
   await page.locator(".brief").first().waitFor();
+  await page.waitForTimeout(1500);
+  check("a briefing opened again is not read again", (await page.locator('.narrate[data-state="idle"]').count()) === 1);
   await startMission();
   await page.waitForTimeout(800);
   const v2 = await page.evaluate(() => { const m = window.__outbreak.getView().match; return { mode: m.mode, total: m.objectives?.total, any: m.objectives?.anyOrder, home: m.objectives?.progress.hasHome }; });
@@ -273,7 +283,7 @@ try {
   await page.evaluate(() => {
     localStorage.removeItem("outbreak.campaign.the-fall");
     const ids = ["01", "02", "03", "04", "05"];
-    const missions = Object.fromEntries(ids.map((id) => [id, { completed: true, completedAt: 1, attempts: 1, failures: 0, introSeen: true, bestTimeS: 900, bestDifficulty: id === "05" ? "normal" : "hard", bestDifficultyAt: 1 }]));
+    const missions = Object.fromEntries(ids.map((id) => [id, { completed: true, completedAt: 1, attempts: 1, failures: 0, introSeen: true, bestTimeS: 900, bestDifficulty: id === "05" ? "normal" : id === "04" ? "easy" : "hard", bestDifficultyAt: 1 }]));
     const award = { earnedAt: 1, missions: ids.map((id) => `the-fall/${id}`) };
     localStorage.setItem("outbreak.story.regenesis", JSON.stringify({ v: 2, storyId: "regenesis", difficulty: "hard", started: true, completedAt: 1, chapters: { "the-fall": { missions, completedAt: 1 } }, awards: { easy: award, normal: award } }));
   });
@@ -282,7 +292,10 @@ try {
   check("the highest award is shown: VETERAN, with LEGEND as the next goal", (await page.locator(".campaward-name").innerText()) === "VETERAN" && (await page.locator(".campaward-sub").innerText()).includes("LEGEND"));
   check("a finished story has no CONTINUE, and every mission can be replayed", (await page.locator(".campcontinue").count()) === 0 && (await statuses()).every((x) => x === "completed"));
   check("overview with award fits the phone", await fits());
+  const chip = await page.locator(".missioncard .campchip").evaluateAll((els) => els.map((e) => ({ t: e.textContent, c: getComputedStyle(e).color, b: getComputedStyle(e).backgroundColor })));
+  check("EASY, NORMAL and HARD each have their own colour on the mission cards", /HARD/.test(chip[0].t) && /EASY/.test(chip[3].t) && /NORMAL/.test(chip[4].t) && new Set([0, 3, 4].map((i) => chip[i].c)).size === 3 && new Set([0, 3, 4].map((i) => chip[i].b)).size === 3, JSON.stringify(chip.slice(2)));
   await shot("c14-award");
+  await page.locator(".missionlist").screenshot({ path: `${OUT}/c14b-levels.png` });
 
   // --- Free Play is where New game was ---
   await page.goto(BASE + "/");

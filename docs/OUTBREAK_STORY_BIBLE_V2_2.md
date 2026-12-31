@@ -1,5 +1,5 @@
 # OUTBREAK: REGENESIS
-## Story Bible v2.4
+## Story Bible v2.5
 
 **Spel:** OUTBREAK: SOLO SURVIVAL. Detta dokument beskriver spelets första story, **REGENESIS**.
 **Format:** GPS-baserad överlevnadsthriller, en story i fem kapitel med fem uppdrag vardera (25 uppdrag)
@@ -13,7 +13,7 @@
 
 | | |
 |---|---|
-| Version | 2.4 (2026-11-18). Filnamnet `OUTBREAK_STORY_BIBLE_V2_2.md` behålls så att länkar från kod och dokument fortsätter att fungera. |
+| Version | 2.5 (2026-12-31). Filnamnet `OUTBREAK_STORY_BIBLE_V2_2.md` behålls så att länkar från kod och dokument fortsätter att fungera. |
 | Titel | OUTBREAK: REGENESIS. Hette OUTBREAK: THE ACCELERATION till och med v2.2 (avsnitt 23). |
 | Ersätter | v2.2 (samma fil, se git-historiken och avsnitt 23). Story Bible v2.0 (filnamn `OUTBREAK_STORY_BIBLE_V2_1.md`) är arkiverad i [`docs/story/archive/`](story/archive/OUTBREAK_STORY_BIBLE_V2_1.md) |
 | Kanon | Detta dokument. Vid konflikt mellan detta dokument och koden gäller **koden för vad som finns**, och detta dokument för **vad som ska gälla**. En konflikt är en bugg i ett av dem och rättas. |
@@ -40,6 +40,8 @@
 | MISSION | Fem per kapitel i REGENESIS, 25 totalt | Ett spelbart uppdrag. |
 
 REGENESIS har fem kapitel med fem uppdrag vardera. Det är ett beslut för den här storyn, inte en regel: framtida stories kan ha andra antal kapitel och uppdrag. Endast kapitel 1, THE FALL, är implementerat. I koden heter ett kapitel fortfarande `CampaignDef` och lagras under sitt kapitel-id (`the-fall`); se avsnitt 21.
+
+**Viktigaste ändringarna i v2.5:** Inget berättas två gånger mellan uppdragen i THE FALL. Sista radiorepliken är ögonblicket och WATCHTOWER:s nyhet, success-texten vad som följer, nästa intro det nya läget. Mål, mekanik och replik-id:n är oförändrade (avsnitt 23).
 
 **Viktigaste ändringarna i v2.4:** Övergången mellan THE FALL 01 och 02 är tydligare. Gruppen i källaren nämns redan i 01, WATCHTOWER ber spelaren vila till gryningen, och natten passerar i success-texten. Resultatskärmen visar slutrepliken före success-texten. I THE SUPPLY RUN säger WATCHTOWER att förnödenheter samlats in, inte att platser röjts. Mål, mekanik och replik-id:n är oförändrade (avsnitt 23).
 
@@ -121,7 +123,7 @@ När utbrottet kom fanns ingen anledning att misstänka byggnaden. **Ingen utanf
 | Dag 8–10 | Räddning av vårdstationen där Elena och SHEPHERD:s överlevande finns | NO MAN'S LAND [PLANERAT] |
 | Dag 11–12 | Forskningsdata förs ut till omvärlden; gryning | THE LAST HOPE [PLANERAT] |
 
-**Tidsregel för THE FALL:** Spelet anger aldrig klockslag. De tidsangivelser som finns i texten ("It started this afternoon", "You find shelter and make it through the night", "No one has heard from the evacuation force in six hours", "Twenty-two minutes out") ska fortsätta att stämma med tabellen ovan.
+**Tidsregel för THE FALL:** Spelet anger aldrig klockslag. De tidsangivelser som finns i texten ("It started this afternoon", "Morning in the cellar", "By midday the fever is breaking", "Six hours. Still nothing from the evacuation force", "Twenty-two minutes") ska fortsätta att stämma med tabellen ovan.
 
 ---
 
@@ -245,10 +247,10 @@ Berättelsen behöver människor att rädda, men inte fler röster att följa. A
 
 **I THE FALL [IMPLEMENTERAT]:** Spelaren hör bara om "the evacuation force", aldrig anropssignalen.
 
-- Uppdrag 2, success: *"The supplies are in. The group can hold out, but the evacuation routes are closing."*
-- Uppdrag 3, success: *"You are inside the Waystation. But the evacuation force has gone silent."*
+- Uppdrag 2, success: *"The medicine works. By midday the fever is breaking, and for a moment the cellar is almost calm. Then, out on the evacuation road, the engines stop."*
+- Uppdrag 3, success: *"Inside the Waystation, people sit along the walls with their bags packed, waiting to be taken out of here. No one has told them yet."*
 - Uppdrag 3, radio (`tf-m03-win`): *"You are in. Gate is sealed. … Runner, I have lost the evacuation force. Nothing on any channel. There is an old relay network near you. It may be the last way to reach them."*
-- Uppdrag 4, intro: *"No one has heard from the evacuation force in six hours."*
+- Uppdrag 4, intro: *"Six hours. Still nothing from the evacuation force."*
 - Epilog: *"One call does not belong. The evacuation force, hours after she lost them: “…NEXAGEN perimeter… do not…” Then static."*
 
 **Varför styrkan skickades till NEXAGEN:** NEXAGEN:s medicinska mottagnings- och logistikbyggnad var registrerad i regionens beredskapsplan som möjlig säker uppsamlingsplats (avsnitt 2). När staden började evakueras natten mellan dag 0 och dag 1 behövde WATCHTOWER en plats med kraft, utrymme och helikopterplatta, och planen pekade på byggnaden. Hon skickade SHEPHERD från THE WAYSTATION för att öppna den, så att bussar med evakuerade kunde följa efter. Ingen hos civilförsvaret visste något om REGENESIS.
@@ -359,39 +361,39 @@ Varje kapitel i REGENESIS har fem uppdrag, en ny information eller relation, en 
 | 05 | **FINAL EXTRACTION** | Survival + extraction: 30:00, helikoptern landar vid 22:00, 8 min att nå den | WATCHTOWER, RAVEN TWO | Komma ombord | Distriktet faller; spelaren räddas | – |
 
 ### 01 FIRST CONTACT
-- **Intro:** "It started this afternoon. Sirens, then nothing." / "People are attacking each other in the streets. Nobody knows why." / "Then a voice breaks through the static."
-- **Nyckelrepliker:** *"Any station, this is Watchtower. If you can hear me: stay outside, keep moving, and do not approach anyone."* · *"Stand by. Someone else is on this channel. A group of survivors, hiding in a cellar not far from you."*
-- **Slut (WATCHTOWER):** *"You are still on your feet. I am logging you as Runner Seven. Find shelter and rest. At first light, that group in the cellar will need you."*
-- **Success:** "You find shelter and make it through the night. By morning, the group in the cellar is running out of medicine." (Natten mellan dag 0 och dag 1 passerar här, efter WATCHTOWER:s slutreplik. Resultatskärmen visar radioreplikerna före success-texten, så att tidshoppet kommer sist.)
-- **Övergång till 02:** Spelaren träffar inte gruppen. Gruppen gömmer sig i en källare i närheten och hörs bara via WATCHTOWER; spelaren hjälper dem genom att hämta förnödenheter.
+- **Intro:** "It started this afternoon. Sirens, then nothing." / "People are attacking each other in the streets. Nobody knows why." / "Then a voice breaks through the static. Others are hiding somewhere near you." / "Stay alive out there long enough, and they will open their door for you."
+- **Nyckelrepliker:** *"Any station, this is Watchtower. If you can hear me: stay outside, keep moving, and do not approach anyone."* · *"I have survivors on this channel, hiding in a cellar near you. They will open the door for you when the street is clear."*
+- **Slut (WATCHTOWER):** *"That is it. The street is clear and they are opening the cellar door. Get inside. I am logging you as Runner Seven."*
+- **Success:** "The door is barred behind you. Eleven strangers, sitting in the dark. Two of them are sick, and the medicine is gone. No one sleeps."
+- **Övergång till 02:** Spelaren är inne hos gruppen över natten. Uppdrag 2 börjar i källaren nästa morgon.
 - **Bedömning:** Fungerar. Mysteriet är exakt lagom.
 
 ### 02 THE SUPPLY RUN
-- **Intro:** "Morning. The group in the cellar is eleven people. Two of them will not last without medicine." / "Watchtower has found three places near you where supplies were left behind." / "You are the only one who can still move."
+- **Intro:** "Morning in the cellar. The two who are sick have grown worse. They will not last the day." / "Overnight, Watchtower has found three places near you where supplies were left behind." / "You are the only one who can still move."
 - **Mål nådda (WATCHTOWER):** *"Medicine collected. Good. Two to go."* · *"Second cache collected. One left. They are gathering between you and it."* Skärmen visar "Supplies collected 1/3" osv.
 - **Slut (WATCHTOWER):** *"That is all three. They will make it through the night. … Stand by, Runner. The evacuation routes are closing."*
-- **Success:** "The supplies are in. The group can hold out, but the evacuation routes are closing."
+- **Success:** "The medicine works. By midday the fever is breaking, and for a moment the cellar is almost calm. Then, out on the evacuation road, the engines stop."
 - **Bedömning:** Fungerar. Etablerar att överlevare söker skydd. Känd bugg: replikerna förutsätter tre platser (avsnitt 21).
 
 ### 03 NO WAY BACK
 - **Intro (v1.1):** "The evacuation road is blocked. Cars, barriers, and what is left of the people who tried." / **"One shelter is still taking people: the Waystation. Not for long."** / "And the infected have started to hunt differently."
 - **Radio:** *"Runner Seven, the east road is gone. New safe zone on your map. Get there before they seal it."* · *"Two hundred metres. They are opening the gate for you."*
 - **Slut (WATCHTOWER):** *"You are in. Gate is sealed. … Runner, I have lost the evacuation force. Nothing on any channel. There is an old relay network near you. It may be the last way to reach them."*
-- **Success (v1.1):** **"You are inside the Waystation. But the evacuation force has gone silent."**
+- **Success (v1.1):** **"Inside the Waystation, people sit along the walls with their bags packed, waiting to be taken out of here. No one has told them yet."**
 - **Benämning:** THE WAYSTATION är namnet; "safe zone" (radio, mål, HUD) är vad den är. Båda används och är förenliga. Radio och mål ändras inte.
 - **Slutljud och bild:** dörrljud och `/img/safehouse.jpg`.
 
 ### 04 THE LAST SIGNAL
-- **Intro:** "No one has heard from the evacuation force in six hours." / "An old relay network still has power. Three sites. Each has to be brought on the air by hand." / "A signal that strong will be heard by everything out there."
+- **Intro:** "Six hours. Still nothing from the evacuation force." / "The old relay network has power, but each of its three sites has to be brought on the air by hand." / "A signal that strong will be heard by everything out there."
 - **Slut:** WATCHTOWER *"Signal is out on all bands. … Wait. I have a carrier. Someone is answering."* → RAVEN TWO *"Watchtower, Raven Two. We read your signal. One aircraft, one pickup. Tell your runner to stay alive until we get there."*
-- **Success:** "The signal is out. A helicopter is coming, if you can stay alive until it lands."
+- **Success:** "For the first time since this began, someone is coming for you. But they were not the only ones who heard the signal."
 - **Bedömning:** Kapitlets bästa vändning. Ingen ytterligare replik får läggas här (radiokön rymmer två slutrepliker, avsnitt 18).
 
 ### 05 FINAL EXTRACTION
-- **Intro:** "Raven Two is in the air. Twenty-two minutes out." / "The district is being overrun. Every street has them now." / "One aircraft. One pickup. They will not wait."
+- **Intro:** "They are coming in from every side. No street is clear now." / "Somewhere beyond the fires, a helicopter is on its way to you." / "It will land once. It will not come back."
 - **Nyckelrepliker:** RAVEN TWO *"Watchtower, Raven Two. Crossing the river. Ten minutes. We see fires across the whole district."*
 - **Slut (RAVEN TWO):** *"We have Runner Seven. Lifting off. Watchtower, you got one out."*
-- **Success:** "You are aboard. Raven Two is lifting off."
+- **Success:** "The ground falls away beneath you."
 
 ### Kapitelslut och epilog (v1.1)
 Visas som text i resultatdialogen efter första vinsten i uppdrag 5, och därefter överst i kapitelvyn (THE FALL:s sida under CAMPAIGN). Inget eget ljud; helikopterljudet och RAVEN TWO:s slutreplik bär slutet.
@@ -813,6 +815,8 @@ Free Play har sedan #60 en zombie-AI med roller (förföljare och genskjutare, `
 ---
 
 ## 23. Ändringslogg
+
+**v2.5 (2026-12-31)** jämfört med v2.4. Efter genomspelning av hela kapitlet på Easy: berättaren upprepade det som just sagts på radion. Alla fem success-texterna och introt till 02, 04 och 05 är omskrivna, liksom repliken `tf-m02-start`; "Mission complete." läses inte längre. Avsnitt 11 (01) är dessutom rättat efter texterna från 2026-11-25.
 
 **v2.4 (2026-11-18)** jämfört med v2.3. Beslut: berättelsen mellan THE FALL 01 och 02 ska flyta bättre; små textlager i THE FALL, inga ändrade mål eller id:n.
 

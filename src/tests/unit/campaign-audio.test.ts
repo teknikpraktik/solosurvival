@@ -6,7 +6,7 @@ import type { SoundEvent } from "@/play/session";
 import { fakeEnv, flush } from "./audio-fakes";
 
 // The tests decide which lines count as recorded (one of them), so they do not depend on which voice files exist in the repository.
-vi.mock("@/campaign/voice-manifest", () => ({ RECORDED_BEATS: { "the-fall": ["tf-m05-landed"] } }));
+vi.mock("@/campaign/voice-manifest", () => ({ RECORDING_VERSION: {}, RECORDED_BEATS: { "the-fall": ["tf-m05-landed"] } }));
 
 // What the soundscape starts for campaign radio lines, on a fake Web Audio clock. This is not a listening test.
 const CLIP_A = beatVoiceUrl("the-fall", "tf-m04-win"), CLIP_B = beatVoiceUrl("the-fall", "tf-m04-raven"), CLIP_REC = beatVoiceUrl("the-fall", "tf-m05-landed");

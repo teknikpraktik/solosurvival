@@ -9,6 +9,7 @@
  * /campaign/<campaign>/narration/<id>.mp3 (scripts/campaign-voice-generate.ts); the game only asks for those in RECORDED_NARRATION.
  */
 import type { CampaignDef, MissionDef } from "./types";
+import { recordingQuery } from "./recording";
 
 export type NarrationKind = "briefing" | "debrief";
 
@@ -37,13 +38,13 @@ export function briefingNarration(c: CampaignDef, m: MissionDef): Narration {
   };
 }
 
-/** After a win. The chapter's last mission also reads the epilogue: the chapter ends on that screen. */
+/** After a win: only what follows (the screen's title and the operator have already said that it was won). The chapter's last mission also reads the epilogue: the chapter ends on that screen. */
 export function debriefNarration(c: CampaignDef, m: MissionDef): Narration {
   const last = c.missions[c.missions.length - 1]?.id === m.id;
   return {
     id: `${prefix(c)}-m${m.id}-debrief`,
     kind: "debrief",
-    text: ["Mission complete.", m.success, ...(last ? c.epilogue.lines : [])].join(" "),
+    text: [m.success, ...(last ? c.epilogue.lines : [])].join(" "),
   };
 }
 
@@ -52,4 +53,4 @@ export function chapterNarrations(c: CampaignDef): Narration[] {
   return c.missions.flatMap((m) => [briefingNarration(c, m), debriefNarration(c, m)]);
 }
 
-export const narrationUrl = (campaignId: string, id: string): string => `/campaign/${campaignId}/narration/${id}.mp3`;
+export const narrationUrl = (campaignId: string, id: string): string => `/campaign/${campaignId}/narration/${id}.mp3${recordingQuery(campaignId, id)}`;
