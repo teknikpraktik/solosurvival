@@ -21,6 +21,7 @@ const ids = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => String
 const CHAPTERS = [["the-fall", ids(1, 5)], ["ground-zero", ids(6, 10)], ["the-last-hope", ids(11, 15)]];
 const errors = [];
 const missing = [];
+const heard = new Map();
 
 /** A phone of its own, with every mission up to and including `last` won. */
 async function phone(last) {
@@ -41,7 +42,7 @@ async function phone(last) {
   const page = await ctx.newPage();
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
-  page.on("response", (r) => { if (r.status() === 404 && r.url().startsWith(BASE)) missing.push(new URL(r.url()).pathname); });
+  page.on("response", (r) => { const a = /\/campaign\/(.+)\.mp3/.exec(r.url()); if (a) heard.set(a[1], r.status()); if (r.status() === 404 && r.url().startsWith(BASE)) missing.push(new URL(r.url()).pathname); });
   const p = {
     ctx, page, here: START,
     gps: async (n = 1) => { for (let i = 0; i < n; i++) { await ctx.setGeolocation(p.here); await page.waitForTimeout(350); } },
@@ -212,6 +213,7 @@ const only = process.env.PART ? [process.env.PART] : Object.keys(parts);
 const queue = [...only];
 await Promise.all([0, 1].map(async () => { for (let n = queue.shift(); n; n = queue.shift()) await parts[n]().catch((e) => check(`${n} completed`, false, String(e).slice(0, 400))); }));
 const bad = errors.filter((e) => !/favicon|openfreemap|tiles\.|Failed to load resource|net::ERR/i.test(e));
+if (only.includes("dawn")) check("the last scene's recordings and door sounds are fetched", ["the-last-hope/voice/tlh-m15-seven", "the-last-hope/voice/tlh-m15-came-back", "the-last-hope/voice/tlh-m15-aboard", "sfx/door-knock", "sfx/breathing", "sfx/door-open"].every((f) => [200, 206].includes(heard.get(f))), `${heard.size} files`);
 check("no page errors", bad.length === 0, bad.slice(0, 3).join(" ¦ "));
 check("the game asked for no file that does not exist", missing.length === 0, [...new Set(missing)].slice(0, 6).join(" "));
 await browser.close();

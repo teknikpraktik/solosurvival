@@ -1,0 +1,856 @@
+{
+  "gz-m06-ask": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 570289484,
+    "text": "But they opened that door for you, Seven. Eleven people in a cellar. And I don't have anyone else I can send."
+  },
+  "gz-m06-clear": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 2588983392,
+    "text": "You're clear. … It's from the afternoon they left. Ten to three. The relays were still down, so I never heard it."
+  },
+  "gz-m06-gate": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 499266648,
+    "text": "It was full two days ago. … Go through the main hall. The radio room's on the far side."
+  },
+  "gz-m06-hall": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 499296198,
+    "text": "Bags. Still packed. … Nobody came for them either."
+  },
+  "gz-m06-near": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 499478453,
+    "text": "You're close to the Waystation. I can't raise anyone in there."
+  },
+  "gz-m06-noise": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 2599235885,
+    "text": "I've got it. But that thing's loud, and they've heard it. Get clear first. Then we'll listen."
+  },
+  "gz-m06-power": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 2601095960,
+    "text": "That's the recorder. I'm copying it over. Stay in the area. You can keep moving."
+  },
+  "gz-m06-quiet": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 2602184775,
+    "text": "They haven't noticed you. Keep wide of them. If one turns towards you, give it room."
+  },
+  "gz-m06-start": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 2603994741,
+    "text": "Seven, this is Watchtower. You got out. You've already done more than anyone had a right to ask of you."
+  },
+  "gz-m06-tape-one": {
+    "speaker": "SURVIVOR",
+    "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 2383564872,
+    "text": "Anyone on this channel. There were people here before us. Patients. They're sick. The doors lock from the outside, and…"
+  },
+  "gz-m06-tape-two": {
+    "speaker": "SURVIVOR",
+    "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 2383569966,
+    "text": "Don't send anyone else. Please. Whoever's listening. Don't send anyone else."
+  },
+  "gz-m06-warning": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 1494647023,
+    "text": "They weren't calling for help, Seven. That was a warning."
+  },
+  "gz-m07-brochure": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3055184464,
+    "text": "“Regenesis. Restoring lost function after severe injury.” … People who couldn't walk. Who couldn't speak. They were trying to help them."
+  },
+  "gz-m07-dictation": {
+    "speaker": "ELENA VOSS",
+    "voiceId": "VSy05caiuOBJdp42Y45T",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 816155731,
+    "text": "The committee accepts the remaining risk. So do I. We continue on Monday. Signed, Voss."
+  },
+  "gz-m07-plan": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 528173909,
+    "text": "Take the offices in any order. They don't know you're there, so don't rush it."
+  },
+  "gz-m07-resumed": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3955260971,
+    "text": "There's one more page. “Approval to resume.” Same trial. Six weeks later."
+  },
+  "gz-m07-search": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 848415444,
+    "text": "Paper, drives, anything with a date on it. Stay in the area. Keep moving if you need to."
+  },
+  "gz-m07-start": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3491498422,
+    "text": "That word on the wristbands, Seven. I've been through every list I have. It isn't there. Somebody kept it off."
+  },
+  "gz-m07-stopped": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 973394465,
+    "text": "“Serious incidents. Trial suspended.” That's last autumn. They stopped it, Seven. They knew, and they stopped it."
+  },
+  "gz-m07-stopped-two": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 691212448,
+    "text": "“Serious incidents. Trial suspended.” That's last autumn. They stopped it, Seven."
+  },
+  "gz-m07-voss": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 528356101,
+    "text": "E. Voss. … Get yourself somewhere safe, Seven. I need to read this properly."
+  },
+  "gz-m08-dates": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 69633818,
+    "text": "Seven, the unit's sending me its index. There's an emergency report. It's dated two days before the first siren. Two days. They knew."
+  },
+  "gz-m08-in": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3759234224,
+    "text": "You're in. Sit down for a minute."
+  },
+  "gz-m08-late-fail": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 2406632442,
+    "text": "The Bunker's cut off. You can't get through now. Find cover. We try again."
+  },
+  "gz-m08-later": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 77021985,
+    "text": "It's nothing. It's late. Let it finish reading, and we'll go through it in the morning."
+  },
+  "gz-m08-list": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 556681577,
+    "text": "There's a call list in here. Everyone who got a call from that building on the first day. One of these numbers is…"
+  },
+  "gz-m08-near": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 556736755,
+    "text": "Two hundred metres. The shutter's open. Straight in."
+  },
+  "gz-m08-start": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 84034807,
+    "text": "That page with the signature, I'm still working on it. First I need what's on that storage unit. Pick it up, then run for the Bunker."
+  },
+  "gz-m08-unit": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 556954191,
+    "text": "Got it? Good. There's a whole crowd of them behind you. Bunker's on your map. Go."
+  },
+  "gz-m08-wave": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 557001668,
+    "text": "More of them. Don't count, just keep going."
+  },
+  "gz-m09-before": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3847487081,
+    "text": "When the power's back, the old logs will open. Before they do, there's something I should… Finish this first. Then we'll talk."
+  },
+  "gz-m09-hold": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 585197097,
+    "text": "It's turning over. Stay near it. Walk in circles if you have to."
+  },
+  "gz-m09-late-fail": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 609681083,
+    "text": "The power's gone. Get inside and bar the door by hand. We try again."
+  },
+  "gz-m09-me": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3759264130,
+    "text": "That was me."
+  },
+  "gz-m09-one": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 573073340,
+    "text": "They can hear the first one. They're going to it, not to you. Use that."
+  },
+  "gz-m09-power": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 968639707,
+    "text": "That's all of them. Doors are holding. I'm getting the system back n…"
+  },
+  "gz-m09-saving": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 35992036,
+    "text": "I thought I was saving them."
+  },
+  "gz-m09-seven": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 971111395,
+    "text": "Seven…"
+  },
+  "gz-m09-start": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 971538488,
+    "text": "Seven. The Bunker's nearly out. Three generators, in order. They're loud. Start one, and then be somewhere else."
+  },
+  "gz-m09-tape-elena": {
+    "speaker": "ELENA VOSS",
+    "voiceId": "VSy05caiuOBJdp42Y45T",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 1766230096,
+    "text": "My name is Elena Voss. I work at NEXAGEN. You're directing the evacuation. Is that right?"
+  },
+  "gz-m09-tape-kill": {
+    "speaker": "ELENA VOSS",
+    "voiceId": "VSy05caiuOBJdp42Y45T",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 75023871,
+    "text": "Then you're going to kill them."
+  },
+  "gz-m09-tape-nobody": {
+    "speaker": "ELENA VOSS",
+    "voiceId": "VSy05caiuOBJdp42Y45T",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3473870148,
+    "text": "You cannot send anyone into that building. Do you understand me? Nobody goes in."
+  },
+  "gz-m09-tape-notime": {
+    "speaker": "ELENA VOSS",
+    "voiceId": "VSy05caiuOBJdp42Y45T",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3474400879,
+    "text": "There's nobody left here to confirm anything."
+  },
+  "gz-m09-tape-plan": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 75175370,
+    "text": "I have civilians in the open and nowhere else to send them. Unless you can give me a verified reason to stop the evacuation, I'm following the plan."
+  },
+  "gz-m09-tape-verify": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3694139098,
+    "text": "It's on the official plan. It was cleared this morning. Can anyone confirm who you are?"
+  },
+  "gz-m09-tape-wt": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 1997534654,
+    "text": "This is Watchtower. Go ahead. Quickly, please."
+  },
+  "gz-m10-alarm": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.32,
+      "similarityBoost": 0.8,
+      "style": 0.4,
+      "useSpeakerBoost": true,
+      "speed": 1.06
+    },
+    "seed": 3299888573,
+    "text": "That's an alarm. Every one of them heard it. I've got the door logs. Get out of there, Seven!"
+  },
+  "gz-m10-beacon": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3534448216,
+    "text": "Wait. … That's an emergency beacon. It's weak, but it's there. Somebody switched that on."
+  },
+  "gz-m10-caught": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3559982736,
+    "text": "Seven, respond. … Seven, please."
+  },
+  "gz-m10-choice": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3566270389,
+    "text": "She rang at ten past twelve. I had forty calls waiting and two roads left. NEXAGEN had a roof, and it was on the plan."
+  },
+  "gz-m10-clear": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3301738937,
+    "text": "You're clear. They've lost you. … There's a recording with the door logs. You should hear it."
+  },
+  "gz-m10-dock": {
+    "speaker": "ELENA VOSS",
+    "voiceId": "VSy05caiuOBJdp42Y45T",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 1214918983,
+    "text": "Voss, loading dock. I have six of the evacuees with me. The other five didn't reach the stairs. I've opened the doors. We're going into the forest."
+  },
+  "gz-m10-five": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 1214973382,
+    "text": "Five people. I can't put that on the plan."
+  },
+  "gz-m10-heard": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3306144674,
+    "text": "I didn't miss her call, Seven. I heard every word, and I chose."
+  },
+  "gz-m10-near": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 1215207228,
+    "text": "Slowly now. They're all around it."
+  },
+  "gz-m10-pack": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 1215263021,
+    "text": "They're coming out after you. Don't slow down."
+  },
+  "gz-m10-six": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 593394510,
+    "text": "Six. She got six of them out."
+  },
+  "gz-m10-start": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3316750286,
+    "text": "You don't owe me this one, Seven. I wanted to say that first."
+  },
+  "gz-m10-subject": {
+    "speaker": "ELENA VOSS",
+    "voiceId": "VSy05caiuOBJdp42Y45T",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 560594328,
+    "text": "First patient, day four. He moved his hand. We all cried. … Day nine. He doesn't sleep. He doesn't know us."
+  },
+  "gz-m10-there": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3317320144,
+    "text": "I'll tell you what I can see, and otherwise I'll keep quiet. The ward's closest. Start there."
+  },
+  "gz-m10-zero": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 1215565244,
+    "text": "“Patient zero.” That's all they call him. He couldn't move, and they gave him his hands back. He didn't do this. It was done to him."
+  }
+}

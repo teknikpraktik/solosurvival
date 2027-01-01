@@ -53,7 +53,7 @@ export function radioShowMs(text: string): number {
  * the slow side, because the next line must not start over this one and the recording may not be loaded (or exist) yet.
  */
 export function lineMs(text: string): number {
-  return Math.max(radioShowMs(text), Math.round((text.length / 13) * 1000 + (text.match(/…/g)?.length ?? 0) * 800 + 1_500));
+  return Math.max(radioShowMs(text), Math.round((text.length / 13) * 1000 + (text.match(/…/g)?.length ?? 0) * 800 + 2_200));
 }
 
 export interface ChannelState {

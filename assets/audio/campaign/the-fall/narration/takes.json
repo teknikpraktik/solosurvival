@@ -11,7 +11,7 @@
       "speed": 0.94
     },
     "seed": 3708841339,
-    "text": "Mission one. First Contact. It started this afternoon. Sirens, then nothing. People are attacking each other in the streets. Nobody knows why. Then a voice breaks through the static. Others are hiding somewhere near you. Stay alive out there long enough, and they will open their door for you. Your objective. Stay on the move and away from the infected for 15 minutes, until the survivors can let you in."
+    "text": "Mission one. First Contact. It started this afternoon. Sirens, then nothing. People are attacking each other in the streets. Nobody knows why. Then a voice breaks through the static. Others are hiding somewhere near you. Stay alive out there long enough, and they will open their door for you. Your objective. Stay on the move and away from the infected until the survivors dare to open. Then get to their door."
   },
   "tf-m01-debrief": {
     "speaker": "NARRATOR",
@@ -67,7 +67,7 @@
       "speed": 0.94
     },
     "seed": 3315814329,
-    "text": "Mission three. No Way Back. The evacuation road is blocked. Cars, barriers, and what is left of the people who tried. One shelter is still taking people: the Waystation. Not for long. And the infected have started to hunt differently. Your objective. Reach the safe zone before it is sealed. Some infected will try to cut you off: change your route to fool them."
+    "text": "Mission three. No Way Back. The last roads are closing. Watchtower has sent the eleven ahead, to an official evacuation site: a research building called NEXAGEN. You were to follow them. Then the road between you was overrun. One shelter is still taking people on your side: the Waystation. Not for long. Your objective. Reach the Waystation before it is sealed. Some infected will try to cut you off: change your route to fool them."
   },
   "tf-m03-debrief": {
     "speaker": "NARRATOR",
@@ -81,7 +81,7 @@
       "speed": 0.94
     },
     "seed": 2334999528,
-    "text": "Inside the Waystation, people sit along the walls with their bags packed, waiting to be taken out of here. No one has told them yet."
+    "text": "Inside the Waystation, people sit along the walls with their bags packed. You look for the faces from the cellar. They are not here. They are at NEXAGEN, and NEXAGEN does not answer."
   },
   "tf-m04-briefing": {
     "speaker": "NARRATOR",
@@ -95,7 +95,7 @@
       "speed": 0.94
     },
     "seed": 3119300824,
-    "text": "Mission four. The Last Signal. Six hours. Still nothing from the evacuation force. The old relay network has power, but each of its three sites has to be brought on the air by hand. A signal that strong will be heard by everything out there. Your objective. Reach each relay site and stay inside its zone while the signal is established. Leaving the zone only pauses it."
+    "text": "Mission four. The Last Signal. Six hours. Nothing from the eleven, and nothing from NEXAGEN. The old relay network has power, but each of its three sites has to be brought on the air by hand. A signal that strong will be heard by everything out there. Your objective. Reach each relay site and stay inside its zone while the signal is established. Leaving the zone only pauses it."
   },
   "tf-m04-debrief": {
     "speaker": "NARRATOR",
@@ -137,6 +137,6 @@
       "speed": 0.94
     },
     "seed": 3015057898,
-    "text": "The ground falls away beneath you. From the air the fires reach the horizon. Watchtower's channel is still open. Other towns are calling in. One call does not belong. The evacuation force, hours after she lost them: “…NEXAGEN perimeter… do not…” Then static. You got out. Most did not. This is not over."
+    "text": "The ground falls away beneath you. The safety zone is a sports hall, still inside the line. Beds in rows. A list of names on the wall. You read it twice. None of the eleven are on it. They opened a door for you. Now they are behind another one."
   }
 }

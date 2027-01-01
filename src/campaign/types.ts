@@ -20,6 +20,8 @@ export interface Speaker {
   voice: string;
   /** The ElevenLabs voice the lines are generated with (scripts/campaign-voice-generate.ts). Not a secret; never used by the game itself. */
   elevenLabsVoiceId?: string;
+  /** Slows the takes down when the game files are made (1 = as spoken), for a voice that talks faster than the person should. The pitch stays. */
+  tempo?: number;
   /** How the line is treated after generation: a plain radio channel, or one heard from inside an aircraft. */
   radio?: "ground" | "aircraft";
 }

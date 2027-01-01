@@ -130,8 +130,10 @@ try {
   check("one screen before the mission: no separate intro to skip", (await page.getByRole("button", { name: /SKIP/ }).count()) === 0);
   const brief = await page.locator(".brief").innerText();
   check("briefing: name, story, objective, time and start", ["FIRST CONTACT", "OBJECTIVE", "ABOUT 15 MIN", "ON FOOT", "EASY", "START MISSION"].every((x) => brief.includes(x)));
-  await page.waitForTimeout(1500);
-  check("a briefing whose text is newer than its recording is shown as text, and the old recording is not played", !voices.has("tf-m01-briefing") && (await page.locator('.narrate[data-state="playing"]').count()) === 0);
+  await page.locator('.narrate[data-state="playing"]').waitFor({ timeout: 8000 }).catch(() => undefined);
+  check("the narrator reads the briefing as it opens", (await page.locator('.narrate[data-state="playing"]').count()) === 1 && [200, 206].includes(voices.get("tf-m01-briefing")), `status ${voices.get("tf-m01-briefing")}`);
+  await page.getByRole("button", { name: "STOP" }).click();
+  check("the narration can be stopped and listened to again", (await page.getByRole("button", { name: "LISTEN" }).count()) === 1);
   check("briefing fits the phone", await fits());
   await gps(3);
   await shot("c05-briefing");

@@ -47,19 +47,19 @@
     {
       "id": "survivor",
       "name": "SURVIVOR",
-      "voiceId": null,
+      "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
       "reference": "One of the eleven from the cellar, the one who talks for the group. A man in his fifties, ordinary and worn, slight local accent, used to speaking quietly. Warm underneath the fear. Must be recognised at once after days away, through a door, on a bad recording and face to face: pick a voice with a grain of its own. Generate clean; the radio and recording treatment is added afterwards."
     },
     {
       "id": "elena",
       "name": "ELENA VOSS",
-      "voiceId": null,
+      "voiceId": "VSy05caiuOBJdp42Y45T",
       "reference": "Researcher, woman around fifty-five. Precise, low, educated, a trace of a central European accent. Controlled because she has to be; exhausted by it. Takes responsibility without asking for sympathy. Must not be possible to mistake for Watchtower: darker, slower, drier. Generate clean; the radio and recording treatment is added afterwards."
     },
     {
       "id": "unknown",
       "name": "UNKNOWN STATION",
-      "voiceId": null,
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
       "reference": "A receiving operator very far away. Neutral international English, any gender, level and careful. Long-distance shortwave: thin, drifting. Generate clean; the radio treatment is added afterwards."
     },
     {
@@ -193,7 +193,7 @@
       "onlyWithGoals": null,
       "seconds": 6.3,
       "characters": 89,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m01-spread",
@@ -293,7 +293,7 @@
       "onlyWithGoals": null,
       "seconds": 4.9,
       "characters": 67,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m01-late-fail",
@@ -318,7 +318,7 @@
       "onlyWithGoals": null,
       "seconds": 6.1,
       "characters": 85,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m01-caught",
@@ -351,7 +351,7 @@
       "chapter": "THE FALL",
       "mission": "01",
       "speaker": "SURVIVOR",
-      "voiceId": null,
+      "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
       "text": "Who is it? … How do we know you're not one of them?",
       "direction": "Through a closed door. Whispering loudly, frightened, trying to sound firm.",
       "source": "clean",
@@ -368,7 +368,7 @@
       "onlyWithGoals": null,
       "seconds": 4.6,
       "characters": 51,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m01-plead",
@@ -393,7 +393,7 @@
       "onlyWithGoals": null,
       "seconds": 9.2,
       "characters": 132,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m01-doubt",
@@ -401,7 +401,7 @@
       "chapter": "THE FALL",
       "mission": "01",
       "speaker": "SURVIVOR",
-      "voiceId": null,
+      "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
       "text": "There are eleven of us in here. If we're wrong…",
       "direction": "Through the door. Close to tears, thinking aloud.",
       "source": "clean",
@@ -418,7 +418,7 @@
       "onlyWithGoals": null,
       "seconds": 4.3,
       "characters": 47,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m01-please",
@@ -443,7 +443,7 @@
       "onlyWithGoals": null,
       "seconds": 2.1,
       "characters": 25,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m01-inside",
@@ -451,7 +451,7 @@
       "chapter": "THE FALL",
       "mission": "01",
       "speaker": "SURVIVOR",
-      "voiceId": null,
+      "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
       "text": "In. Come in, quick. Quick!",
       "direction": "No door between you now. Urgent whisper, pulling you in.",
       "source": "clean",
@@ -468,7 +468,7 @@
       "onlyWithGoals": null,
       "seconds": 2.1,
       "characters": 26,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m01-seven",
@@ -493,7 +493,7 @@
       "onlyWithGoals": null,
       "seconds": 7.3,
       "characters": 92,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m02-start",
@@ -593,7 +593,7 @@
       "onlyWithGoals": 2,
       "seconds": 2.8,
       "characters": 36,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m02-middle",
@@ -726,7 +726,7 @@
       "chapter": "THE FALL",
       "mission": "02",
       "speaker": "SURVIVOR",
-      "voiceId": null,
+      "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
       "text": "You came back.",
       "direction": "Close. Surprised, and then something like shame at being surprised.",
       "source": "clean",
@@ -743,7 +743,7 @@
       "onlyWithGoals": null,
       "seconds": 1.3,
       "characters": 14,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m02-thanks",
@@ -751,7 +751,7 @@
       "chapter": "THE FALL",
       "mission": "02",
       "speaker": "SURVIVOR",
-      "voiceId": null,
+      "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
       "text": "Thank you, Seven. You have no idea what this means.",
       "direction": "Hands full of boxes. Quiet, meant.",
       "source": "clean",
@@ -768,7 +768,7 @@
       "onlyWithGoals": null,
       "seconds": 3.8,
       "characters": 51,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m02-win",
@@ -818,7 +818,7 @@
       "onlyWithGoals": 2,
       "seconds": 8.6,
       "characters": 111,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m03-start",
@@ -868,7 +868,7 @@
       "onlyWithGoals": null,
       "seconds": 10.9,
       "characters": 146,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m03-intercept",
@@ -1043,7 +1043,7 @@
       "onlyWithGoals": null,
       "seconds": 8.9,
       "characters": 116,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m03-relays",
@@ -1068,7 +1068,7 @@
       "onlyWithGoals": null,
       "seconds": 7.1,
       "characters": 100,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m04-start-two",
@@ -1093,7 +1093,7 @@
       "onlyWithGoals": 2,
       "seconds": 11.1,
       "characters": 160,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m04-start",
@@ -1243,7 +1243,7 @@
       "onlyWithGoals": null,
       "seconds": 8.5,
       "characters": 109,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m04-middle",
@@ -1293,7 +1293,7 @@
       "onlyWithGoals": null,
       "seconds": 8.1,
       "characters": 103,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m04-drawn",
@@ -1468,7 +1468,7 @@
       "onlyWithGoals": null,
       "seconds": 4.7,
       "characters": 64,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m04-cordon",
@@ -1493,7 +1493,7 @@
       "onlyWithGoals": null,
       "seconds": 9.1,
       "characters": 131,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m04-understood",
@@ -1518,7 +1518,7 @@
       "onlyWithGoals": null,
       "seconds": 4.7,
       "characters": 52,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m05-start",
@@ -1843,7 +1843,7 @@
       "onlyWithGoals": null,
       "seconds": 9.4,
       "characters": 123,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m05-distress",
@@ -1851,7 +1851,7 @@
       "chapter": "THE FALL",
       "mission": "05",
       "speaker": "SURVIVOR",
-      "voiceId": null,
+      "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
       "text": "Watchtower… we're inside NEXAGEN…",
       "direction": "The voice from the cellar. Low, close to the microphone, afraid of being heard. Weak signal.",
       "source": "radio",
@@ -1870,7 +1870,7 @@
       "onlyWithGoals": null,
       "seconds": 4.2,
       "characters": 33,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m05-safe",
@@ -1878,7 +1878,7 @@
       "chapter": "THE FALL",
       "mission": "05",
       "speaker": "SURVIVOR",
-      "voiceId": null,
+      "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
       "text": "You said it was safe.",
       "direction": "Not angry. That is what makes it hard to hear.",
       "source": "radio",
@@ -1897,7 +1897,7 @@
       "onlyWithGoals": null,
       "seconds": 1.8,
       "characters": 21,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m05-heard",
@@ -1922,7 +1922,7 @@
       "onlyWithGoals": null,
       "seconds": 5.1,
       "characters": 58,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m06-start",
@@ -1947,7 +1947,7 @@
       "onlyWithGoals": null,
       "seconds": 7.3,
       "characters": 103,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m06-ask",
@@ -1972,7 +1972,7 @@
       "onlyWithGoals": null,
       "seconds": 7.7,
       "characters": 109,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m06-quiet",
@@ -1997,7 +1997,7 @@
       "onlyWithGoals": null,
       "seconds": 6,
       "characters": 84,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m06-near",
@@ -2022,7 +2022,7 @@
       "onlyWithGoals": null,
       "seconds": 4.5,
       "characters": 62,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m06-gate",
@@ -2047,7 +2047,7 @@
       "onlyWithGoals": null,
       "seconds": 7,
       "characters": 87,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m06-hall",
@@ -2072,7 +2072,7 @@
       "onlyWithGoals": null,
       "seconds": 4.5,
       "characters": 50,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m06-power",
@@ -2097,7 +2097,7 @@
       "onlyWithGoals": null,
       "seconds": 5.7,
       "characters": 80,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m06-noise",
@@ -2122,7 +2122,7 @@
       "onlyWithGoals": null,
       "seconds": 6.6,
       "characters": 93,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m06-contact",
@@ -2225,7 +2225,7 @@
       "onlyWithGoals": null,
       "seconds": 8.7,
       "characters": 113,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m06-tape-one",
@@ -2233,7 +2233,7 @@
       "chapter": "GROUND ZERO",
       "mission": "06",
       "speaker": "SURVIVOR",
-      "voiceId": null,
+      "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
       "text": "Anyone on this channel. There were people here before us. Patients. They're sick. The doors lock from the outside, and…",
       "direction": "Whispering into a handheld radio in a corridor. Out of breath. Trying to be useful.",
       "source": "recording",
@@ -2250,7 +2250,7 @@
       "onlyWithGoals": null,
       "seconds": 9.1,
       "characters": 119,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m06-tape-two",
@@ -2258,7 +2258,7 @@
       "chapter": "GROUND ZERO",
       "mission": "06",
       "speaker": "SURVIVOR",
-      "voiceId": null,
+      "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
       "text": "Don't send anyone else. Please. Whoever's listening. Don't send anyone else.",
       "direction": "Closer to the microphone. Decided. He has understood that no help should come.",
       "source": "recording",
@@ -2277,7 +2277,7 @@
       "onlyWithGoals": null,
       "seconds": 5.5,
       "characters": 76,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m06-warning",
@@ -2302,7 +2302,7 @@
       "onlyWithGoals": null,
       "seconds": 4.2,
       "characters": 57,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m07-start",
@@ -2327,7 +2327,7 @@
       "onlyWithGoals": null,
       "seconds": 7.7,
       "characters": 110,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m07-plan",
@@ -2352,7 +2352,7 @@
       "onlyWithGoals": null,
       "seconds": 5.6,
       "characters": 78,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m07-search",
@@ -2377,7 +2377,7 @@
       "onlyWithGoals": null,
       "seconds": 6.3,
       "characters": 88,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m07-brochure",
@@ -2402,7 +2402,7 @@
       "onlyWithGoals": null,
       "seconds": 10.3,
       "characters": 136,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m07-stopped",
@@ -2427,7 +2427,7 @@
       "onlyWithGoals": null,
       "seconds": 7.9,
       "characters": 113,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m07-contact",
@@ -2530,7 +2530,7 @@
       "onlyWithGoals": 2,
       "seconds": 5.8,
       "characters": 81,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m07-resumed",
@@ -2555,7 +2555,7 @@
       "onlyWithGoals": null,
       "seconds": 5.3,
       "characters": 73,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m07-dictation",
@@ -2563,7 +2563,7 @@
       "chapter": "GROUND ZERO",
       "mission": "07",
       "speaker": "ELENA VOSS",
-      "voiceId": null,
+      "voiceId": "VSy05caiuOBJdp42Y45T",
       "text": "The committee accepts the remaining risk. So do I. We continue on Monday. Signed, Voss.",
       "direction": "Dictating for the record, tired, entirely sure of herself. This is her before. Not cruel: reasonable.",
       "source": "recording",
@@ -2582,7 +2582,7 @@
       "onlyWithGoals": null,
       "seconds": 6.2,
       "characters": 87,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m07-voss",
@@ -2607,7 +2607,7 @@
       "onlyWithGoals": null,
       "seconds": 6.3,
       "characters": 76,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m08-start",
@@ -2632,7 +2632,7 @@
       "onlyWithGoals": null,
       "seconds": 9.3,
       "characters": 133,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m08-unit",
@@ -2657,7 +2657,7 @@
       "onlyWithGoals": null,
       "seconds": 5.8,
       "characters": 81,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m08-wave",
@@ -2682,7 +2682,7 @@
       "onlyWithGoals": null,
       "seconds": 3.3,
       "characters": 43,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m08-dates",
@@ -2707,7 +2707,7 @@
       "onlyWithGoals": null,
       "seconds": 9.3,
       "characters": 133,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m08-near",
@@ -2732,7 +2732,7 @@
       "onlyWithGoals": null,
       "seconds": 3.9,
       "characters": 52,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m08-contact",
@@ -2783,7 +2783,7 @@
       "onlyWithGoals": null,
       "seconds": 5.3,
       "characters": 74,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m08-caught",
@@ -2834,7 +2834,7 @@
       "onlyWithGoals": null,
       "seconds": 2.6,
       "characters": 33,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m08-list",
@@ -2859,7 +2859,7 @@
       "onlyWithGoals": null,
       "seconds": 8.8,
       "characters": 114,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m08-later",
@@ -2884,7 +2884,7 @@
       "onlyWithGoals": null,
       "seconds": 6.2,
       "characters": 87,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m09-start",
@@ -2909,7 +2909,7 @@
       "onlyWithGoals": null,
       "seconds": 7.9,
       "characters": 112,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m09-hold",
@@ -2934,7 +2934,7 @@
       "onlyWithGoals": null,
       "seconds": 4.7,
       "characters": 64,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m09-one",
@@ -2959,7 +2959,7 @@
       "onlyWithGoals": null,
       "seconds": 5.1,
       "characters": 71,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m09-before",
@@ -2984,7 +2984,7 @@
       "onlyWithGoals": null,
       "seconds": 9.6,
       "characters": 126,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m09-contact",
@@ -3035,7 +3035,7 @@
       "onlyWithGoals": null,
       "seconds": 4.9,
       "characters": 68,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m09-caught",
@@ -3088,7 +3088,7 @@
       "onlyWithGoals": null,
       "seconds": 5.8,
       "characters": 69,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m09-tape-elena",
@@ -3096,7 +3096,7 @@
       "chapter": "GROUND ZERO",
       "mission": "09",
       "speaker": "ELENA VOSS",
-      "voiceId": null,
+      "voiceId": "VSy05caiuOBJdp42Y45T",
       "text": "My name is Elena Voss. I work at NEXAGEN. You're directing the evacuation. Is that right?",
       "direction": "On the telephone, out of breath, forcing herself to be clear. Noise behind her.",
       "source": "recording",
@@ -3113,7 +3113,7 @@
       "onlyWithGoals": null,
       "seconds": 6.3,
       "characters": 89,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m09-tape-wt",
@@ -3138,7 +3138,7 @@
       "onlyWithGoals": null,
       "seconds": 3.5,
       "characters": 46,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m09-tape-nobody",
@@ -3146,7 +3146,7 @@
       "chapter": "GROUND ZERO",
       "mission": "09",
       "speaker": "ELENA VOSS",
-      "voiceId": null,
+      "voiceId": "VSy05caiuOBJdp42Y45T",
       "text": "You cannot send anyone into that building. Do you understand me? Nobody goes in.",
       "direction": "Every word separate.",
       "source": "recording",
@@ -3163,7 +3163,7 @@
       "onlyWithGoals": null,
       "seconds": 5.7,
       "characters": 80,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m09-tape-verify",
@@ -3188,7 +3188,7 @@
       "onlyWithGoals": null,
       "seconds": 6.2,
       "characters": 87,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m09-tape-notime",
@@ -3196,7 +3196,7 @@
       "chapter": "GROUND ZERO",
       "mission": "09",
       "speaker": "ELENA VOSS",
-      "voiceId": null,
+      "voiceId": "VSy05caiuOBJdp42Y45T",
       "text": "There's nobody left here to confirm anything.",
       "direction": "Nearly a laugh. There is nobody left to ask.",
       "source": "recording",
@@ -3213,7 +3213,7 @@
       "onlyWithGoals": null,
       "seconds": 3.4,
       "characters": 45,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m09-tape-plan",
@@ -3238,7 +3238,7 @@
       "onlyWithGoals": null,
       "seconds": 10.3,
       "characters": 148,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m09-tape-kill",
@@ -3246,7 +3246,7 @@
       "chapter": "GROUND ZERO",
       "mission": "09",
       "speaker": "ELENA VOSS",
-      "voiceId": null,
+      "voiceId": "VSy05caiuOBJdp42Y45T",
       "text": "Then you're going to kill them.",
       "direction": "No anger left. A statement.",
       "source": "recording",
@@ -3265,7 +3265,7 @@
       "onlyWithGoals": null,
       "seconds": 2.5,
       "characters": 31,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m09-seven",
@@ -3290,7 +3290,7 @@
       "onlyWithGoals": null,
       "seconds": 1.6,
       "characters": 6,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m09-me",
@@ -3315,7 +3315,7 @@
       "onlyWithGoals": null,
       "seconds": 1.2,
       "characters": 12,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m09-saving",
@@ -3340,7 +3340,7 @@
       "onlyWithGoals": null,
       "seconds": 2.3,
       "characters": 28,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m10-start",
@@ -3365,7 +3365,7 @@
       "onlyWithGoals": null,
       "seconds": 4.5,
       "characters": 61,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m10-there",
@@ -3390,7 +3390,7 @@
       "onlyWithGoals": null,
       "seconds": 6.6,
       "characters": 93,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m10-near",
@@ -3415,7 +3415,7 @@
       "onlyWithGoals": null,
       "seconds": 2.7,
       "characters": 34,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m10-subject",
@@ -3423,7 +3423,7 @@
       "chapter": "GROUND ZERO",
       "mission": "10",
       "speaker": "ELENA VOSS",
-      "voiceId": null,
+      "voiceId": "VSy05caiuOBJdp42Y45T",
       "text": "First patient, day four. He moved his hand. We all cried. … Day nine. He doesn't sleep. He doesn't know us.",
       "direction": "A work log. It starts as the happiest day of her career.",
       "source": "recording",
@@ -3443,7 +3443,7 @@
       "onlyWithGoals": null,
       "seconds": 8.3,
       "characters": 107,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m10-zero",
@@ -3468,7 +3468,7 @@
       "onlyWithGoals": null,
       "seconds": 9.2,
       "characters": 132,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m10-alarm",
@@ -3495,7 +3495,7 @@
       "onlyWithGoals": null,
       "seconds": 6.6,
       "characters": 93,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m10-pack",
@@ -3520,7 +3520,7 @@
       "onlyWithGoals": null,
       "seconds": 3.5,
       "characters": 46,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m10-contact",
@@ -3597,7 +3597,7 @@
       "onlyWithGoals": null,
       "seconds": 3.3,
       "characters": 32,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m10-clear",
@@ -3622,7 +3622,7 @@
       "onlyWithGoals": null,
       "seconds": 7.4,
       "characters": 93,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m10-dock",
@@ -3630,7 +3630,7 @@
       "chapter": "GROUND ZERO",
       "mission": "10",
       "speaker": "ELENA VOSS",
-      "voiceId": null,
+      "voiceId": "VSy05caiuOBJdp42Y45T",
       "text": "Voss, loading dock. I have six of the evacuees with me. The other five didn't reach the stairs. I've opened the doors. We're going into the forest.",
       "direction": "Running, whispering. Leading people. A different woman from the dictation.",
       "source": "recording",
@@ -3649,7 +3649,7 @@
       "onlyWithGoals": null,
       "seconds": 10.2,
       "characters": 147,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m10-six",
@@ -3674,7 +3674,7 @@
       "onlyWithGoals": null,
       "seconds": 2.3,
       "characters": 29,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m10-choice",
@@ -3699,7 +3699,7 @@
       "onlyWithGoals": null,
       "seconds": 8.3,
       "characters": 118,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m10-heard",
@@ -3724,7 +3724,7 @@
       "onlyWithGoals": null,
       "seconds": 4.6,
       "characters": 63,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m10-five",
@@ -3749,7 +3749,7 @@
       "onlyWithGoals": null,
       "seconds": 3.2,
       "characters": 42,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m10-beacon",
@@ -3774,7 +3774,7 @@
       "onlyWithGoals": null,
       "seconds": 7.1,
       "characters": 89,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m11-start",
@@ -3799,7 +3799,7 @@
       "onlyWithGoals": null,
       "seconds": 8.5,
       "characters": 122,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m11-how",
@@ -3824,7 +3824,7 @@
       "onlyWithGoals": null,
       "seconds": 7.1,
       "characters": 101,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m11-stronger",
@@ -3849,7 +3849,7 @@
       "onlyWithGoals": null,
       "seconds": 2.9,
       "characters": 37,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m11-first",
@@ -3874,7 +3874,7 @@
       "onlyWithGoals": null,
       "seconds": 8.5,
       "characters": 121,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m11-camp",
@@ -3899,7 +3899,7 @@
       "onlyWithGoals": null,
       "seconds": 7.5,
       "characters": 95,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m11-close",
@@ -3924,7 +3924,7 @@
       "onlyWithGoals": null,
       "seconds": 6.1,
       "characters": 85,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m11-contact",
@@ -3975,7 +3975,7 @@
       "onlyWithGoals": null,
       "seconds": 5.9,
       "characters": 82,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m11-caught",
@@ -4026,7 +4026,7 @@
       "onlyWithGoals": null,
       "seconds": 8.9,
       "characters": 104,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m11-loop",
@@ -4034,7 +4034,7 @@
       "chapter": "THE LAST HOPE",
       "mission": "11",
       "speaker": "SURVIVOR",
-      "voiceId": null,
+      "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
       "text": "There are seven of us. We can't stay here. We're making for the farms.",
       "direction": "The voice from the cellar again, thinner. Reading from a note so as not to forget anything.",
       "source": "recording",
@@ -4051,7 +4051,7 @@
       "onlyWithGoals": null,
       "seconds": 5.1,
       "characters": 70,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m11-loop-two",
@@ -4059,7 +4059,7 @@
       "chapter": "THE LAST HOPE",
       "mission": "11",
       "speaker": "SURVIVOR",
-      "voiceId": null,
+      "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
       "text": "There's a relay station on the ridge. If you can reach it, call us. We listen every hour. … We'll keep listening.",
       "direction": "The same. At the end he is no longer reading.",
       "source": "recording",
@@ -4078,7 +4078,7 @@
       "onlyWithGoals": null,
       "seconds": 8.7,
       "characters": 113,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m11-him",
@@ -4103,7 +4103,7 @@
       "onlyWithGoals": null,
       "seconds": 7.8,
       "characters": 99,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m12-start",
@@ -4130,7 +4130,7 @@
       "onlyWithGoals": null,
       "seconds": 8.7,
       "characters": 125,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m12-past",
@@ -4155,7 +4155,7 @@
       "onlyWithGoals": null,
       "seconds": 7.7,
       "characters": 110,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m12-dead",
@@ -4182,7 +4182,7 @@
       "onlyWithGoals": null,
       "seconds": 4.9,
       "characters": 67,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m12-near",
@@ -4207,7 +4207,7 @@
       "onlyWithGoals": null,
       "seconds": 4.7,
       "characters": 64,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m12-contact",
@@ -4258,7 +4258,7 @@
       "onlyWithGoals": null,
       "seconds": 7.3,
       "characters": 91,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m12-caught",
@@ -4309,7 +4309,7 @@
       "onlyWithGoals": null,
       "seconds": 5.7,
       "characters": 68,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m12-someone",
@@ -4317,7 +4317,7 @@
       "chapter": "THE LAST HOPE",
       "mission": "12",
       "speaker": "ELENA VOSS",
-      "voiceId": null,
+      "voiceId": "VSy05caiuOBJdp42Y45T",
       "text": "Is someone there?",
       "direction": "Whispering. She has picked up the radio without much hope.",
       "source": "radio",
@@ -4336,7 +4336,7 @@
       "onlyWithGoals": null,
       "seconds": 1.5,
       "characters": 17,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m12-voss",
@@ -4361,7 +4361,7 @@
       "onlyWithGoals": null,
       "seconds": 1,
       "characters": 9,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m12-remember",
@@ -4369,7 +4369,7 @@
       "chapter": "THE LAST HOPE",
       "mission": "12",
       "speaker": "ELENA VOSS",
-      "voiceId": null,
+      "voiceId": "VSy05caiuOBJdp42Y45T",
       "text": "I remember your voice.",
       "direction": "No accusation. That is for the listener to put there.",
       "source": "radio",
@@ -4386,7 +4386,7 @@
       "onlyWithGoals": null,
       "seconds": 1.9,
       "characters": 22,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m12-should",
@@ -4411,7 +4411,7 @@
       "onlyWithGoals": null,
       "seconds": 5,
       "characters": 57,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m12-farm",
@@ -4419,7 +4419,7 @@
       "chapter": "THE LAST HOPE",
       "mission": "12",
       "speaker": "ELENA VOSS",
-      "voiceId": null,
+      "voiceId": "VSy05caiuOBJdp42Y45T",
       "text": "Six, and me. We're in a farmhouse below the ridge. They're all around it. They've been trying the doors since dark.",
       "direction": "Glad to be asked something she can answer. Something scrapes along a wall behind her.",
       "source": "radio",
@@ -4436,7 +4436,7 @@
       "onlyWithGoals": null,
       "seconds": 8.1,
       "characters": 115,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m12-coming",
@@ -4461,7 +4461,7 @@
       "onlyWithGoals": null,
       "seconds": 3.4,
       "characters": 45,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m12-who",
@@ -4469,7 +4469,7 @@
       "chapter": "THE LAST HOPE",
       "mission": "12",
       "speaker": "ELENA VOSS",
-      "voiceId": null,
+      "voiceId": "VSy05caiuOBJdp42Y45T",
       "text": "How many?",
       "direction": "Scientist's question.",
       "source": "radio",
@@ -4486,7 +4486,7 @@
       "onlyWithGoals": null,
       "seconds": 1,
       "characters": 9,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m12-one",
@@ -4511,7 +4511,7 @@
       "onlyWithGoals": null,
       "seconds": 0.7,
       "characters": 4,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m13-start",
@@ -4536,7 +4536,7 @@
       "onlyWithGoals": null,
       "seconds": 8.3,
       "characters": 119,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m13-hold",
@@ -4544,7 +4544,7 @@
       "chapter": "THE LAST HOPE",
       "mission": "13",
       "speaker": "ELENA VOSS",
-      "voiceId": null,
+      "voiceId": "VSy05caiuOBJdp42Y45T",
       "text": "This is Voss, at the farm. We've pushed everything we could move against the doors. Take the time you need. … Only, please, not more than that.",
       "direction": "On the farm's small radio, keeping her voice down for the others' sake. Something heavy is dragged across a floor.",
       "source": "radio",
@@ -4561,7 +4561,7 @@
       "onlyWithGoals": null,
       "seconds": 10.7,
       "characters": 143,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m13-delay",
@@ -4586,7 +4586,7 @@
       "onlyWithGoals": null,
       "seconds": 6.3,
       "characters": 88,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m13-turning",
@@ -4613,7 +4613,7 @@
       "onlyWithGoals": null,
       "seconds": 7,
       "characters": 99,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m13-quiet",
@@ -4621,7 +4621,7 @@
       "chapter": "THE LAST HOPE",
       "mission": "13",
       "speaker": "ELENA VOSS",
-      "voiceId": null,
+      "voiceId": "VSy05caiuOBJdp42Y45T",
       "text": "They've gone from the windows. … The others keep asking if it's you out there, the one who brought the medicine. I've told them I don't know.",
       "direction": "The noise outside has stopped. She does not trust it yet.",
       "source": "radio",
@@ -4638,7 +4638,7 @@
       "onlyWithGoals": null,
       "seconds": 10.6,
       "characters": 141,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m13-raven",
@@ -4663,7 +4663,7 @@
       "onlyWithGoals": null,
       "seconds": 5.4,
       "characters": 75,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m13-contact",
@@ -4714,7 +4714,7 @@
       "onlyWithGoals": null,
       "seconds": 6.5,
       "characters": 92,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m13-caught",
@@ -4739,7 +4739,7 @@
       "onlyWithGoals": null,
       "seconds": 3.8,
       "characters": 39,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m13-seven",
@@ -4747,7 +4747,7 @@
       "chapter": "THE LAST HOPE",
       "mission": "13",
       "speaker": "SURVIVOR",
-      "voiceId": null,
+      "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
       "text": "Seven?",
       "direction": "Through a gap in the door. He does not dare to believe it.",
       "source": "clean",
@@ -4764,7 +4764,7 @@
       "onlyWithGoals": null,
       "seconds": 0.8,
       "characters": 6,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m13-its-you",
@@ -4772,7 +4772,7 @@
       "chapter": "THE LAST HOPE",
       "mission": "13",
       "speaker": "SURVIVOR",
-      "voiceId": null,
+      "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
       "text": "It's you.",
       "direction": "He opens the door.",
       "source": "clean",
@@ -4789,7 +4789,7 @@
       "onlyWithGoals": null,
       "seconds": 1,
       "characters": 9,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m13-medicine",
@@ -4797,7 +4797,7 @@
       "chapter": "THE LAST HOPE",
       "mission": "13",
       "speaker": "SURVIVOR",
-      "voiceId": null,
+      "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
       "text": "You're the one who brought us the medicine.",
       "direction": "Turning to the others inside, explaining who this is.",
       "source": "clean",
@@ -4814,7 +4814,7 @@
       "onlyWithGoals": null,
       "seconds": 3.3,
       "characters": 43,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m13-five",
@@ -4822,7 +4822,7 @@
       "chapter": "THE LAST HOPE",
       "mission": "13",
       "speaker": "SURVIVOR",
-      "voiceId": null,
+      "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
       "text": "There's six of us left. The other five held a door, so that we could reach the stairs. I wanted you to hear it from me.",
       "direction": "He has decided to be the one who says it. Straight, and only once.",
       "source": "clean",
@@ -4839,7 +4839,7 @@
       "onlyWithGoals": null,
       "seconds": 8.3,
       "characters": 119,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m13-signed",
@@ -4847,7 +4847,7 @@
       "chapter": "THE LAST HOPE",
       "mission": "13",
       "speaker": "ELENA VOSS",
-      "voiceId": null,
+      "voiceId": "VSy05caiuOBJdp42Y45T",
       "text": "I signed the authorization. You've read that. I knew we were taking risks. I just didn't think the price would be this.",
       "direction": "Beside you in the helicopter, over the noise. She has been waiting for someone to say it to.",
       "source": "clean",
@@ -4864,7 +4864,7 @@
       "onlyWithGoals": null,
       "seconds": 8.3,
       "characters": 119,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m13-tried",
@@ -4889,7 +4889,7 @@
       "onlyWithGoals": null,
       "seconds": 1.8,
       "characters": 21,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m13-late",
@@ -4897,7 +4897,7 @@
       "chapter": "THE LAST HOPE",
       "mission": "13",
       "speaker": "ELENA VOSS",
-      "voiceId": null,
+      "voiceId": "VSy05caiuOBJdp42Y45T",
       "text": "I tried when it was too late. That isn't the same.",
       "direction": "Not accepting it. Kindly.",
       "source": "clean",
@@ -4914,7 +4914,7 @@
       "onlyWithGoals": null,
       "seconds": 3.7,
       "characters": 50,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m13-data",
@@ -4922,7 +4922,7 @@
       "chapter": "THE LAST HOPE",
       "mission": "13",
       "speaker": "ELENA VOSS",
-      "voiceId": null,
+      "voiceId": "VSy05caiuOBJdp42Y45T",
       "text": "I have all our data with me. It isn't a cure. But someone out there could use it to start looking for one.",
       "direction": "Exact. She will not oversell it.",
       "source": "clean",
@@ -4939,7 +4939,7 @@
       "onlyWithGoals": null,
       "seconds": 7.5,
       "characters": 106,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m14-start",
@@ -4966,7 +4966,7 @@
       "onlyWithGoals": null,
       "seconds": 8.1,
       "characters": 115,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m14-loud",
@@ -4993,7 +4993,7 @@
       "onlyWithGoals": null,
       "seconds": 7.7,
       "characters": 109,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m14-sending",
@@ -5020,7 +5020,7 @@
       "onlyWithGoals": null,
       "seconds": 2.9,
       "characters": 37,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m14-quarter",
@@ -5047,7 +5047,7 @@
       "onlyWithGoals": null,
       "seconds": 2.5,
       "characters": 31,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m14-his-file",
@@ -5055,7 +5055,7 @@
       "chapter": "THE LAST HOPE",
       "mission": "14",
       "speaker": "ELENA VOSS",
-      "voiceId": null,
+      "voiceId": "VSy05caiuOBJdp42Y45T",
       "text": "It's Voss. I can see it going out. That's his file, the man on the ward. He used to ask me every morning when he could go home.",
       "direction": "From the safety zone, watching the same transfer. She is not explaining anything. She is remembering him.",
       "source": "radio",
@@ -5072,7 +5072,7 @@
       "onlyWithGoals": null,
       "seconds": 8.9,
       "characters": 127,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m14-half",
@@ -5100,7 +5100,7 @@
       "onlyWithGoals": null,
       "seconds": 2.7,
       "characters": 23,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m14-nothing",
@@ -5127,7 +5127,7 @@
       "onlyWithGoals": null,
       "seconds": 5.7,
       "characters": 80,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m14-back",
@@ -5154,7 +5154,7 @@
       "onlyWithGoals": null,
       "seconds": 2.3,
       "characters": 17,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m14-last",
@@ -5182,7 +5182,7 @@
       "onlyWithGoals": null,
       "seconds": 3.7,
       "characters": 38,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m14-engine",
@@ -5190,7 +5190,7 @@
       "chapter": "THE LAST HOPE",
       "mission": "14",
       "speaker": "ELENA VOSS",
-      "voiceId": null,
+      "voiceId": "VSy05caiuOBJdp42Y45T",
       "text": "Voss again. Has she told you where she's sitting? … That engine's very close to her. I asked if she was alright, and she talked about the relays.",
       "direction": "Low, so that Watchtower will not hear. A scientist who has noticed something and does not like it.",
       "source": "radio",
@@ -5207,7 +5207,7 @@
       "onlyWithGoals": null,
       "seconds": 10.9,
       "characters": 145,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m14-hold",
@@ -5235,7 +5235,7 @@
       "onlyWithGoals": null,
       "seconds": 2.9,
       "characters": 38,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m14-contact",
@@ -5288,7 +5288,7 @@
       "onlyWithGoals": null,
       "seconds": 5.7,
       "characters": 79,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m14-caught",
@@ -5322,7 +5322,7 @@
       "chapter": "THE LAST HOPE",
       "mission": "14",
       "speaker": "UNKNOWN STATION",
-      "voiceId": null,
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
       "text": "Transmission received.",
       "direction": "From very far away. Careful with every word.",
       "source": "radio",
@@ -5339,7 +5339,7 @@
       "onlyWithGoals": null,
       "seconds": 1.9,
       "characters": 22,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m14-integrity",
@@ -5347,7 +5347,7 @@
       "chapter": "THE LAST HOPE",
       "mission": "14",
       "speaker": "UNKNOWN STATION",
-      "voiceId": null,
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
       "text": "Data integrity confirmed.",
       "direction": "Reading a result.",
       "source": "radio",
@@ -5364,7 +5364,7 @@
       "onlyWithGoals": null,
       "seconds": 2.1,
       "characters": 25,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m14-have-it",
@@ -5372,7 +5372,7 @@
       "chapter": "THE LAST HOPE",
       "mission": "14",
       "speaker": "UNKNOWN STATION",
-      "voiceId": null,
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
       "text": "We have it.",
       "direction": "A person, suddenly.",
       "source": "radio",
@@ -5389,7 +5389,7 @@
       "onlyWithGoals": null,
       "seconds": 1.1,
       "characters": 11,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m14-did-it",
@@ -5416,7 +5416,7 @@
       "onlyWithGoals": null,
       "seconds": 4.3,
       "characters": 46,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m14-raven",
@@ -5443,7 +5443,7 @@
       "onlyWithGoals": null,
       "seconds": 3.5,
       "characters": 47,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m14-and-seven",
@@ -5470,7 +5470,7 @@
       "onlyWithGoals": null,
       "seconds": 1.1,
       "characters": 10,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m14-thank-you",
@@ -5498,7 +5498,7 @@
       "onlyWithGoals": null,
       "seconds": 1.1,
       "characters": 10,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m15-located",
@@ -5523,7 +5523,7 @@
       "onlyWithGoals": null,
       "seconds": 5.3,
       "characters": 74,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m15-company",
@@ -5548,7 +5548,7 @@
       "onlyWithGoals": null,
       "seconds": 8,
       "characters": 114,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m15-what",
@@ -5576,7 +5576,7 @@
       "onlyWithGoals": null,
       "seconds": 5.9,
       "characters": 70,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m15-order",
@@ -5603,7 +5603,7 @@
       "onlyWithGoals": null,
       "seconds": 2.8,
       "characters": 36,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m15-another",
@@ -5630,7 +5630,7 @@
       "onlyWithGoals": null,
       "seconds": 2.1,
       "characters": 25,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m15-please",
@@ -5657,7 +5657,7 @@
       "onlyWithGoals": null,
       "seconds": 2.4,
       "characters": 18,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m15-rotors",
@@ -5682,7 +5682,7 @@
       "onlyWithGoals": null,
       "seconds": 5.2,
       "characters": 72,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m15-contact",
@@ -5707,7 +5707,7 @@
       "onlyWithGoals": null,
       "seconds": 1.9,
       "characters": 23,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m15-late-fail",
@@ -5732,7 +5732,7 @@
       "onlyWithGoals": null,
       "seconds": 5.9,
       "characters": 83,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m15-caught",
@@ -5757,7 +5757,7 @@
       "onlyWithGoals": null,
       "seconds": 3.7,
       "characters": 38,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m15-seven",
@@ -5782,7 +5782,7 @@
       "onlyWithGoals": null,
       "seconds": 0.8,
       "characters": 6,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m15-came-back",
@@ -5807,7 +5807,7 @@
       "onlyWithGoals": null,
       "seconds": 1.3,
       "characters": 14,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m15-aboard",
@@ -5832,7 +5832,7 @@
       "onlyWithGoals": null,
       "seconds": 2.3,
       "characters": 29,
-      "status": "NEW"
+      "status": "REUSE"
     }
   ],
   "narrations": [
@@ -5849,7 +5849,7 @@
       "settings": "narration",
       "seconds": 27.8,
       "characters": 411,
-      "status": "REPLACE"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m01-debrief",
@@ -5909,7 +5909,7 @@
       "settings": "narration",
       "seconds": 29.3,
       "characters": 433,
-      "status": "REPLACE"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m03-debrief",
@@ -5924,7 +5924,7 @@
       "settings": "narration",
       "seconds": 12.5,
       "characters": 182,
-      "status": "REPLACE"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m04-briefing",
@@ -5939,7 +5939,7 @@
       "settings": "narration",
       "seconds": 25.7,
       "characters": 380,
-      "status": "REPLACE"
+      "status": "REUSE"
     },
     {
       "cueId": "tf-m04-debrief",
@@ -5984,7 +5984,7 @@
       "settings": "narration",
       "seconds": 16.7,
       "characters": 244,
-      "status": "REPLACE"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m06-briefing",
@@ -5999,7 +5999,7 @@
       "settings": "narration",
       "seconds": 35.6,
       "characters": 528,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m06-debrief",
@@ -6014,7 +6014,7 @@
       "settings": "narration",
       "seconds": 11.9,
       "characters": 172,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m07-briefing",
@@ -6029,7 +6029,7 @@
       "settings": "narration",
       "seconds": 29,
       "characters": 429,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m07-debrief",
@@ -6044,7 +6044,7 @@
       "settings": "narration",
       "seconds": 12.7,
       "characters": 184,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m08-briefing",
@@ -6059,7 +6059,7 @@
       "settings": "narration",
       "seconds": 31.5,
       "characters": 466,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m08-debrief",
@@ -6074,7 +6074,7 @@
       "settings": "narration",
       "seconds": 11.6,
       "characters": 168,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m09-briefing",
@@ -6089,7 +6089,7 @@
       "settings": "narration",
       "seconds": 34.1,
       "characters": 506,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m09-debrief",
@@ -6104,7 +6104,7 @@
       "settings": "narration",
       "seconds": 13.2,
       "characters": 192,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m10-briefing",
@@ -6119,7 +6119,7 @@
       "settings": "narration",
       "seconds": 27.2,
       "characters": 402,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "gz-m10-debrief",
@@ -6134,7 +6134,7 @@
       "settings": "narration",
       "seconds": 15.7,
       "characters": 230,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m11-briefing",
@@ -6149,7 +6149,7 @@
       "settings": "narration",
       "seconds": 28.3,
       "characters": 418,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m11-debrief",
@@ -6164,7 +6164,7 @@
       "settings": "narration",
       "seconds": 13.7,
       "characters": 200,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m12-briefing",
@@ -6179,7 +6179,7 @@
       "settings": "narration",
       "seconds": 31.2,
       "characters": 462,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m12-debrief",
@@ -6194,7 +6194,7 @@
       "settings": "narration",
       "seconds": 6.7,
       "characters": 94,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m13-briefing",
@@ -6209,7 +6209,7 @@
       "settings": "narration",
       "seconds": 28.8,
       "characters": 426,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m13-debrief",
@@ -6224,7 +6224,7 @@
       "settings": "narration",
       "seconds": 13.5,
       "characters": 197,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m14-briefing",
@@ -6239,7 +6239,7 @@
       "settings": "narration",
       "seconds": 37.7,
       "characters": 560,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m14-debrief",
@@ -6254,7 +6254,7 @@
       "settings": "narration",
       "seconds": 10.7,
       "characters": 155,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m15-briefing",
@@ -6269,7 +6269,7 @@
       "settings": "narration",
       "seconds": 23.5,
       "characters": 347,
-      "status": "NEW"
+      "status": "REUSE"
     },
     {
       "cueId": "tlh-m15-debrief",
@@ -6284,7 +6284,7 @@
       "settings": "narration",
       "seconds": 15.9,
       "characters": 232,
-      "status": "NEW"
+      "status": "REUSE"
     }
   ],
   "unused": [
@@ -6302,8 +6302,8 @@
       "id": "doorKnock",
       "file": "public/campaign/sfx/door-knock.mp3",
       "plannedFile": "public/campaign/sfx/door-knock.mp3",
-      "status": "REPLACE",
-      "seconds": 3,
+      "status": "REUSE",
+      "seconds": 1.6,
       "brief": "THE DOOR MOTIF, part 1. Knuckles, then a flat hand, on a heavy metal door: three, a pause, two. Heard from outside, close. The same take is used in missions 01 and 15.",
       "missions": [
         "01",
@@ -6315,7 +6315,7 @@
       "id": "doorUnlock",
       "file": "public/campaign/sfx/door-unlock.mp3",
       "plannedFile": "public/campaign/sfx/door-unlock.mp3",
-      "status": "REPLACE",
+      "status": "REUSE",
       "seconds": 2.5,
       "brief": "THE DOOR MOTIF, part 2. A heavy bolt drawn back, then a lock turning. Metal, dry, close. Missions 01 and 15.",
       "missions": [
@@ -6328,8 +6328,8 @@
       "id": "doorOpen",
       "file": "public/campaign/sfx/door-open.mp3",
       "plannedFile": "public/campaign/sfx/door-open.mp3",
-      "status": "REPLACE",
-      "seconds": 3,
+      "status": "REUSE",
+      "seconds": 2.8,
       "brief": "THE DOOR MOTIF, part 3. A heavy metal door giving way on tired hinges, air moving. Missions 01 and 15.",
       "missions": [
         "01",
@@ -6351,10 +6351,10 @@
     },
     {
       "id": "breathing",
-      "file": null,
+      "file": "public/campaign/sfx/breathing.mp3",
       "plannedFile": "public/campaign/sfx/breathing.mp3",
-      "status": "NEW",
-      "seconds": 6,
+      "status": "REUSE",
+      "seconds": 5.7,
       "brief": "THE DOOR MOTIF, part 4. One person breathing after running, close to the microphone, trying to be quiet. Neither male nor female. No voice.",
       "missions": [
         "01",
@@ -6364,10 +6364,10 @@
     },
     {
       "id": "infectedAtDoor",
-      "file": null,
+      "file": "public/campaign/sfx/infected-at-door.mp3",
       "plannedFile": "public/campaign/sfx/infected-at-door.mp3",
-      "status": "NEW",
-      "seconds": 5,
+      "status": "REUSE",
+      "seconds": 4.4,
       "brief": "Several infected near and closing, outdoors, heard past a metal door. Dragging feet, throat sounds, no screams.",
       "missions": [
         "01",
@@ -6376,10 +6376,10 @@
     },
     {
       "id": "infectedDistant",
-      "file": null,
+      "file": "public/campaign/sfx/infected-distant.mp3",
       "plannedFile": "public/campaign/sfx/infected-distant.mp3",
-      "status": "NEW",
-      "seconds": 8,
+      "status": "REUSE",
+      "seconds": 4.9,
       "brief": "Infected far away behind walls, heard through an open radio microphone. Barely there.",
       "missions": [
         "14"
@@ -6389,7 +6389,7 @@
       "id": "signalPing",
       "file": "public/campaign/sfx/signal-ping.mp3",
       "plannedFile": "public/campaign/sfx/signal-ping.mp3",
-      "status": "REPLACE",
+      "status": "REUSE",
       "seconds": 1.2,
       "brief": "Signal tracking: one soft radio beacon tone with a short tail. Played more often as the signal gets stronger.",
       "missions": [
@@ -6401,7 +6401,7 @@
       "id": "interference",
       "file": "public/campaign/sfx/interference.mp3",
       "plannedFile": "public/campaign/sfx/interference.mp3",
-      "status": "REPLACE",
+      "status": "REUSE",
       "seconds": 2,
       "brief": "Radio interference swelling over a voice and cutting it off. No squeal.",
       "missions": [
@@ -6415,7 +6415,7 @@
       "id": "signalLost",
       "file": "public/campaign/sfx/signal-lost.mp3",
       "plannedFile": "public/campaign/sfx/signal-lost.mp3",
-      "status": "REPLACE",
+      "status": "REUSE",
       "seconds": 1.5,
       "brief": "A radio carrier dropping out: a short burst, then nothing.",
       "missions": [
@@ -6429,7 +6429,7 @@
       "id": "tapeStart",
       "file": "public/campaign/sfx/tape-start.mp3",
       "plannedFile": "public/campaign/sfx/tape-start.mp3",
-      "status": "REPLACE",
+      "status": "REUSE",
       "seconds": 1,
       "brief": "An old recording starting: a click and low hiss. Opens every archived recording.",
       "missions": [
@@ -6444,7 +6444,7 @@
       "id": "tapeStop",
       "file": "public/campaign/sfx/tape-stop.mp3",
       "plannedFile": "public/campaign/sfx/tape-stop.mp3",
-      "status": "REPLACE",
+      "status": "REUSE",
       "seconds": 1,
       "brief": "The recording ending: hiss, a click, nothing.",
       "missions": [
@@ -6457,9 +6457,9 @@
     },
     {
       "id": "generatorStart",
-      "file": null,
+      "file": "public/campaign/sfx/generator-start.mp3",
       "plannedFile": "public/campaign/sfx/generator-start.mp3",
-      "status": "NEW",
+      "status": "REUSE",
       "seconds": 6,
       "brief": "A large diesel emergency generator turning over twice and catching, in a concrete room.",
       "missions": [
@@ -6470,7 +6470,7 @@
       "id": "generatorHum",
       "file": "public/campaign/sfx/generator-hum.mp3",
       "plannedFile": "public/campaign/sfx/generator-hum.mp3",
-      "status": "REPLACE",
+      "status": "REUSE",
       "seconds": 12,
       "brief": "The generator and its cooling fans running, heard through a radio microphone in the next room. Loops under speech.",
       "missions": [
@@ -6480,10 +6480,10 @@
     },
     {
       "id": "powerDown",
-      "file": null,
+      "file": "public/campaign/sfx/power-down.mp3",
       "plannedFile": "public/campaign/sfx/power-down.mp3",
-      "status": "NEW",
-      "seconds": 5,
+      "status": "REUSE",
+      "seconds": 4.7,
       "brief": "The generator being shut off and running down to silence.",
       "missions": [
         "15"
@@ -6493,8 +6493,8 @@
       "id": "metalImpact",
       "file": "public/campaign/sfx/metal-impact.mp3",
       "plannedFile": "public/campaign/sfx/metal-impact.mp3",
-      "status": "REPLACE",
-      "seconds": 2,
+      "status": "REUSE",
+      "seconds": 1.6,
       "brief": "One heavy blow against a metal door, heard from inside through a radio microphone.",
       "missions": [
         "14"
@@ -6502,10 +6502,10 @@
     },
     {
       "id": "siren",
-      "file": null,
+      "file": "public/campaign/sfx/siren.mp3",
       "plannedFile": "public/campaign/sfx/siren.mp3",
-      "status": "NEW",
-      "seconds": 10,
+      "status": "REUSE",
+      "seconds": 9.4,
       "brief": "A damaged civil-defence siren: a weak motor, the tone sagging and catching. Distant, outdoors.",
       "missions": [
         "12",
@@ -6514,9 +6514,9 @@
     },
     {
       "id": "alarm",
-      "file": null,
+      "file": "public/campaign/sfx/alarm.mp3",
       "plannedFile": "public/campaign/sfx/alarm.mp3",
-      "status": "NEW",
+      "status": "REUSE",
       "seconds": 6,
       "brief": "A building alarm inside a concrete facility. Dated, harsh, not too loud.",
       "missions": [
@@ -6525,10 +6525,10 @@
     },
     {
       "id": "rotorsFar",
-      "file": null,
+      "file": "public/campaign/sfx/rotors-far.mp3",
       "plannedFile": "public/campaign/sfx/rotors-far.mp3",
-      "status": "NEW",
-      "seconds": 8,
+      "status": "REUSE",
+      "seconds": 7.2,
       "brief": "A helicopter a long way off, coming closer, outdoors at dawn.",
       "missions": [
         "15"
@@ -6549,9 +6549,9 @@
     },
     {
       "id": "relayOnline",
-      "file": null,
+      "file": "public/campaign/sfx/relay-online.mp3",
       "plannedFile": "public/campaign/sfx/relay-online.mp3",
-      "status": "NEW",
+      "status": "REUSE",
       "seconds": 3,
       "brief": "An old relay station coming alive: a contactor, a transformer hum settling, one clean tone.",
       "missions": [
@@ -6564,50 +6564,50 @@
     {
       "voice": "WATCHTOWER",
       "voiceId": "Qbw4VpyUrHEG7NigKzty",
-      "newFiles": 114,
+      "newFiles": 0,
       "replaceFiles": 0,
-      "characters": 8474,
-      "seconds": 639
+      "characters": 0,
+      "seconds": 0
     },
     {
       "voice": "RAVEN TWO",
       "voiceId": "SAxJUlDKRc79XAyeWyMu",
-      "newFiles": 10,
+      "newFiles": 0,
       "replaceFiles": 0,
-      "characters": 731,
-      "seconds": 53
+      "characters": 0,
+      "seconds": 0
     },
     {
       "voice": "SURVIVOR",
-      "voiceId": null,
-      "newFiles": 15,
+      "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
+      "newFiles": 0,
       "replaceFiles": 0,
-      "characters": 798,
-      "seconds": 64
+      "characters": 0,
+      "seconds": 0
     },
     {
       "voice": "ELENA VOSS",
-      "voiceId": null,
-      "newFiles": 18,
+      "voiceId": "VSy05caiuOBJdp42Y45T",
+      "newFiles": 0,
       "replaceFiles": 0,
-      "characters": 1580,
-      "seconds": 116
+      "characters": 0,
+      "seconds": 0
     },
     {
       "voice": "UNKNOWN STATION",
-      "voiceId": null,
-      "newFiles": 3,
+      "voiceId": "SAz9YHcvj6GT2YYXdXww",
+      "newFiles": 0,
       "replaceFiles": 0,
-      "characters": 58,
-      "seconds": 5
+      "characters": 0,
+      "seconds": 0
     },
     {
       "voice": "NARRATOR",
       "voiceId": "Vep3bcB7LhKa3wfjMiI6",
-      "newFiles": 20,
-      "replaceFiles": 5,
-      "characters": 8018,
-      "seconds": 544
+      "newFiles": 0,
+      "replaceFiles": 0,
+      "characters": 0,
+      "seconds": 0
     }
   ]
 }

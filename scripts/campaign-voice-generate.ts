@@ -96,25 +96,28 @@ const NARRATION_FILTER = "[0:a]aresample=48000,aformat=channel_layouts=mono,adel
 const RECORDING_FILTER = (durationS: number) => `[0:a]aresample=48000,aformat=channel_layouts=mono,adelay=200:all=1,apad=pad_dur=0.3,highpass=f=300,lowpass=f=3000,vibrato=f=0.7:d=0.02,acompressor=threshold=0.1:ratio=4:attack=5:release=120:makeup=2.5,asoftclip=type=tanh:threshold=0.8[v];anoisesrc=color=pink:duration=${(durationS + 0.5).toFixed(2)}:sample_rate=48000:seed=11,highpass=f=400,lowpass=f=5000,volume=0.014[n];[v][n]amix=inputs=2:duration=shortest:normalize=0,pan=stereo|c0=c0|c1=c0[m]`;
 
 type Chain = Speaker["radio"] | "narration" | "recording" | "clean";
-function build(take: string, out: string, kind: Chain): { I: number; TP: number; duration: number; bytes: number } {
+function build(take: string, out: string, kind: Chain, tempo = 1): { I: number; TP: number; duration: number; bytes: number } {
   const tmp = `${out}.tmp.wav`;
-  const dur = loudness(take).duration;
+  const dur = loudness(take).duration / tempo;
+  const slow = tempo === 1 ? "" : `[0:a]rubberband=tempo=${tempo}:transients=smooth:formant=preserved[s];`;
   const target = kind === "narration" ? NARRATION_LUFS : TARGET_LUFS;
-  execFileSync("ffmpeg", ["-hide_banner", "-v", "error", "-y", "-i", take, "-filter_complex", kind === "narration" || kind === "clean" ? NARRATION_FILTER : kind === "recording" ? RECORDING_FILTER(dur) : radioFilter(kind, dur), "-map", "[m]", "-c:a", "pcm_s16le", tmp]);
-  const encode = (gainDb: number) => execFileSync("ffmpeg", ["-hide_banner", "-v", "error", "-y", "-i", tmp, "-af", `volume=${gainDb.toFixed(2)}dB`, "-c:a", "libmp3lame", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-map_metadata", "-1", "-id3v2_version", "0", "-write_xing", "1", out]);
+  execFileSync("ffmpeg", ["-hide_banner", "-v", "error", "-y", "-i", take, "-filter_complex", slow + (kind === "narration" || kind === "clean" ? NARRATION_FILTER : kind === "recording" ? RECORDING_FILTER(dur) : radioFilter(kind, dur)).replace("[0:a]", slow ? "[s]" : "[0:a]"), "-map", "[m]", "-c:a", "pcm_s16le", tmp]);
+  const encode = (gainDb: number, limiter: boolean) => execFileSync("ffmpeg", ["-hide_banner", "-v", "error", "-y", "-i", tmp, "-af", `volume=${gainDb.toFixed(2)}dB${limiter ? ",alimiter=limit=0.75:attack=3:release=80:level=disabled" : ""}`, "-c:a", "libmp3lame", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-map_metadata", "-1", "-id3v2_version", "0", "-write_xing", "1", out]);
   const m = loudness(tmp);
   const limit = CEILING_DBTP - 0.5 - m.TP;
-  let gain = Math.min(target - m.I, limit);
-  encode(gain);
+  // A take with high peaks would end up quieter than the others: its peaks are limited instead.
+  const limiter = target - m.I > limit + 0.3;
+  let gain = limiter ? target - m.I : Math.min(target - m.I, limit);
+  encode(gain, limiter);
   // The encoded stereo file does not measure exactly like the mono working file: correct once from what actually came out.
   const got = loudness(out);
-  if (Math.abs(target - got.I) > 0.3) { gain = Math.min(gain + (target - got.I), limit); encode(gain); }
+  if (Math.abs(target - got.I) > 0.3) { gain += target - got.I; if (!limiter) gain = Math.min(gain, limit); encode(gain, limiter); }
   execFileSync("rm", ["-f", tmp]);
   return { ...loudness(out), bytes: statSync(out).size };
 }
 
 /** One file to make: a radio line or a narration. `dir`: where its takes.json lives. */
-interface Job { campaign: string; id: string; text: string; voiceId: string | undefined; who: string; settings: Record<string, unknown>; chain: Chain; take: string; out: string; dir: string }
+interface Job { campaign: string; id: string; text: string; voiceId: string | undefined; who: string; settings: Record<string, unknown>; chain: Chain; tempo?: number; take: string; out: string; dir: string }
 const jobs: Job[] = [];
 for (const c of CAMPAIGNS) {
   const takes = path.join(root, "assets", "audio", "campaign", c.id);
@@ -122,7 +125,7 @@ for (const c of CAMPAIGNS) {
     if (b.recording) continue; // said with another line's recording
     const speaker = c.speakers.find((s) => s.id === b.speaker);
     if (!speaker) throw new Error(`${b.id}: unknown speaker ${b.speaker}`);
-    jobs.push({ campaign: c.id, id: b.id, text: b.text, voiceId: speaker.elevenLabsVoiceId, who: speaker.name, settings: settings(b), chain: b.source === "radio" ? speaker.radio : b.source, dir: takes,
+    jobs.push({ campaign: c.id, id: b.id, text: b.text, voiceId: speaker.elevenLabsVoiceId, who: speaker.name, settings: settings(b), chain: b.source === "radio" ? speaker.radio : b.source, dir: takes, tempo: speaker.tempo,
       take: path.join(takes, `${b.id}.mp3`), out: path.join(root, "public", "campaign", c.id, "voice", `${b.id}.mp3`) });
   }
   if (!c.narrator) continue;
@@ -151,33 +154,45 @@ if (flag("--dry-run")) { for (const j of toGenerate) console.log(`  ${j.id}  ${j
 if (toGenerate.length) {
   if (!process.env.ELEVENLABS_API_KEY) { console.error("ELEVENLABS_API_KEY is not set (put it in the environment, never in code)."); process.exit(1); }
   const client = new ElevenLabsClient();
-  for (const j of toGenerate) {
-    if (!j.voiceId) throw new Error(`${j.who} has no elevenLabsVoiceId in the campaign definition`);
-    const audio = await collect(await client.textToSpeech.convert(j.voiceId, {
-      text: j.text, modelId: MODEL, outputFormat: OUTPUT, languageCode: "en", voiceSettings: j.settings, seed: seedOf(j.id),
-    }));
-    if (audio.length < 2000 || !(audio[0] === 0xff || audio.subarray(0, 3).toString() === "ID3")) throw new Error(`${j.id}: the service did not return an MP3 (${audio.length} bytes)`);
-    mkdirSync(path.dirname(j.take), { recursive: true });
-    writeFileSync(j.take, audio);
-    console.log(`  take  ${j.id}  ${j.who}  ${audio.length} B`);
-  }
+  // Three at a time. Each take is written down as it arrives, so a stop half-way never leads to paying for a line twice.
+  const queue = [...toGenerate];
+  const errors: string[] = [];
+  await Promise.all([0, 1, 2].map(async () => {
+    for (let j = queue.shift(); j; j = queue.shift()) {
+      try {
+        const audio = await collect(await client.textToSpeech.convert(j.voiceId!, {
+          text: j.text, modelId: MODEL, outputFormat: OUTPUT, languageCode: "en", voiceSettings: j.settings, seed: seedOf(j.id),
+        }));
+        if (audio.length < 2000 || !(audio[0] === 0xff || audio.subarray(0, 3).toString() === "ID3")) throw new Error(`the service did not return an MP3 (${audio.length} bytes)`);
+        mkdirSync(path.dirname(j.take), { recursive: true });
+        writeFileSync(j.take, audio);
+        record(j);
+        console.log(`  take  ${j.id}  ${j.who}  ${audio.length} B`);
+      } catch (e) {
+        errors.push(`${j.id}: ${String(e).slice(0, 300)}`);
+        if (errors.length >= 3) queue.length = 0; // something is wrong with the account or the service: stop asking
+      }
+    }
+  }));
+  if (errors.length) { console.error(`not generated:\n  ${errors.join("\n  ")}`); process.exitCode = 1; }
 }
 
-// A record of what the takes were made with, next to them (for whoever regenerates a line later).
-for (const dir of new Set(toGenerate.map((j) => j.dir))) {
-  const file = path.join(dir, "takes.json");
+/** What a take was made with, next to it (for whoever regenerates a line later). */
+function record(j: Job): void {
+  const file = path.join(j.dir, "takes.json");
   const prev = existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as Record<string, unknown>) : {};
-  for (const j of toGenerate.filter((x) => x.dir === dir)) prev[j.id] = { speaker: j.who, voiceId: j.voiceId, model: MODEL, settings: j.settings, seed: seedOf(j.id), text: j.text };
-  writeFileSync(file, JSON.stringify(Object.fromEntries(Object.entries(prev).sort(([a], [b]) => a.localeCompare(b))), null, 2) + "\n");
+  prev[j.id] = { speaker: j.who, voiceId: j.voiceId, model: MODEL, settings: j.settings, seed: seedOf(j.id), text: j.text };
+  writeFileSync(file, JSON.stringify(Object.fromEntries(Object.entries(prev).sort(([x], [y]) => x.localeCompare(y))), null, 2) + "\n");
 }
 
 let built = 0;
 for (const j of jobs) {
   if (!existsSync(j.take)) continue;
   if (changed(j)) { console.log(`  skip  ${j.id}  recorded from an older text`); continue; }
-  if (only && !only.has(j.id) && existsSync(j.out)) continue;
+  // A plain run builds what is missing or new; --build makes every file again.
+  if (existsSync(j.out) && (only ? !only.has(j.id) : !flag("--build") && !toGenerate.includes(j))) continue;
   mkdirSync(path.dirname(j.out), { recursive: true });
-  const r = build(j.take, j.out, j.chain);
+  const r = build(j.take, j.out, j.chain, j.tempo);
   built++;
   console.log(`  built ${j.id.padEnd(22)} ${r.duration.toFixed(1)} s  I ${r.I.toFixed(1)} LUFS  TP ${r.TP.toFixed(1)} dBTP  ${r.bytes} B`);
 }

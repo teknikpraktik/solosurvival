@@ -117,7 +117,7 @@ export function audioManifest(p: Produced): AudioManifest {
     settings: SETTINGS, speakers: [...speakers.values()], lines, narrations,
     unused: Object.entries(p.unused).flatMap(([c, ids]) => ids.map((id) => ({ file: `public/campaign/${c}/voice/${id}.mp3`, note: "Kept, not played: the line is no longer in the story." }))),
     sfx: (Object.keys(SFX) as SfxId[]).map((id) => ({ id, file: SFX[id].file ? `public${SFX[id].file}` : null, plannedFile: SFX[id].file ? `public${SFX[id].file}` : `public/campaign/sfx/${id.replace(/[A-Z]/g, (x) => `-${x.toLowerCase()}`)}.mp3`,
-      status: SFX[id].status === "exists" ? "REUSE" : SFX[id].status === "placeholder" ? "REPLACE" : "NEW", seconds: SFX[id].seconds, brief: SFX[id].brief, missions: usedIn(id) })),
+      status: SFX[id].status === "exists" ? "REUSE" : "NEW", seconds: SFX[id].seconds, brief: SFX[id].brief, missions: usedIn(id) })),
     totals,
   };
 }
@@ -146,13 +146,13 @@ export function audioProduction(a: AudioManifest): string {
 Everything that is said and heard in the campaign, what exists and what is missing. The machine-readable version, with every field per file, is
 \`docs/campaign/regenesis-audio-manifest.json\`. The script to read from beginning to end is \`docs/REGENESIS-COMPLETE-SCRIPT.md\`.
 
-Nothing has been generated for the new script yet. Until a file exists the game shows the line as text (with a soft chime in a match), and a
+${sum("newFiles") + sum("replaceFiles") === 0 ? "**Everything in the script has been recorded, one take per line.** If a text is changed its recording must be made again; until then the game" : "Until a file exists the game"} shows the line as text (with a soft chime in a match), and a
 closing scene holds each line long enough to read it.
 
 ## Summary
 
 ${table(["", "Radio lines and scenes", "Narrator"], [
-    ["REUSE (exists, unchanged)", `${count("REUSE")} lines with ${reusedFiles} files`, ncount("REUSE")],
+    ["REUSE (exists, matches the text)", `${count("REUSE")} lines with ${reusedFiles} files`, ncount("REUSE")],
     ["REPLACE (exists, the text has changed)", count("REPLACE"), ncount("REPLACE")],
     ["NEW", count("NEW"), ncount("NEW")],
     ["UNUSED (kept, not played)", a.unused.length, 0],
@@ -162,18 +162,15 @@ A replaced narration is not played: hearing something else than the screen says 
 
 ## To generate, per voice
 
-${table(["Voice", "ElevenLabs voice", "New files", "Replaced files", "Characters", "≈ length"], [
+${todo.length === 0 ? "Nothing." : table(["Voice", "ElevenLabs voice", "New files", "Replaced files", "Characters", "≈ length"], [
     ...todo.map((t) => [t.voice, t.voiceId ? `\`${t.voiceId}\`` : "**to be chosen**", t.newFiles, t.replaceFiles, t.characters, minutes(t.seconds)]),
     ["**Total**", "", sum("newFiles"), sum("replaceFiles"), sum("characters"), minutes(sum("seconds"))],
   ])}
 
-One take per line. Plan for two or three takes of the lines that carry the story (the confession in 09 and 10, the reunion in 13, everything in
-15), which makes it about ${Math.round(sum("characters") * 1.4 / 100) * 100} characters in practice.
-
 ## How to generate (a separate step; it costs credits)
 
 1. Read \`docs/REGENESIS-COMPLETE-SCRIPT.md\` and settle the text. A changed text means a new take.
-2. Choose voices for the speakers without one and put their ids in \`src/campaign/speakers.ts\`. Watchtower, Raven Two and the narrator keep theirs.
+2. Each speaker's voice is in \`src/campaign/speakers.ts\`. A new speaker needs one there first.
 3. \`npm run campaign:voice:generate -- --dry-run\` lists what would be made and how many characters. It calls nothing.
 4. \`npm run campaign:voice:generate -- --only <ids>\` for a test, then without \`--only\`. The key comes from the environment, never from a file.
 5. \`npm run campaign:voice\` writes the manifests. Commit the takes, the game files and the manifests.
@@ -205,10 +202,10 @@ after the player has left it (\`src/campaign/dialogue.ts\`).
 
 ## Sound effects
 
-${table(["Id", "Status", "File", "≈ s", "Missions", "Brief"], a.sfx.map((s) => [s.id, s.status === "REUSE" ? "REUSE" : s.status === "REPLACE" ? "placeholder, REPLACE" : "NEW", `\`${String(s.plannedFile).replace("public/", "")}\``, s.seconds, (s.missions as string[]).join(", ") || "–", s.brief]))}
+${table(["Id", "Status", "File", "≈ s", "Missions", "Brief"], a.sfx.map((s) => [s.id, s.status === "REUSE" ? "exists" : "NEW", `\`${String(s.plannedFile).replace("public/", "")}\``, s.seconds, (s.missions as string[]).join(", ") || "–", s.brief]))}
 
-Placeholders are simple sounds made locally with ffmpeg (\`scripts/campaign-sfx.ts\`) so the scenes can be played and timed. A NEW sound is
-replaced by its caption until it exists; give it its \`file\` in \`src/campaign/sfx.ts\` when it does.
+Made with ElevenLabs by \`npm run campaign:sfx\` (\`-- --only <name>\` makes one again). The takes are in \`assets/audio/campaign/sfx/\`. A NEW sound
+is replaced by its caption until it exists.
 
 ## New and replaced narrations
 

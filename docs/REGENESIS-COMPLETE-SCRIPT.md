@@ -53,7 +53,7 @@ Chapter 1, THE FALL. Intensity 4 of 10. About 15 minutes.
 <sub>`tf-m01-survivors` · 25 % of the time limit · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 **WATCHTOWER:** They're afraid to open. I don't blame them. Give me time to talk to them, and stay close.  
-<sub>`tf-m01-afraid` · 38 % of the time limit · *Half turned away from the microphone. She has just been talking to them.* · radio · 4 mission information · interruptible: yes · to be recorded</sub>
+<sub>`tf-m01-afraid` · 38 % of the time limit · *Half turned away from the microphone. She has just been talking to them.* · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 **WATCHTOWER:** More reports coming in. It is spreading faster than we can track. Keep them away from that cellar.  
 <sub>`tf-m01-spread` · 50 % of the time limit · radio · 4 mission information · interruptible: yes · recorded</sub>
@@ -62,7 +62,7 @@ Chapter 1, THE FALL. Intensity 4 of 10. About 15 minutes.
 <sub>`tf-m01-minute` · 600 s into the mission · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 **WATCHTOWER:** They'll do it. The cellar door is on your map. Get there and knock.  
-<sub>`tf-m01-door` · the door can be reached · *Clear and quick. This is the instruction that matters.* · radio · 4 mission information · interruptible: yes · to be recorded</sub>
+<sub>`tf-m01-door` · the door can be reached · *Clear and quick. This is the instruction that matters.* · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 ### When an infected is on the player
 
@@ -75,19 +75,19 @@ Chapter 1, THE FALL. Intensity 4 of 10. About 15 minutes.
 <sub>sound: doorKnock</sub>
 
 **SURVIVOR:** Who is it? … How do we know you're not one of them?  
-<sub>`tf-m01-who` · closing scene, after the win · *Through a closed door. Whispering loudly, frightened, trying to sound firm.* · clean voice, no radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`tf-m01-who` · closing scene, after the win · *Through a closed door. Whispering loudly, frightened, trying to sound firm.* · clean voice, no radio · 3 essential story (closing scene) · recorded</sub>
 
 **WATCHTOWER:** This is Watchtower. That's the one who's been drawing them off your street. They're alone out there. They need you to open the door.  
-<sub>`tf-m01-plead` · closing scene, after the win · *Calm and fast. She is asking, not ordering.* · radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`tf-m01-plead` · closing scene, after the win · *Calm and fast. She is asking, not ordering.* · radio · 3 essential story (closing scene) · recorded</sub>
 
 [Behind you, they are getting closer.]  
 <sub>sound: infectedAtDoor</sub>
 
 **SURVIVOR:** There are eleven of us in here. If we're wrong…  
-<sub>`tf-m01-doubt` · closing scene, after the win · *Through the door. Close to tears, thinking aloud.* · clean voice, no radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`tf-m01-doubt` · closing scene, after the win · *Through the door. Close to tears, thinking aloud.* · clean voice, no radio · 3 essential story (closing scene) · recorded</sub>
 
 **WATCHTOWER:** You're not wrong. Please.  
-<sub>`tf-m01-please` · closing scene, after the win · *Quiet. The first time she lets go of the procedure.* · radio · 3 essential story (closing scene) · after 0.8 s of silence · to be recorded</sub>
+<sub>`tf-m01-please` · closing scene, after the win · *Quiet. The first time she lets go of the procedure.* · radio · 3 essential story (closing scene) · after 0.8 s of silence · recorded</sub>
 
 [Silence, 1.6 s]
 
@@ -98,7 +98,7 @@ Chapter 1, THE FALL. Intensity 4 of 10. About 15 minutes.
 <sub>sound: doorOpen</sub>
 
 **SURVIVOR:** In. Come in, quick. Quick!  
-<sub>`tf-m01-inside` · closing scene, after the win · *No door between you now. Urgent whisper, pulling you in.* · clean voice, no radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`tf-m01-inside` · closing scene, after the win · *No door between you now. Urgent whisper, pulling you in.* · clean voice, no radio · 3 essential story (closing scene) · recorded</sub>
 
 [The door slams shut behind you.]  
 <sub>sound: doorClose</sub>
@@ -107,12 +107,12 @@ Chapter 1, THE FALL. Intensity 4 of 10. About 15 minutes.
 <sub>sound: breathing</sub>
 
 **WATCHTOWER:** I need a name for my log. One to six are taken. … You're Runner Seven. Get some rest, Seven.  
-<sub>`tf-m01-seven` · closing scene, after the win · *Relief, held back. A short pause before the number: there is something behind it that she does not say.* · radio · 3 essential story (closing scene) · after 1 s of silence · to be recorded</sub>
+<sub>`tf-m01-seven` · closing scene, after the win · *Relief, held back. A short pause before the number: there is something behind it that she does not say.* · radio · 3 essential story (closing scene) · after 1 s of silence · recorded</sub>
 
 ### If it fails
 
 **WATCHTOWER:** They've barred the door. They waited as long as they dared. Find cover. We try again.  
-<sub>`tf-m01-late-fail` · mission over: out of time · *Flat. She has had to say this before.* · radio · 4 mission information · interruptible: no · to be recorded</sub>
+<sub>`tf-m01-late-fail` · mission over: out of time · *Flat. She has had to say this before.* · radio · 4 mission information · interruptible: no · recorded</sub>
 
 **WATCHTOWER:** Station, respond. … Signal lost.  
 <sub>`tf-m01-caught` · mission over: caught · radio · 4 mission information · interruptible: no · recorded</sub>
@@ -161,7 +161,7 @@ Chapter 1, THE FALL. Intensity 5 of 10. About 20 minutes.
 <sub>`tf-m02-first` · first goal confirmed · three goals · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 **WATCHTOWER:** Medicine collected. Good. One to go.  
-<sub>`tf-m02-first-two` · first goal confirmed · two goals · *As tf-m02-first.* · radio · 4 mission information · interruptible: yes · to be recorded</sub>
+<sub>`tf-m02-first-two` · first goal confirmed · two goals · *As tf-m02-first.* · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 **WATCHTOWER:** Second cache collected. One left. They are gathering between you and it.  
 <sub>`tf-m02-middle` · middle goal confirmed · radio · 4 mission information · interruptible: yes · recorded</sub>
@@ -180,10 +180,10 @@ Chapter 1, THE FALL. Intensity 5 of 10. About 20 minutes.
 <sub>sound: doorKnock</sub>
 
 **SURVIVOR:** You came back.  
-<sub>`tf-m02-came-back` · closing scene, after the win · *Close. Surprised, and then something like shame at being surprised.* · clean voice, no radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`tf-m02-came-back` · closing scene, after the win · *Close. Surprised, and then something like shame at being surprised.* · clean voice, no radio · 3 essential story (closing scene) · recorded</sub>
 
 **SURVIVOR:** Thank you, Seven. You have no idea what this means.  
-<sub>`tf-m02-thanks` · closing scene, after the win · *Hands full of boxes. Quiet, meant.* · clean voice, no radio · 3 essential story (closing scene) · after 1.2 s of silence · to be recorded</sub>
+<sub>`tf-m02-thanks` · closing scene, after the win · *Hands full of boxes. Quiet, meant.* · clean voice, no radio · 3 essential story (closing scene) · after 1.2 s of silence · recorded</sub>
 
 [Silence, 1.5 s]
 
@@ -191,7 +191,7 @@ Chapter 1, THE FALL. Intensity 5 of 10. About 20 minutes.
 <sub>`tf-m02-win` · closing scene, after the win · three goals · radio · 3 essential story (closing scene) · recorded</sub>
 
 **WATCHTOWER:** That is everything. They will make it through the night. … Stand by, Runner. The evacuation routes are closing.  
-<sub>`tf-m02-win-two` · closing scene, after the win · two goals · *As tf-m02-win.* · radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`tf-m02-win-two` · closing scene, after the win · two goals · *As tf-m02-win.* · radio · 3 essential story (closing scene) · recorded</sub>
 
 ### If it fails
 
@@ -239,7 +239,7 @@ Chapter 1, THE FALL. Intensity 6 of 10. About 20 minutes.
 ### During the mission
 
 **WATCHTOWER:** The group's through. They're on the road to NEXAGEN. It's on the official plan, it's been cleared, it's… They'll be fine. You look after yourself.  
-<sub>`tf-m03-plan` · 70 s into the mission · *Ordinary report. The hesitation is small and real; she covers it with the plan. Do not play it as a clue.* · radio · 3 essential story · interruptible: yes, and then said again from the start · to be recorded</sub>
+<sub>`tf-m03-plan` · 70 s into the mission · *Ordinary report. The hesitation is small and real; she covers it with the plan. Do not play it as a clue.* · radio · 3 essential story · interruptible: yes, and then said again from the start · recorded</sub>
 
 **WATCHTOWER:** Careful. Some of them are not following you. They are cutting ahead. Change your route.  
 <sub>`tf-m03-intercept` · first time an infected cuts ahead of the player · radio · 4 mission information · interruptible: yes · recorded</sub>
@@ -261,10 +261,10 @@ Chapter 1, THE FALL. Intensity 6 of 10. About 20 minutes.
 <sub>sound: doorClose</sub>
 
 **WATCHTOWER:** You're in. Gate's sealed. … Seven, the group should have called by now. Eleven people, a working radio, and nothing.  
-<sub>`tf-m03-in` · closing scene, after the win · *Relieved first. Then the thing she has been waiting to say, and does not like.* · radio · 3 essential story (closing scene) · after 0.6 s of silence · to be recorded</sub>
+<sub>`tf-m03-in` · closing scene, after the win · *Relieved first. Then the thing she has been waiting to say, and does not like.* · radio · 3 essential story (closing scene) · after 0.6 s of silence · recorded</sub>
 
 **WATCHTOWER:** It may only be range. There's an old relay network near you. If we can wake it up, I can reach them.  
-<sub>`tf-m03-relays` · closing scene, after the win · *Busy again. Work helps.* · radio · 3 essential story (closing scene) · after 1 s of silence · to be recorded</sub>
+<sub>`tf-m03-relays` · closing scene, after the win · *Busy again. Work helps.* · radio · 3 essential story (closing scene) · after 1 s of silence · recorded</sub>
 
 ### If it fails
 
@@ -307,7 +307,7 @@ Chapter 1, THE FALL. Intensity 5 of 10. About 25 minutes.
 ### Opening radio
 
 **WATCHTOWER:** Two relay sites on your map, in order. At each one, stay inside the zone while I push the signal out. If it gets too close, leave. The signal will wait for you.  
-<sub>`tf-m04-start-two` · mission start · two goals · *As tf-m04-start.* · radio · 4 mission information · interruptible: yes · to be recorded</sub>
+<sub>`tf-m04-start-two` · mission start · two goals · *As tf-m04-start.* · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 **WATCHTOWER:** Three relay sites on your map, in order. At each one, stay inside the zone while I push the signal out. If it gets too close, leave. The signal will wait for you.  
 <sub>`tf-m04-start` · mission start · three goals · radio · 4 mission information · interruptible: yes · recorded</sub>
@@ -327,13 +327,13 @@ Chapter 1, THE FALL. Intensity 5 of 10. About 25 minutes.
 <sub>`tf-m04-first` · first goal confirmed · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 **WATCHTOWER:** NEXAGEN, this is Watchtower. Eleven civilians reached you this afternoon. Confirm, please. … No. Nothing yet.  
-<sub>`tf-m04-call-one` · first goal confirmed · *Formal, calling a station. Then a wait. Then to Seven, lower.* · radio · 3 essential story · interruptible: yes, and then said again from the start · after 1 s of silence · to be recorded</sub>
+<sub>`tf-m04-call-one` · first goal confirmed · *Formal, calling a station. Then a wait. Then to Seven, lower.* · radio · 3 essential story · interruptible: yes, and then said again from the start · after 1 s of silence · recorded</sub>
 
 **WATCHTOWER:** Relay two is live. One more. The main transmitter needs longer.  
 <sub>`tf-m04-middle` · middle goal confirmed · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 **WATCHTOWER:** Anyone from the cellar. If you can hear me, just press the button. You don't have to talk. … All right.  
-<sub>`tf-m04-call-two` · middle goal confirmed · *The procedure is gone. She is talking to people she knows.* · radio · 3 essential story · interruptible: yes, and then said again from the start · after 1 s of silence · to be recorded</sub>
+<sub>`tf-m04-call-two` · middle goal confirmed · *The procedure is gone. She is talking to people she knows.* · radio · 3 essential story · interruptible: yes, and then said again from the start · after 1 s of silence · recorded</sub>
 
 **WATCHTOWER:** The transmissions are pulling them in. More infected heading your way.  
 <sub>`tf-m04-drawn` · 45 % of the time limit · radio · 4 mission information · interruptible: yes · recorded</sub>
@@ -355,13 +355,13 @@ Chapter 1, THE FALL. Intensity 5 of 10. About 25 minutes.
 <sub>`tf-m04-raven` · closing scene, after the win · radio · 3 essential story (closing scene) · after 0.6 s of silence · recorded</sub>
 
 **WATCHTOWER:** Raven Two, I have eleven more at NEXAGEN. Can you take them out?  
-<sub>`tf-m04-eleven` · closing scene, after the win · *Too quick. She has been holding this question.* · radio · 3 essential story (closing scene) · after 0.5 s of silence · to be recorded</sub>
+<sub>`tf-m04-eleven` · closing scene, after the win · *Too quick. She has been holding this question.* · radio · 3 essential story (closing scene) · after 0.5 s of silence · recorded</sub>
 
 **RAVEN TWO:** Nobody's answering at NEXAGEN. And we can't take anyone out. The whole region's sealed. We fly inside the line. Nothing crosses it.  
-<sub>`tf-m04-cordon` · closing scene, after the win · *Plain facts. He is not unkind.* · radio · 3 essential story (closing scene) · after 0.8 s of silence · to be recorded</sub>
+<sub>`tf-m04-cordon` · closing scene, after the win · *Plain facts. He is not unkind.* · radio · 3 essential story (closing scene) · after 0.8 s of silence · recorded</sub>
 
 **WATCHTOWER:** Understood. … Get ready, Seven. One of you at least.  
-<sub>`tf-m04-understood` · closing scene, after the win · *A beat too long before the first word. Then back in control.* · radio · 3 essential story (closing scene) · after 1.5 s of silence · to be recorded</sub>
+<sub>`tf-m04-understood` · closing scene, after the win · *A beat too long before the first word. Then back in control.* · radio · 3 essential story (closing scene) · after 1.5 s of silence · recorded</sub>
 
 ### If it fails
 
@@ -443,7 +443,7 @@ Chapter 1, THE FALL. Intensity 8 of 10. About 30 minutes.
 <sub>`tf-m05-win` · closing scene, after the win · radio · 3 essential story (closing scene) · recorded</sub>
 
 **WATCHTOWER:** Copy, Raven Two. … Good. That's good. There's a safety zone at the far end of the line, Seven. Walls. A roof. Try to sleep.  
-<sub>`tf-m05-zone` · closing scene, after the win · *Tired, and for a moment almost happy.* · radio · 3 essential story (closing scene) · after 1.5 s of silence · to be recorded</sub>
+<sub>`tf-m05-zone` · closing scene, after the win · *Tired, and for a moment almost happy.* · radio · 3 essential story (closing scene) · after 1.5 s of silence · recorded</sub>
 
 [Silence, 3.5 s]
 
@@ -451,15 +451,15 @@ Chapter 1, THE FALL. Intensity 8 of 10. About 30 minutes.
 <sub>sound: interference</sub>
 
 **SURVIVOR:** Watchtower… we're inside NEXAGEN…  
-<sub>`tf-m05-distress` · closing scene, after the win · *The voice from the cellar. Low, close to the microphone, afraid of being heard. Weak signal.* · radio · 3 essential story (closing scene) · after it: interference · to be recorded</sub>
+<sub>`tf-m05-distress` · closing scene, after the win · *The voice from the cellar. Low, close to the microphone, afraid of being heard. Weak signal.* · radio · 3 essential story (closing scene) · after it: interference · recorded</sub>
 
 **SURVIVOR:** You said it was safe.  
-<sub>`tf-m05-safe` · closing scene, after the win · *Not angry. That is what makes it hard to hear.* · radio · 3 essential story (closing scene) · after 0.5 s of silence · after it: signalLost · to be recorded</sub>
+<sub>`tf-m05-safe` · closing scene, after the win · *Not angry. That is what makes it hard to hear.* · radio · 3 essential story (closing scene) · after 0.5 s of silence · after it: signalLost · recorded</sub>
 
 [Silence, 4.0 s]
 
 **WATCHTOWER:** Received at oh-six fourteen. … Seven. That was the cellar.  
-<sub>`tf-m05-heard` · closing scene, after the win · *Almost nothing in the voice. She is writing it down because that is what she does.* · radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`tf-m05-heard` · closing scene, after the win · *Almost nothing in the voice. She is writing it down because that is what she does.* · radio · 3 essential story (closing scene) · recorded</sub>
 
 [Silence, 2.0 s]
 
@@ -520,30 +520,30 @@ Chapter 2, GROUND ZERO. Intensity 4 of 10. About 25 minutes.
 ### Opening radio
 
 **WATCHTOWER:** Seven, this is Watchtower. You got out. You've already done more than anyone had a right to ask of you.  
-<sub>`gz-m06-start` · mission start · *Formal start, then she drops it. She has rehearsed this and it still comes out badly.* · radio · 3 essential story · interruptible: yes, and then said again from the start · to be recorded</sub>
+<sub>`gz-m06-start` · mission start · *Formal start, then she drops it. She has rehearsed this and it still comes out badly.* · radio · 3 essential story · interruptible: yes, and then said again from the start · recorded</sub>
 
 **WATCHTOWER:** But they opened that door for you, Seven. Eleven people in a cellar. And I don't have anyone else I can send.  
-<sub>`gz-m06-ask` · mission start · *Simple. No pressure in it, and she knows that is a kind of pressure.* · radio · 3 essential story · interruptible: yes, and then said again from the start · after 1 s of silence · to be recorded</sub>
+<sub>`gz-m06-ask` · mission start · *Simple. No pressure in it, and she knows that is a kind of pressure.* · radio · 3 essential story · interruptible: yes, and then said again from the start · after 1 s of silence · recorded</sub>
 
 ### During the mission
 
 **WATCHTOWER:** They haven't noticed you. Keep wide of them. If one turns towards you, give it room.  
-<sub>`gz-m06-quiet` · 55 s into the mission · *Practical. Quieter than in chapter 1.* · radio · 4 mission information · interruptible: yes · to be recorded</sub>
+<sub>`gz-m06-quiet` · 55 s into the mission · *Practical. Quieter than in chapter 1.* · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 **WATCHTOWER:** You're close to the Waystation. I can't raise anyone in there.  
-<sub>`gz-m06-near` · 180 m from the goal "gate" · *Careful. She is listening to a dead channel while she talks.* · radio · 4 mission information · interruptible: yes · to be recorded</sub>
+<sub>`gz-m06-near` · 180 m from the goal "gate" · *Careful. She is listening to a dead channel while she talks.* · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 **WATCHTOWER:** It was full two days ago. … Go through the main hall. The radio room's on the far side.  
-<sub>`gz-m06-gate` · goal "gate" confirmed · *Remembering it full of people.* · radio · 3 essential story · interruptible: yes, and then said again from the start · to be recorded</sub>
+<sub>`gz-m06-gate` · goal "gate" confirmed · *Remembering it full of people.* · radio · 3 essential story · interruptible: yes, and then said again from the start · recorded</sub>
 
 **WATCHTOWER:** Bags. Still packed. … Nobody came for them either.  
-<sub>`gz-m06-hall` · goal "hall" confirmed · *You have told her what you see. She takes a moment.* · radio · 3 essential story · interruptible: yes, and then said again from the start · to be recorded</sub>
+<sub>`gz-m06-hall` · goal "hall" confirmed · *You have told her what you see. She takes a moment.* · radio · 3 essential story · interruptible: yes, and then said again from the start · recorded</sub>
 
 **WATCHTOWER:** That's the recorder. I'm copying it over. Stay in the area. You can keep moving.  
-<sub>`gz-m06-power` · time in the zone started at "recorder" · *Technical, low.* · radio · 4 mission information · interruptible: yes · to be recorded</sub>
+<sub>`gz-m06-power` · time in the zone started at "recorder" · *Technical, low.* · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 **WATCHTOWER:** I've got it. But that thing's loud, and they've heard it. Get clear first. Then we'll listen.  
-<sub>`gz-m06-noise` · world event "noise" · *Quick and level. She has heard it start up.* · radio · 4 mission information · interruptible: yes · to be recorded</sub>
+<sub>`gz-m06-noise` · world event "noise" · *Quick and level. She has heard it start up.* · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 ### When an infected is on the player
 
@@ -553,24 +553,24 @@ Chapter 2, GROUND ZERO. Intensity 4 of 10. About 25 minutes.
 ### Closing scene (after the win, before the result)
 
 **WATCHTOWER:** You're clear. … It's from the afternoon they left. Ten to three. The relays were still down, so I never heard it.  
-<sub>`gz-m06-clear` · closing scene, after the win · *Waits until you have your breath. She has not listened to it yet.* · radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`gz-m06-clear` · closing scene, after the win · *Waits until you have your breath. She has not listened to it yet.* · radio · 3 essential story (closing scene) · recorded</sub>
 
 [An old recording begins.]  
 <sub>sound: tapeStart</sub>
 
 **SURVIVOR:** Anyone on this channel. There were people here before us. Patients. They're sick. The doors lock from the outside, and…  
-<sub>`gz-m06-tape-one` · closing scene, after the win · *Whispering into a handheld radio in a corridor. Out of breath. Trying to be useful.* · old recording · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`gz-m06-tape-one` · closing scene, after the win · *Whispering into a handheld radio in a corridor. Out of breath. Trying to be useful.* · old recording · 3 essential story (closing scene) · recorded</sub>
 
 [Something heavy falls. Static.]  
 <sub>sound: interference</sub>
 
 **SURVIVOR:** Don't send anyone else. Please. Whoever's listening. Don't send anyone else.  
-<sub>`gz-m06-tape-two` · closing scene, after the win · *Closer to the microphone. Decided. He has understood that no help should come.* · old recording · 3 essential story (closing scene) · after it: tapeStop · to be recorded</sub>
+<sub>`gz-m06-tape-two` · closing scene, after the win · *Closer to the microphone. Decided. He has understood that no help should come.* · old recording · 3 essential story (closing scene) · after it: tapeStop · recorded</sub>
 
 [Silence, 3.5 s]
 
 **WATCHTOWER:** They weren't calling for help, Seven. That was a warning.  
-<sub>`gz-m06-warning` · closing scene, after the win · *Very quiet. The word 'warning' costs her something. Do not explain why.* · radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`gz-m06-warning` · closing scene, after the win · *Very quiet. The word 'warning' costs her something. Do not explain why.* · radio · 3 essential story (closing scene) · recorded</sub>
 
 [Silence, 1.5 s]
 
@@ -617,21 +617,21 @@ Chapter 2, GROUND ZERO. Intensity 5 of 10. About 25 minutes.
 ### Opening radio
 
 **WATCHTOWER:** That word on the wristbands, Seven. I've been through every list I have. It isn't there. Somebody kept it off.  
-<sub>`gz-m07-start` · mission start · *She has been up all night with this. Guarded, curious.* · radio · 3 essential story · interruptible: yes, and then said again from the start · to be recorded</sub>
+<sub>`gz-m07-start` · mission start · *She has been up all night with this. Guarded, curious.* · radio · 3 essential story · interruptible: yes, and then said again from the start · recorded</sub>
 
 ### During the mission
 
 **WATCHTOWER:** Take the offices in any order. They don't know you're there, so don't rush it.  
-<sub>`gz-m07-plan` · 40 s into the mission · *Practical.* · radio · 4 mission information · interruptible: yes · to be recorded</sub>
+<sub>`gz-m07-plan` · 40 s into the mission · *Practical.* · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 **WATCHTOWER:** Paper, drives, anything with a date on it. Stay in the area. Keep moving if you need to.  
-<sub>`gz-m07-search` · time in the zone started · *Low, close.* · radio · 4 mission information · interruptible: yes · may be repeated after 240 s · to be recorded</sub>
+<sub>`gz-m07-search` · time in the zone started · *Low, close.* · radio · 4 mission information · interruptible: yes · may be repeated after 240 s · recorded</sub>
 
 **WATCHTOWER:** “Regenesis. Restoring lost function after severe injury.” … People who couldn't walk. Who couldn't speak. They were trying to help them.  
-<sub>`gz-m07-brochure` · first goal confirmed · *Reading aloud, then looking up from the page. She had expected something worse.* · radio · 3 essential story · interruptible: yes, and then said again from the start · to be recorded</sub>
+<sub>`gz-m07-brochure` · first goal confirmed · *Reading aloud, then looking up from the page. She had expected something worse.* · radio · 3 essential story · interruptible: yes, and then said again from the start · recorded</sub>
 
 **WATCHTOWER:** “Serious incidents. Trial suspended.” That's last autumn. They stopped it, Seven. They knew, and they stopped it.  
-<sub>`gz-m07-stopped` · middle goal confirmed · *Reading, faster. Something like hope: someone did the right thing.* · radio · 3 essential story · interruptible: yes, and then said again from the start · to be recorded</sub>
+<sub>`gz-m07-stopped` · middle goal confirmed · *Reading, faster. Something like hope: someone did the right thing.* · radio · 3 essential story · interruptible: yes, and then said again from the start · recorded</sub>
 
 ### When an infected is on the player
 
@@ -641,21 +641,21 @@ Chapter 2, GROUND ZERO. Intensity 5 of 10. About 25 minutes.
 ### Closing scene (after the win, before the result)
 
 **WATCHTOWER:** “Serious incidents. Trial suspended.” That's last autumn. They stopped it, Seven.  
-<sub>`gz-m07-stopped-two` · closing scene, after the win · two goals · *As gz-m07-stopped.* · radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`gz-m07-stopped-two` · closing scene, after the win · two goals · *As gz-m07-stopped.* · radio · 3 essential story (closing scene) · recorded</sub>
 
 **WATCHTOWER:** There's one more page. “Approval to resume.” Same trial. Six weeks later.  
-<sub>`gz-m07-resumed` · closing scene, after the win · *Turning a page. The hope goes out of it word by word.* · radio · 3 essential story (closing scene) · after 1 s of silence · to be recorded</sub>
+<sub>`gz-m07-resumed` · closing scene, after the win · *Turning a page. The hope goes out of it word by word.* · radio · 3 essential story (closing scene) · after 1 s of silence · recorded</sub>
 
 [A dictation machine. It still works.]  
 <sub>sound: tapeStart</sub>
 
 **ELENA VOSS:** The committee accepts the remaining risk. So do I. We continue on Monday. Signed, Voss.  
-<sub>`gz-m07-dictation` · closing scene, after the win · *Dictating for the record, tired, entirely sure of herself. This is her before. Not cruel: reasonable.* · old recording · 3 essential story (closing scene) · after it: tapeStop · to be recorded</sub>
+<sub>`gz-m07-dictation` · closing scene, after the win · *Dictating for the record, tired, entirely sure of herself. This is her before. Not cruel: reasonable.* · old recording · 3 essential story (closing scene) · after it: tapeStop · recorded</sub>
 
 [Silence, 2.5 s]
 
 **WATCHTOWER:** E. Voss. … Get yourself somewhere safe, Seven. I need to read this properly.  
-<sub>`gz-m07-voss` · closing scene, after the win · *She knows the name. She almost says so. The change of subject is a fraction too quick.* · radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`gz-m07-voss` · closing scene, after the win · *She knows the name. She almost says so. The change of subject is a fraction too quick.* · radio · 3 essential story (closing scene) · recorded</sub>
 
 [Silence, 1.2 s]
 
@@ -701,21 +701,21 @@ Chapter 2, GROUND ZERO. Intensity 8 of 10. About 25 minutes.
 ### Opening radio
 
 **WATCHTOWER:** That page with the signature, I'm still working on it. First I need what's on that storage unit. Pick it up, then run for the Bunker.  
-<sub>`gz-m08-start` · mission start · *Brisk. Hiding in the work.* · radio · 3 essential story · interruptible: yes, and then said again from the start · to be recorded</sub>
+<sub>`gz-m08-start` · mission start · *Brisk. Hiding in the work.* · radio · 3 essential story · interruptible: yes, and then said again from the start · recorded</sub>
 
 ### During the mission
 
 **WATCHTOWER:** Got it? Good. There's a whole crowd of them behind you. Bunker's on your map. Go.  
-<sub>`gz-m08-unit` · world event "horde" · *Sharp. She has just seen it on her board.* · radio · 4 mission information · interruptible: yes · to be recorded</sub>
+<sub>`gz-m08-unit` · world event "horde" · *Sharp. She has just seen it on her board.* · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 **WATCHTOWER:** More of them. Don't count, just keep going.  
-<sub>`gz-m08-wave` · world event "second-wave" · *Short.* · radio · 4 mission information · interruptible: yes · to be recorded</sub>
+<sub>`gz-m08-wave` · world event "second-wave" · *Short.* · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 **WATCHTOWER:** Seven, the unit's sending me its index. There's an emergency report. It's dated two days before the first siren. Two days. They knew.  
-<sub>`gz-m08-dates` · 45 % of the way to the goal "bunker" · *Reading as it comes in. Disbelief, controlled.* · radio · 3 essential story · interruptible: yes, and then said again from the start · to be recorded</sub>
+<sub>`gz-m08-dates` · 45 % of the way to the goal "bunker" · *Reading as it comes in. Disbelief, controlled.* · radio · 3 essential story · interruptible: yes, and then said again from the start · recorded</sub>
 
 **WATCHTOWER:** Two hundred metres. The shutter's open. Straight in.  
-<sub>`gz-m08-near` · 200 m from the goal "bunker" · *Short, urgent, practical.* · radio · 4 mission information · interruptible: yes · to be recorded</sub>
+<sub>`gz-m08-near` · 200 m from the goal "bunker" · *Short, urgent, practical.* · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 ### When an infected is on the player
 
@@ -731,24 +731,24 @@ Chapter 2, GROUND ZERO. Intensity 8 of 10. About 25 minutes.
 <sub>sound: breathing</sub>
 
 **WATCHTOWER:** You're in. Sit down for a minute.  
-<sub>`gz-m08-in` · closing scene, after the win · *Kind, and elsewhere. She is reading while she talks.* · radio · 3 essential story (closing scene) · after 1 s of silence · to be recorded</sub>
+<sub>`gz-m08-in` · closing scene, after the win · *Kind, and elsewhere. She is reading while she talks.* · radio · 3 essential story (closing scene) · after 1 s of silence · recorded</sub>
 
 [Silence, 2.5 s]
 
 **WATCHTOWER:** There's a call list in here. Everyone who got a call from that building on the first day. One of these numbers is…  
-<sub>`gz-m08-list` · closing scene, after the win · *It begins as a report. Then she sees it. The sentence just stops.* · radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`gz-m08-list` · closing scene, after the win · *It begins as a report. Then she sees it. The sentence just stops.* · radio · 3 essential story (closing scene) · recorded</sub>
 
 [Silence, 3.5 s]
 
 **WATCHTOWER:** It's nothing. It's late. Let it finish reading, and we'll go through it in the morning.  
-<sub>`gz-m08-later` · closing scene, after the win · *The professional voice, put back on by hand. It nearly fits.* · radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`gz-m08-later` · closing scene, after the win · *The professional voice, put back on by hand. It nearly fits.* · radio · 3 essential story (closing scene) · recorded</sub>
 
 [Silence, 1.5 s]
 
 ### If it fails
 
 **WATCHTOWER:** The Bunker's cut off. You can't get through now. Find cover. We try again.  
-<sub>`gz-m08-late-fail` · mission over: out of time · *Flat, tired.* · radio · 4 mission information · interruptible: no · to be recorded</sub>
+<sub>`gz-m08-late-fail` · mission over: out of time · *Flat, tired.* · radio · 4 mission information · interruptible: no · recorded</sub>
 
 **WATCHTOWER:** Runner Seven, respond. … I have lost Runner Seven.  
 <sub>`gz-m08-caught` · mission over: caught · radio · 4 mission information · interruptible: no · recorded (uses the-fall/tf-m03-caught)</sub>
@@ -788,18 +788,18 @@ Chapter 2, GROUND ZERO. Intensity 6 of 10. About 25 minutes.
 ### Opening radio
 
 **WATCHTOWER:** Seven. The Bunker's nearly out. Three generators, in order. They're loud. Start one, and then be somewhere else.  
-<sub>`gz-m09-start` · mission start · *She has not slept. Correct, a little formal with you.* · radio · 4 mission information · interruptible: yes · to be recorded</sub>
+<sub>`gz-m09-start` · mission start · *She has not slept. Correct, a little formal with you.* · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 ### During the mission
 
 **WATCHTOWER:** It's turning over. Stay near it. Walk in circles if you have to.  
-<sub>`gz-m09-hold` · time in the zone started · *Short.* · radio · 4 mission information · interruptible: yes · may be repeated after 240 s · to be recorded</sub>
+<sub>`gz-m09-hold` · time in the zone started · *Short.* · radio · 4 mission information · interruptible: yes · may be repeated after 240 s · recorded</sub>
 
 **WATCHTOWER:** They can hear the first one. They're going to it, not to you. Use that.  
-<sub>`gz-m09-one` · world event "one-loud" · *Thinking ahead for you.* · radio · 4 mission information · interruptible: yes · to be recorded</sub>
+<sub>`gz-m09-one` · world event "one-loud" · *Thinking ahead for you.* · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 **WATCHTOWER:** When the power's back, the old logs will open. Before they do, there's something I should… Finish this first. Then we'll talk.  
-<sub>`gz-m09-before` · goal "gen-two" confirmed · *She tries to get ahead of it and cannot. The last sentence is an escape.* · radio · 3 essential story · interruptible: yes, and then said again from the start · to be recorded</sub>
+<sub>`gz-m09-before` · goal "gen-two" confirmed · *She tries to get ahead of it and cannot. The last sentence is an escape.* · radio · 3 essential story · interruptible: yes, and then said again from the start · recorded</sub>
 
 ### When an infected is on the player
 
@@ -812,50 +812,50 @@ Chapter 2, GROUND ZERO. Intensity 6 of 10. About 25 minutes.
 <sub>sound: generatorStart</sub>
 
 **WATCHTOWER:** That's all of them. Doors are holding. I'm getting the system back n…  
-<sub>`gz-m09-power` · closing scene, after the win · *Relieved, working. She is cut off in the middle of a word by her own voice.* · radio · 3 essential story (closing scene) · after it: tapeStart · to be recorded</sub>
+<sub>`gz-m09-power` · closing scene, after the win · *Relieved, working. She is cut off in the middle of a word by her own voice.* · radio · 3 essential story (closing scene) · after it: tapeStart · recorded</sub>
 
 **ELENA VOSS:** My name is Elena Voss. I work at NEXAGEN. You're directing the evacuation. Is that right?  
-<sub>`gz-m09-tape-elena` · closing scene, after the win · *On the telephone, out of breath, forcing herself to be clear. Noise behind her.* · old recording · 3 essential story (closing scene) · after 0.8 s of silence · to be recorded</sub>
+<sub>`gz-m09-tape-elena` · closing scene, after the win · *On the telephone, out of breath, forcing herself to be clear. Noise behind her.* · old recording · 3 essential story (closing scene) · after 0.8 s of silence · recorded</sub>
 
 **WATCHTOWER:** This is Watchtower. Go ahead. Quickly, please.  
-<sub>`gz-m09-tape-wt` · closing scene, after the win · *A few days younger. Brisk, overloaded, other calls audible behind her. Not unfriendly.* · old recording · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`gz-m09-tape-wt` · closing scene, after the win · *A few days younger. Brisk, overloaded, other calls audible behind her. Not unfriendly.* · old recording · 3 essential story (closing scene) · recorded</sub>
 
 **ELENA VOSS:** You cannot send anyone into that building. Do you understand me? Nobody goes in.  
-<sub>`gz-m09-tape-nobody` · closing scene, after the win · *Every word separate.* · old recording · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`gz-m09-tape-nobody` · closing scene, after the win · *Every word separate.* · old recording · 3 essential story (closing scene) · recorded</sub>
 
 **WATCHTOWER:** It's on the official plan. It was cleared this morning. Can anyone confirm who you are?  
-<sub>`gz-m09-tape-verify` · closing scene, after the win · *Patient, and out of patience. She has had forty calls like this today.* · old recording · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`gz-m09-tape-verify` · closing scene, after the win · *Patient, and out of patience. She has had forty calls like this today.* · old recording · 3 essential story (closing scene) · recorded</sub>
 
 **ELENA VOSS:** There's nobody left here to confirm anything.  
-<sub>`gz-m09-tape-notime` · closing scene, after the win · *Nearly a laugh. There is nobody left to ask.* · old recording · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`gz-m09-tape-notime` · closing scene, after the win · *Nearly a laugh. There is nobody left to ask.* · old recording · 3 essential story (closing scene) · recorded</sub>
 
 **WATCHTOWER:** I have civilians in the open and nowhere else to send them. Unless you can give me a verified reason to stop the evacuation, I'm following the plan.  
-<sub>`gz-m09-tape-plan` · closing scene, after the win · *She weighs it. You can hear her weigh it. Then she decides, and the decision is calm.* · old recording · 3 essential story (closing scene) · after 0.8 s of silence · to be recorded</sub>
+<sub>`gz-m09-tape-plan` · closing scene, after the win · *She weighs it. You can hear her weigh it. Then she decides, and the decision is calm.* · old recording · 3 essential story (closing scene) · after 0.8 s of silence · recorded</sub>
 
 **ELENA VOSS:** Then you're going to kill them.  
-<sub>`gz-m09-tape-kill` · closing scene, after the win · *No anger left. A statement.* · old recording · 3 essential story (closing scene) · after 0.8 s of silence · after it: tapeStop · to be recorded</sub>
+<sub>`gz-m09-tape-kill` · closing scene, after the win · *No anger left. A statement.* · old recording · 3 essential story (closing scene) · after 0.8 s of silence · after it: tapeStop · recorded</sub>
 
 [Silence, 6.0 s]
 
 **WATCHTOWER:** Seven…  
-<sub>`gz-m09-seven` · closing scene, after the win · *Barely on the channel.* · radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`gz-m09-seven` · closing scene, after the win · *Barely on the channel.* · radio · 3 essential story (closing scene) · recorded</sub>
 
 [Silence, 2.5 s]
 
 **WATCHTOWER:** That was me.  
-<sub>`gz-m09-me` · closing scene, after the win · *No defence in it.* · radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`gz-m09-me` · closing scene, after the win · *No defence in it.* · radio · 3 essential story (closing scene) · recorded</sub>
 
 [Silence, 4.0 s]
 
 **WATCHTOWER:** I thought I was saving them.  
-<sub>`gz-m09-saving` · closing scene, after the win · *She believes it, and hears how little it helps. Let it end there.* · radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`gz-m09-saving` · closing scene, after the win · *She believes it, and hears how little it helps. Let it end there.* · radio · 3 essential story (closing scene) · recorded</sub>
 
 [Silence, 5.0 s]
 
 ### If it fails
 
 **WATCHTOWER:** The power's gone. Get inside and bar the door by hand. We try again.  
-<sub>`gz-m09-late-fail` · mission over: out of time · *Flat.* · radio · 4 mission information · interruptible: no · to be recorded</sub>
+<sub>`gz-m09-late-fail` · mission over: out of time · *Flat.* · radio · 4 mission information · interruptible: no · recorded</sub>
 
 **WATCHTOWER:** Runner Seven, respond. … Runner?  
 <sub>`gz-m09-caught` · mission over: caught · radio · 4 mission information · interruptible: no · recorded (uses the-fall/tf-m02-caught)</sub>
@@ -895,27 +895,27 @@ Chapter 2, GROUND ZERO. Intensity 9 of 10. About 30 minutes.
 ### Opening radio
 
 **WATCHTOWER:** You don't owe me this one, Seven. I wanted to say that first.  
-<sub>`gz-m10-start` · mission start · *First words since the recording. She has decided not to ask you for anything.* · radio · 3 essential story · interruptible: yes, and then said again from the start · to be recorded</sub>
+<sub>`gz-m10-start` · mission start · *First words since the recording. She has decided not to ask you for anything.* · radio · 3 essential story · interruptible: yes, and then said again from the start · recorded</sub>
 
 **WATCHTOWER:** I'll tell you what I can see, and otherwise I'll keep quiet. The ward's closest. Start there.  
-<sub>`gz-m10-there` · mission start · *Back to what she can do.* · radio · 3 essential story · interruptible: yes, and then said again from the start · after 1.5 s of silence · to be recorded</sub>
+<sub>`gz-m10-there` · mission start · *Back to what she can do.* · radio · 3 essential story · interruptible: yes, and then said again from the start · after 1.5 s of silence · recorded</sub>
 
 ### During the mission
 
 **WATCHTOWER:** Slowly now. They're all around it.  
-<sub>`gz-m10-near` · 180 m from the goal "ward" · *Almost a whisper.* · radio · 4 mission information · interruptible: yes · to be recorded</sub>
+<sub>`gz-m10-near` · 180 m from the goal "ward" · *Almost a whisper.* · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 **ELENA VOSS:** First patient, day four. He moved his hand. We all cried. … Day nine. He doesn't sleep. He doesn't know us.  
-<sub>`gz-m10-subject` · goal "ward" confirmed · *A work log. It starts as the happiest day of her career.* · old recording · 3 essential story · interruptible: yes, and then said again from the start · before it: tapeStart · after it: tapeStop · to be recorded</sub>
+<sub>`gz-m10-subject` · goal "ward" confirmed · *A work log. It starts as the happiest day of her career.* · old recording · 3 essential story · interruptible: yes, and then said again from the start · before it: tapeStart · after it: tapeStop · recorded</sub>
 
 **WATCHTOWER:** “Patient zero.” That's all they call him. He couldn't move, and they gave him his hands back. He didn't do this. It was done to him.  
-<sub>`gz-m10-zero` · goal "ward" confirmed · *Careful with him. A person, not a cause.* · radio · 3 essential story · interruptible: yes, and then said again from the start · after 1.5 s of silence · to be recorded</sub>
+<sub>`gz-m10-zero` · goal "ward" confirmed · *Careful with him. A person, not a cause.* · radio · 3 essential story · interruptible: yes, and then said again from the start · after 1.5 s of silence · recorded</sub>
 
 **WATCHTOWER:** That's an alarm. Every one of them heard it. I've got the door logs. Get out of there, Seven!  
-<sub>`gz-m10-alarm` · world event "alarm" · *Loud, fast, entirely present again.* · radio · 4 mission information · interruptible: yes · before it: alarm · to be recorded</sub>
+<sub>`gz-m10-alarm` · world event "alarm" · *Loud, fast, entirely present again.* · radio · 4 mission information · interruptible: yes · before it: alarm · recorded</sub>
 
 **WATCHTOWER:** They're coming out after you. Don't slow down.  
-<sub>`gz-m10-pack` · world event "pack" · *Short.* · radio · 4 mission information · interruptible: yes · to be recorded</sub>
+<sub>`gz-m10-pack` · world event "pack" · *Short.* · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 ### When an infected is on the player
 
@@ -925,29 +925,29 @@ Chapter 2, GROUND ZERO. Intensity 9 of 10. About 30 minutes.
 ### Closing scene (after the win, before the result)
 
 **WATCHTOWER:** You're clear. They've lost you. … There's a recording with the door logs. You should hear it.  
-<sub>`gz-m10-clear` · closing scene, after the win · *Waiting for your breath.* · radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`gz-m10-clear` · closing scene, after the win · *Waiting for your breath.* · radio · 3 essential story (closing scene) · recorded</sub>
 
 [A recording from the loading dock.]  
 <sub>sound: tapeStart</sub>
 
 **ELENA VOSS:** Voss, loading dock. I have six of the evacuees with me. The other five didn't reach the stairs. I've opened the doors. We're going into the forest.  
-<sub>`gz-m10-dock` · closing scene, after the win · *Running, whispering. Leading people. A different woman from the dictation.* · old recording · 3 essential story (closing scene) · after it: tapeStop · to be recorded</sub>
+<sub>`gz-m10-dock` · closing scene, after the win · *Running, whispering. Leading people. A different woman from the dictation.* · old recording · 3 essential story (closing scene) · after it: tapeStop · recorded</sub>
 
 [Silence, 2.5 s]
 
 **WATCHTOWER:** Six. She got six of them out.  
-<sub>`gz-m10-six` · closing scene, after the win · *Counting. It is good news and it has a number in it.* · radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`gz-m10-six` · closing scene, after the win · *Counting. It is good news and it has a number in it.* · radio · 3 essential story (closing scene) · recorded</sub>
 
 [Silence, 2.5 s]
 
 **WATCHTOWER:** She rang at ten past twelve. I had forty calls waiting and two roads left. NEXAGEN had a roof, and it was on the plan.  
-<sub>`gz-m10-choice` · closing scene, after the win · *She has been preparing this since the Bunker, and uses none of what she prepared.* · radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`gz-m10-choice` · closing scene, after the win · *She has been preparing this since the Bunker, and uses none of what she prepared.* · radio · 3 essential story (closing scene) · recorded</sub>
 
 **WATCHTOWER:** I didn't miss her call, Seven. I heard every word, and I chose.  
-<sub>`gz-m10-heard` · closing scene, after the win · *Plain. The sentence she has avoided all week.* · radio · 3 essential story (closing scene) · after 1.5 s of silence · to be recorded</sub>
+<sub>`gz-m10-heard` · closing scene, after the win · *Plain. The sentence she has avoided all week.* · radio · 3 essential story (closing scene) · after 1.5 s of silence · recorded</sub>
 
 **WATCHTOWER:** Five people. I can't put that on the plan.  
-<sub>`gz-m10-five` · closing scene, after the win · *Quiet. Not asking for anything back.* · radio · 3 essential story (closing scene) · after 2 s of silence · to be recorded</sub>
+<sub>`gz-m10-five` · closing scene, after the win · *Quiet. Not asking for anything back.* · radio · 3 essential story (closing scene) · after 2 s of silence · recorded</sub>
 
 [Silence, 3.5 s]
 
@@ -955,7 +955,7 @@ Chapter 2, GROUND ZERO. Intensity 9 of 10. About 30 minutes.
 <sub>sound: signalPing</sub>
 
 **WATCHTOWER:** Wait. … That's an emergency beacon. It's weak, but it's there. Somebody switched that on.  
-<sub>`gz-m10-beacon` · closing scene, after the win · *Listening. Afraid to believe it.* · radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`gz-m10-beacon` · closing scene, after the win · *Listening. Afraid to believe it.* · radio · 3 essential story (closing scene) · recorded</sub>
 
 [The tone again.]  
 <sub>sound: signalPing</sub>
@@ -968,7 +968,7 @@ Chapter 2, GROUND ZERO. Intensity 9 of 10. About 30 minutes.
 <sub>`gz-m10-late-fail` · mission over: out of time · radio · 4 mission information · interruptible: no · recorded (uses the-fall/tf-m02-late-fail)</sub>
 
 **WATCHTOWER:** Seven, respond. … Seven, please.  
-<sub>`gz-m10-caught` · mission over: caught · *She cannot finish the call.* · radio · 4 mission information · interruptible: no · to be recorded</sub>
+<sub>`gz-m10-caught` · mission over: caught · *She cannot finish the call.* · radio · 4 mission information · interruptible: no · recorded</sub>
 
 ### Debriefing (narrator)
 
@@ -1018,24 +1018,24 @@ Chapter 3, THE LAST HOPE. Intensity 4 of 10. About 30 minutes.
 ### Opening radio
 
 **WATCHTOWER:** That beacon's still going, Seven. Six people from the cellar, and Elena Voss. I can hear it, but I can't tell where it is.  
-<sub>`tlh-m11-start` · mission start · *Something has come loose in her since NEXAGEN. Warmer, more tired, careful with hope.* · radio · 3 essential story · interruptible: yes, and then said again from the start · to be recorded</sub>
+<sub>`tlh-m11-start` · mission start · *Something has come loose in her since NEXAGEN. Warmer, more tired, careful with hope.* · radio · 3 essential story · interruptible: yes, and then said again from the start · recorded</sub>
 
 **WATCHTOWER:** Just walk, and watch the signal. If it gets stronger, you're going the right way. No hurry this time.  
-<sub>`tlh-m11-how` · mission start · *Practical, gentle.* · radio · 4 mission information · interruptible: yes · after 0.8 s of silence · to be recorded</sub>
+<sub>`tlh-m11-how` · mission start · *Practical, gentle.* · radio · 4 mission information · interruptible: yes · after 0.8 s of silence · recorded</sub>
 
 ### During the mission
 
 **WATCHTOWER:** That's better. It's getting stronger.  
-<sub>`tlh-m11-stronger` · signal strength 3 of 5 · *Leaning closer to her own receiver.* · radio · 4 mission information · interruptible: yes · to be recorded</sub>
+<sub>`tlh-m11-stronger` · signal strength 3 of 5 · *Leaning closer to her own receiver.* · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 **WATCHTOWER:** A battery and some wire, taped to a branch. It's only passing the signal on. Somebody up there knew what they were doing.  
-<sub>`tlh-m11-first` · goal "repeater" confirmed · *Impressed.* · radio · 3 essential story · interruptible: yes, and then said again from the start · to be recorded</sub>
+<sub>`tlh-m11-first` · goal "repeater" confirmed · *Impressed.* · radio · 3 essential story · interruptible: yes, and then said again from the start · recorded</sub>
 
 **WATCHTOWER:** Blankets, and no fire. They slept here and kept it dark. … They were being careful. Keep going.  
-<sub>`tlh-m11-camp` · goal "camp" confirmed · *Piecing it together. Tender about the practical details.* · radio · 3 essential story · interruptible: yes, and then said again from the start · to be recorded</sub>
+<sub>`tlh-m11-camp` · goal "camp" confirmed · *Piecing it together. Tender about the practical details.* · radio · 3 essential story · interruptible: yes, and then said again from the start · recorded</sub>
 
 **WATCHTOWER:** That's the source. There's a treehouse. Stay on the ground, and tell me what you see.  
-<sub>`tlh-m11-close` · signal strength 5 of 5 from "treehouse" · *Hushed.* · radio · 4 mission information · interruptible: yes · to be recorded</sub>
+<sub>`tlh-m11-close` · signal strength 5 of 5 from "treehouse" · *Hushed.* · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 ### When an infected is on the player
 
@@ -1045,7 +1045,7 @@ Chapter 3, THE LAST HOPE. Intensity 4 of 10. About 30 minutes.
 ### Closing scene (after the win, before the result)
 
 **WATCHTOWER:** Tins. Blankets. A medicine box… Read me the label. … Seven, you carried that. That's from the first run.  
-<sub>`tlh-m11-box` · closing scene, after the win · *You are describing it to her. She recognises it before you do.* · radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`tlh-m11-box` · closing scene, after the win · *You are describing it to her. She recognises it before you do.* · radio · 3 essential story (closing scene) · recorded</sub>
 
 [Silence, 2.0 s]
 
@@ -1053,22 +1053,22 @@ Chapter 3, THE LAST HOPE. Intensity 4 of 10. About 30 minutes.
 <sub>sound: tapeStart</sub>
 
 **SURVIVOR:** There are seven of us. We can't stay here. We're making for the farms.  
-<sub>`tlh-m11-loop` · closing scene, after the win · *The voice from the cellar again, thinner. Reading from a note so as not to forget anything.* · old recording · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`tlh-m11-loop` · closing scene, after the win · *The voice from the cellar again, thinner. Reading from a note so as not to forget anything.* · old recording · 3 essential story (closing scene) · recorded</sub>
 
 **SURVIVOR:** There's a relay station on the ridge. If you can reach it, call us. We listen every hour. … We'll keep listening.  
-<sub>`tlh-m11-loop-two` · closing scene, after the win · *The same. At the end he is no longer reading.* · old recording · 3 essential story (closing scene) · after it: tapeStop · to be recorded</sub>
+<sub>`tlh-m11-loop-two` · closing scene, after the win · *The same. At the end he is no longer reading.* · old recording · 3 essential story (closing scene) · after it: tapeStop · recorded</sub>
 
 [Silence, 2.5 s]
 
 **WATCHTOWER:** That's him. That's the man from the cellar. … They listen every hour. We have to get to that relay.  
-<sub>`tlh-m11-him` · closing scene, after the win · *She has to stop and breathe. Then gets to her feet, you can hear it.* · radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`tlh-m11-him` · closing scene, after the win · *She has to stop and breathe. Then gets to her feet, you can hear it.* · radio · 3 essential story (closing scene) · recorded</sub>
 
 [Silence, 1.2 s]
 
 ### If it fails
 
 **WATCHTOWER:** It's gone quiet. They must be saving the battery. Find cover, and we'll try again.  
-<sub>`tlh-m11-late-fail` · mission over: out of time · *Disappointed for you, not in you.* · radio · 4 mission information · interruptible: no · to be recorded</sub>
+<sub>`tlh-m11-late-fail` · mission over: out of time · *Disappointed for you, not in you.* · radio · 4 mission information · interruptible: no · recorded</sub>
 
 **WATCHTOWER:** Runner Seven, respond. … Runner?  
 <sub>`tlh-m11-caught` · mission over: caught · radio · 4 mission information · interruptible: no · recorded (uses the-fall/tf-m02-caught)</sub>
@@ -1107,18 +1107,18 @@ Chapter 3, THE LAST HOPE. Intensity 8 of 10. About 20 minutes.
 ### Opening radio
 
 **WATCHTOWER:** Seven, the relay that man told us about. Hear that siren? It's calling every one of them for miles. Be there before they are.  
-<sub>`tlh-m12-start` · mission start · *Urgent, clear. She has a clock in front of her.* · radio · 3 essential story · interruptible: yes, and then said again from the start · before it: siren · to be recorded</sub>
+<sub>`tlh-m12-start` · mission start · *Urgent, clear. She has a clock in front of her.* · radio · 3 essential story · interruptible: yes, and then said again from the start · before it: siren · recorded</sub>
 
 ### During the mission
 
 **WATCHTOWER:** Look at them. They're not after you, they're going to the noise. Don't get close enough to change their minds.  
-<sub>`tlh-m12-past` · 60 s into the mission · *Watching her board, surprised.* · radio · 4 mission information · interruptible: yes · to be recorded</sub>
+<sub>`tlh-m12-past` · 60 s into the mission · *Watching her board, surprised.* · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 **WATCHTOWER:** The siren's stopped. They've nothing to follow now, except you. Go!  
-<sub>`tlh-m12-dead` · world event "siren-dead" · *A breath of silence where the siren was. Then fast.* · radio · 4 mission information · interruptible: yes · before it: signalLost · to be recorded</sub>
+<sub>`tlh-m12-dead` · world event "siren-dead" · *A breath of silence where the siren was. Then fast.* · radio · 4 mission information · interruptible: yes · before it: signalLost · recorded</sub>
 
 **WATCHTOWER:** Nearly there. Get to the station and stay close while I connect.  
-<sub>`tlh-m12-near` · 200 m from the goal "relay" · *Short.* · radio · 4 mission information · interruptible: yes · to be recorded</sub>
+<sub>`tlh-m12-near` · 200 m from the goal "relay" · *Short.* · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 ### When an infected is on the player
 
@@ -1131,44 +1131,44 @@ Chapter 3, THE LAST HOPE. Intensity 8 of 10. About 20 minutes.
 <sub>sound: relayOnline</sub>
 
 **WATCHTOWER:** This is Watchtower, calling the farms. This is Watchtower. … Please.  
-<sub>`tlh-m12-call` · closing scene, after the win · *Calling into nothing, as she has done all week. She does not expect an answer.* · radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`tlh-m12-call` · closing scene, after the win · *Calling into nothing, as she has done all week. She does not expect an answer.* · radio · 3 essential story (closing scene) · recorded</sub>
 
 [Silence, 3.0 s]
 
 **ELENA VOSS:** Is someone there?  
-<sub>`tlh-m12-someone` · closing scene, after the win · *Whispering. She has picked up the radio without much hope.* · radio · 3 essential story (closing scene) · before it: interference · to be recorded</sub>
+<sub>`tlh-m12-someone` · closing scene, after the win · *Whispering. She has picked up the radio without much hope.* · radio · 3 essential story (closing scene) · before it: interference · recorded</sub>
 
 **WATCHTOWER:** Dr. Voss?  
-<sub>`tlh-m12-voss` · closing scene, after the win · *She knows the voice at once.* · radio · 3 essential story (closing scene) · after 0.8 s of silence · to be recorded</sub>
+<sub>`tlh-m12-voss` · closing scene, after the win · *She knows the voice at once.* · radio · 3 essential story (closing scene) · after 0.8 s of silence · recorded</sub>
 
 [Silence, 3.0 s]
 
 **ELENA VOSS:** I remember your voice.  
-<sub>`tlh-m12-remember` · closing scene, after the win · *No accusation. That is for the listener to put there.* · radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`tlh-m12-remember` · closing scene, after the win · *No accusation. That is for the listener to put there.* · radio · 3 essential story (closing scene) · recorded</sub>
 
 [Silence, 3.0 s]
 
 **WATCHTOWER:** Yes. … I should have listened to yours. How many are you?  
-<sub>`tlh-m12-should` · closing scene, after the win · *She takes it. Then does her job.* · radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`tlh-m12-should` · closing scene, after the win · *She takes it. Then does her job.* · radio · 3 essential story (closing scene) · recorded</sub>
 
 **ELENA VOSS:** Six, and me. We're in a farmhouse below the ridge. They're all around it. They've been trying the doors since dark.  
-<sub>`tlh-m12-farm` · closing scene, after the win · *Glad to be asked something she can answer. Something scrapes along a wall behind her.* · radio · 3 essential story (closing scene) · after 1 s of silence · to be recorded</sub>
+<sub>`tlh-m12-farm` · closing scene, after the win · *Glad to be asked something she can answer. Something scrapes along a wall behind her.* · radio · 3 essential story (closing scene) · after 1 s of silence · recorded</sub>
 
 **WATCHTOWER:** Stay away from the windows. Someone's coming.  
-<sub>`tlh-m12-coming` · closing scene, after the win · *Certain, for once.* · radio · 3 essential story (closing scene) · after 0.6 s of silence · to be recorded</sub>
+<sub>`tlh-m12-coming` · closing scene, after the win · *Certain, for once.* · radio · 3 essential story (closing scene) · after 0.6 s of silence · recorded</sub>
 
 **ELENA VOSS:** How many?  
-<sub>`tlh-m12-who` · closing scene, after the win · *Scientist's question.* · radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`tlh-m12-who` · closing scene, after the win · *Scientist's question.* · radio · 3 essential story (closing scene) · recorded</sub>
 
 **WATCHTOWER:** One.  
-<sub>`tlh-m12-one` · closing scene, after the win · *With something close to pride.* · radio · 3 essential story (closing scene) · after 1.2 s of silence · to be recorded</sub>
+<sub>`tlh-m12-one` · closing scene, after the win · *With something close to pride.* · radio · 3 essential story (closing scene) · after 1.2 s of silence · recorded</sub>
 
 [Silence, 1.8 s]
 
 ### If it fails
 
 **WATCHTOWER:** They've reached it. The station's gone off the air. … They listen every hour. We try again.  
-<sub>`tlh-m12-late-fail` · mission over: out of time · *Listening to the station go off the air.* · radio · 4 mission information · interruptible: no · to be recorded</sub>
+<sub>`tlh-m12-late-fail` · mission over: out of time · *Listening to the station go off the air.* · radio · 4 mission information · interruptible: no · recorded</sub>
 
 **WATCHTOWER:** Runner Seven, respond. … I have lost Runner Seven.  
 <sub>`tlh-m12-caught` · mission over: caught · radio · 4 mission information · interruptible: no · recorded (uses the-fall/tf-m03-caught)</sub>
@@ -1208,24 +1208,24 @@ Chapter 3, THE LAST HOPE. Intensity 8 of 10. About 25 minutes.
 ### Opening radio
 
 **WATCHTOWER:** They're all at that farmhouse, Seven. Look at your map. We can't clear the yard, but we can give them something louder.  
-<sub>`tlh-m13-start` · mission start · *Focused. There is a plan, and it is hers, and she has checked it three times.* · radio · 3 essential story · interruptible: yes, and then said again from the start · to be recorded</sub>
+<sub>`tlh-m13-start` · mission start · *Focused. There is a plan, and it is hers, and she has checked it three times.* · radio · 3 essential story · interruptible: yes, and then said again from the start · recorded</sub>
 
 ### During the mission
 
 **ELENA VOSS:** This is Voss, at the farm. We've pushed everything we could move against the doors. Take the time you need. … Only, please, not more than that.  
-<sub>`tlh-m13-hold` · 35 % of the way to the goal "siren" · *On the farm's small radio, keeping her voice down for the others' sake. Something heavy is dragged across a floor.* · radio · 3 essential story · interruptible: yes, and then said again from the start · to be recorded</sub>
+<sub>`tlh-m13-hold` · 35 % of the way to the goal "siren" · *On the farm's small radio, keeping her voice down for the others' sake. Something heavy is dragged across a floor.* · radio · 3 essential story · interruptible: yes, and then said again from the start · recorded</sub>
 
 **WATCHTOWER:** There's a delay on it. Twenty seconds after it's ready, it goes. Be on your way by then.  
-<sub>`tlh-m13-delay` · time in the zone started at "siren" · *Precise.* · radio · 4 mission information · interruptible: yes · to be recorded</sub>
+<sub>`tlh-m13-delay` · time in the zone started at "siren" · *Precise.* · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 **WATCHTOWER:** It's going. They're turning. They're leaving the house! Keep out of their way, and get to the farm.  
-<sub>`tlh-m13-turning` · world event "siren-on" · *She can hardly believe it is working.* · radio · 4 mission information · interruptible: yes · before it: siren · to be recorded</sub>
+<sub>`tlh-m13-turning` · world event "siren-on" · *She can hardly believe it is working.* · radio · 4 mission information · interruptible: yes · before it: siren · recorded</sub>
 
 **ELENA VOSS:** They've gone from the windows. … The others keep asking if it's you out there, the one who brought the medicine. I've told them I don't know.  
-<sub>`tlh-m13-quiet` · 30 % of the way to the goal "farm" · *The noise outside has stopped. She does not trust it yet.* · radio · 3 essential story · interruptible: yes, and then said again from the start · to be recorded</sub>
+<sub>`tlh-m13-quiet` · 30 % of the way to the goal "farm" · *The noise outside has stopped. She does not trust it yet.* · radio · 3 essential story · interruptible: yes, and then said again from the start · recorded</sub>
 
 **RAVEN TWO:** Watchtower, Raven Two. Yard's clearing. Two minutes. Have them at the door.  
-<sub>`tlh-m13-raven` · 60 % of the way to the goal "farm" · *As always.* · radio · 4 mission information · interruptible: yes · to be recorded</sub>
+<sub>`tlh-m13-raven` · 60 % of the way to the goal "farm" · *As always.* · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 ### When an infected is on the player
 
@@ -1238,18 +1238,18 @@ Chapter 3, THE LAST HOPE. Intensity 8 of 10. About 25 minutes.
 <sub>sound: doorUnlock</sub>
 
 **SURVIVOR:** Seven?  
-<sub>`tlh-m13-seven` · closing scene, after the win · *Through a gap in the door. He does not dare to believe it.* · clean voice, no radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`tlh-m13-seven` · closing scene, after the win · *Through a gap in the door. He does not dare to believe it.* · clean voice, no radio · 3 essential story (closing scene) · recorded</sub>
 
 **SURVIVOR:** It's you.  
-<sub>`tlh-m13-its-you` · closing scene, after the win · *He opens the door.* · clean voice, no radio · 3 essential story (closing scene) · after 1.5 s of silence · to be recorded</sub>
+<sub>`tlh-m13-its-you` · closing scene, after the win · *He opens the door.* · clean voice, no radio · 3 essential story (closing scene) · after 1.5 s of silence · recorded</sub>
 
 **SURVIVOR:** You're the one who brought us the medicine.  
-<sub>`tlh-m13-medicine` · closing scene, after the win · *Turning to the others inside, explaining who this is.* · clean voice, no radio · 3 essential story (closing scene) · after 1 s of silence · to be recorded</sub>
+<sub>`tlh-m13-medicine` · closing scene, after the win · *Turning to the others inside, explaining who this is.* · clean voice, no radio · 3 essential story (closing scene) · after 1 s of silence · recorded</sub>
 
 [Silence, 2.0 s]
 
 **SURVIVOR:** There's six of us left. The other five held a door, so that we could reach the stairs. I wanted you to hear it from me.  
-<sub>`tlh-m13-five` · closing scene, after the win · *He has decided to be the one who says it. Straight, and only once.* · clean voice, no radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`tlh-m13-five` · closing scene, after the win · *He has decided to be the one who says it. Straight, and only once.* · clean voice, no radio · 3 essential story (closing scene) · recorded</sub>
 
 [Silence, 2.0 s]
 
@@ -1257,26 +1257,26 @@ Chapter 3, THE LAST HOPE. Intensity 8 of 10. About 25 minutes.
 <sub>sound: rotorsNear</sub>
 
 **ELENA VOSS:** I signed the authorization. You've read that. I knew we were taking risks. I just didn't think the price would be this.  
-<sub>`tlh-m13-signed` · closing scene, after the win · *Beside you in the helicopter, over the noise. She has been waiting for someone to say it to.* · clean voice, no radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`tlh-m13-signed` · closing scene, after the win · *Beside you in the helicopter, over the noise. She has been waiting for someone to say it to.* · clean voice, no radio · 3 essential story (closing scene) · recorded</sub>
 
 **WATCHTOWER:** You tried to warn us.  
-<sub>`tlh-m13-tried` · closing scene, after the win · *On the radio. Offering her something.* · radio · 3 essential story (closing scene) · after 1.5 s of silence · to be recorded</sub>
+<sub>`tlh-m13-tried` · closing scene, after the win · *On the radio. Offering her something.* · radio · 3 essential story (closing scene) · after 1.5 s of silence · recorded</sub>
 
 **ELENA VOSS:** I tried when it was too late. That isn't the same.  
-<sub>`tlh-m13-late` · closing scene, after the win · *Not accepting it. Kindly.* · clean voice, no radio · 3 essential story (closing scene) · after 1 s of silence · to be recorded</sub>
+<sub>`tlh-m13-late` · closing scene, after the win · *Not accepting it. Kindly.* · clean voice, no radio · 3 essential story (closing scene) · after 1 s of silence · recorded</sub>
 
 **ELENA VOSS:** I have all our data with me. It isn't a cure. But someone out there could use it to start looking for one.  
-<sub>`tlh-m13-data` · closing scene, after the win · *Exact. She will not oversell it.* · clean voice, no radio · 3 essential story (closing scene) · after 2 s of silence · to be recorded</sub>
+<sub>`tlh-m13-data` · closing scene, after the win · *Exact. She will not oversell it.* · clean voice, no radio · 3 essential story (closing scene) · after 2 s of silence · recorded</sub>
 
 [Silence, 1.5 s]
 
 ### If it fails
 
 **RAVEN TWO:** Raven Two, I can't put down in that. I'm low on fuel. Turning back. We'll have to try again.  
-<sub>`tlh-m13-late-fail` · mission over: out of time · *He hates it, and it does not show.* · radio · 4 mission information · interruptible: no · to be recorded</sub>
+<sub>`tlh-m13-late-fail` · mission over: out of time · *He hates it, and it does not show.* · radio · 4 mission information · interruptible: no · recorded</sub>
 
 **WATCHTOWER:** Raven Two, hold off. … I've lost Seven.  
-<sub>`tlh-m13-caught` · mission over: caught · *To him, so as not to say it to you.* · radio · 4 mission information · interruptible: no · to be recorded</sub>
+<sub>`tlh-m13-caught` · mission over: caught · *To him, so as not to say it to you.* · radio · 4 mission information · interruptible: no · recorded</sub>
 
 ### Debriefing (narrator)
 
@@ -1315,39 +1315,39 @@ Chapter 3, THE LAST HOPE. Intensity 9 of 10. About 30 minutes.
 ### Opening radio
 
 **WATCHTOWER:** They're safe, Seven. All six. Now let's make it count for something. You keep the link up, and I'll do the sending.  
-<sub>`tlh-m14-start` · mission start · *Light, almost cheerful. Too light. An engine is running in the next room.* · radio · 3 essential story · interruptible: yes, and then said again from the start · under it: generatorHum · to be recorded</sub>
+<sub>`tlh-m14-start` · mission start · *Light, almost cheerful. Too light. An engine is running in the next room.* · radio · 3 essential story · interruptible: yes, and then said again from the start · under it: generatorHum · recorded</sub>
 
 **WATCHTOWER:** I've had to start the big generator for this. It's loud in here. If I don't answer straight away, that's why.  
-<sub>`tlh-m14-loud` · mission start · *Offhand. She is leaving something out and hoping you do not ask.* · radio · 4 mission information · interruptible: yes · after 0.8 s of silence · under it: generatorHum · to be recorded</sub>
+<sub>`tlh-m14-loud` · mission start · *Offhand. She is leaving something out and hoping you do not ask.* · radio · 4 mission information · interruptible: yes · after 0.8 s of silence · under it: generatorHum · recorded</sub>
 
 ### During the mission
 
 **WATCHTOWER:** There you are. Sending. Stay near it.  
-<sub>`tlh-m14-sending` · time in the zone started at "link-one" · *Working.* · radio · 4 mission information · interruptible: yes · under it: generatorHum · to be recorded</sub>
+<sub>`tlh-m14-sending` · time in the zone started at "link-one" · *Working.* · radio · 4 mission information · interruptible: yes · under it: generatorHum · recorded</sub>
 
 **WATCHTOWER:** That's a quarter. Relay B next.  
-<sub>`tlh-m14-quarter` · goal "link-one" confirmed · *Raising her voice over the engine.* · radio · 4 mission information · interruptible: yes · under it: generatorHum · to be recorded</sub>
+<sub>`tlh-m14-quarter` · goal "link-one" confirmed · *Raising her voice over the engine.* · radio · 4 mission information · interruptible: yes · under it: generatorHum · recorded</sub>
 
 **ELENA VOSS:** It's Voss. I can see it going out. That's his file, the man on the ward. He used to ask me every morning when he could go home.  
-<sub>`tlh-m14-his-file` · 40 % of the way to the goal "link-two" · *From the safety zone, watching the same transfer. She is not explaining anything. She is remembering him.* · radio · 3 essential story · interruptible: yes, and then said again from the start · to be recorded</sub>
+<sub>`tlh-m14-his-file` · 40 % of the way to the goal "link-two" · *From the safety zone, watching the same transfer. She is not explaining anything. She is remembering him.* · radio · 3 essential story · interruptible: yes, and then said again from the start · recorded</sub>
 
 **WATCHTOWER:** Half of it's through. …  
-<sub>`tlh-m14-half` · goal "link-two" confirmed · *The blow comes as she stops talking. She turns her head.* · radio · 3 essential story · interruptible: yes, and then said again from the start · under it: generatorHum · after it: metalImpact · to be recorded</sub>
+<sub>`tlh-m14-half` · goal "link-two" confirmed · *The blow comes as she stops talking. She turns her head.* · radio · 3 essential story · interruptible: yes, and then said again from the start · under it: generatorHum · after it: metalImpact · recorded</sub>
 
 **WATCHTOWER:** It's nothing. Something came loose. I've lost Relay A, Seven. I need it back up.  
-<sub>`tlh-m14-nothing` · goal "link-two" confirmed · *A lie told quickly. Back to work in the same breath.* · radio · 3 essential story · interruptible: yes, and then said again from the start · after 2 s of silence · under it: generatorHum · to be recorded</sub>
+<sub>`tlh-m14-nothing` · goal "link-two" confirmed · *A lie told quickly. Back to work in the same breath.* · radio · 3 essential story · interruptible: yes, and then said again from the start · after 2 s of silence · under it: generatorHum · recorded</sub>
 
 **WATCHTOWER:** Yes. It's back. …  
-<sub>`tlh-m14-back` · time in the zone started at "link-again" · *Short of breath. She has been moving something heavy.* · radio · 4 mission information · interruptible: yes · under it: generatorHum · to be recorded</sub>
+<sub>`tlh-m14-back` · time in the zone started at "link-again" · *Short of breath. She has been moving something heavy.* · radio · 4 mission information · interruptible: yes · under it: generatorHum · recorded</sub>
 
 **WATCHTOWER:** One more. Relay C. … Then you're done.  
-<sub>`tlh-m14-last` · goal "link-again" confirmed · *Few words. Breath between them. Behind her, far off, not machines.* · radio · 3 essential story · interruptible: yes, and then said again from the start · under it: generatorHum · after it: infectedDistant · to be recorded</sub>
+<sub>`tlh-m14-last` · goal "link-again" confirmed · *Few words. Breath between them. Behind her, far off, not machines.* · radio · 3 essential story · interruptible: yes, and then said again from the start · under it: generatorHum · after it: infectedDistant · recorded</sub>
 
 **ELENA VOSS:** Voss again. Has she told you where she's sitting? … That engine's very close to her. I asked if she was alright, and she talked about the relays.  
-<sub>`tlh-m14-engine` · 40 % of the way to the goal "link-last" · *Low, so that Watchtower will not hear. A scientist who has noticed something and does not like it.* · radio · 3 essential story · interruptible: yes, and then said again from the start · to be recorded</sub>
+<sub>`tlh-m14-engine` · 40 % of the way to the goal "link-last" · *Low, so that Watchtower will not hear. A scientist who has noticed something and does not like it.* · radio · 3 essential story · interruptible: yes, and then said again from the start · recorded</sub>
 
 **WATCHTOWER:** Don't let go of it. Whatever you hear.  
-<sub>`tlh-m14-hold` · time in the zone started at "link-last" · *Close to the microphone now, as if to shut the room out.* · radio · 4 mission information · interruptible: yes · under it: generatorHum · after it: metalImpact · to be recorded</sub>
+<sub>`tlh-m14-hold` · time in the zone started at "link-last" · *Close to the microphone now, as if to shut the room out.* · radio · 4 mission information · interruptible: yes · under it: generatorHum · after it: metalImpact · recorded</sub>
 
 ### When an infected is on the player
 
@@ -1357,40 +1357,40 @@ Chapter 3, THE LAST HOPE. Intensity 9 of 10. About 30 minutes.
 ### Closing scene (after the win, before the result)
 
 **UNKNOWN STATION:** Transmission received.  
-<sub>`tlh-m14-received` · closing scene, after the win · *From very far away. Careful with every word.* · radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`tlh-m14-received` · closing scene, after the win · *From very far away. Careful with every word.* · radio · 3 essential story (closing scene) · recorded</sub>
 
 **UNKNOWN STATION:** Data integrity confirmed.  
-<sub>`tlh-m14-integrity` · closing scene, after the win · *Reading a result.* · radio · 3 essential story (closing scene) · after 1 s of silence · to be recorded</sub>
+<sub>`tlh-m14-integrity` · closing scene, after the win · *Reading a result.* · radio · 3 essential story (closing scene) · after 1 s of silence · recorded</sub>
 
 **UNKNOWN STATION:** We have it.  
-<sub>`tlh-m14-have-it` · closing scene, after the win · *A person, suddenly.* · radio · 3 essential story (closing scene) · after 1 s of silence · to be recorded</sub>
+<sub>`tlh-m14-have-it` · closing scene, after the win · *A person, suddenly.* · radio · 3 essential story (closing scene) · after 1 s of silence · recorded</sub>
 
 [Silence, 2.5 s]
 
 **WATCHTOWER:** You did it, Seven. … God. You actually did it.  
-<sub>`tlh-m14-did-it` · closing scene, after the win · *Real happiness. She lets herself have it.* · radio · 3 essential story (closing scene) · under it: generatorHum · to be recorded</sub>
+<sub>`tlh-m14-did-it` · closing scene, after the win · *Real happiness. She lets herself have it.* · radio · 3 essential story (closing scene) · under it: generatorHum · recorded</sub>
 
 [Behind her, something heavy strikes metal.]  
 <sub>sound: metalImpact</sub>
 
 **WATCHTOWER:** Raven Two is waiting for you. Get out of there.  
-<sub>`tlh-m14-raven` · closing scene, after the win · *The radio voice again, for the last time. Hurried.* · radio · 3 essential story (closing scene) · under it: generatorHum · to be recorded</sub>
+<sub>`tlh-m14-raven` · closing scene, after the win · *The radio voice again, for the last time. Hurried.* · radio · 3 essential story (closing scene) · under it: generatorHum · recorded</sub>
 
 [Again. Closer.]  
 <sub>sound: metalImpact</sub>
 
 **WATCHTOWER:** And Seven?  
-<sub>`tlh-m14-and-seven` · closing scene, after the win · *She almost lets go of the button.* · radio · 3 essential story (closing scene) · under it: generatorHum · to be recorded</sub>
+<sub>`tlh-m14-and-seven` · closing scene, after the win · *She almost lets go of the button.* · radio · 3 essential story (closing scene) · under it: generatorHum · recorded</sub>
 
 **WATCHTOWER:** Thank you.  
-<sub>`tlh-m14-thank-you` · closing scene, after the win · *Everything she is not telling you is in it. Keep it small.* · radio · 3 essential story (closing scene) · after 1.5 s of silence · under it: generatorHum · after it: signalLost · to be recorded</sub>
+<sub>`tlh-m14-thank-you` · closing scene, after the win · *Everything she is not telling you is in it. Keep it small.* · radio · 3 essential story (closing scene) · after 1.5 s of silence · under it: generatorHum · after it: signalLost · recorded</sub>
 
 [Silence, 5.0 s]
 
 ### If it fails
 
 **WATCHTOWER:** The link's gone. I can't hold it from here. Pull back. I'll have to start over.  
-<sub>`tlh-m14-late-fail` · mission over: out of time · *Worn. She will do it again as many times as it takes.* · radio · 4 mission information · interruptible: no · under it: generatorHum · to be recorded</sub>
+<sub>`tlh-m14-late-fail` · mission over: out of time · *Worn. She will do it again as many times as it takes.* · radio · 4 mission information · interruptible: no · under it: generatorHum · recorded</sub>
 
 **WATCHTOWER:** Runner Seven, respond. … The signal is dead.  
 <sub>`tlh-m14-caught` · mission over: caught · radio · 4 mission information · interruptible: no · recorded (uses the-fall/tf-m04-caught)</sub>
@@ -1430,32 +1430,32 @@ Chapter 3, THE LAST HOPE. Intensity 8 of 10. About 25 minutes.
 ### Opening radio
 
 **RAVEN TWO:** Seven, we've located Watchtower's transmission site. She's still in there.  
-<sub>`tlh-m15-located` · mission start · *No hurry in the voice. He has already decided to wait for you.* · radio · 3 essential story · interruptible: yes, and then said again from the start · to be recorded</sub>
+<sub>`tlh-m15-located` · mission start · *No hurry in the voice. He has already decided to wait for you.* · radio · 3 essential story · interruptible: yes, and then said again from the start · recorded</sub>
 
 **RAVEN TWO:** And she's got company. That generator's calling them in. Shut it off, and we'll give them something else to chase.  
-<sub>`tlh-m15-company` · mission start · *The bad part.* · radio · 3 essential story · interruptible: yes, and then said again from the start · after 1 s of silence · to be recorded</sub>
+<sub>`tlh-m15-company` · mission start · *The bad part.* · radio · 3 essential story · interruptible: yes, and then said again from the start · after 1 s of silence · recorded</sub>
 
 ### During the mission
 
 **WATCHTOWER:** Seven? … What are you doing? You're supposed to be on that helicopter.  
-<sub>`tlh-m15-what` · 30 % of the way to the goal "generator" · *She has seen your signal move the wrong way. Confusion, then fear.* · radio · 3 essential story · interruptible: yes, and then said again from the start · before it: interference · under it: generatorHum · to be recorded</sub>
+<sub>`tlh-m15-what` · 30 % of the way to the goal "generator" · *She has seen your signal move the wrong way. Confusion, then fear.* · radio · 3 essential story · interruptible: yes, and then said again from the start · before it: interference · under it: generatorHum · recorded</sub>
 
 **WATCHTOWER:** Seven, turn around. That's an order.  
-<sub>`tlh-m15-order` · 65 % of the way to the goal "generator" · *The professional voice, and it does not hold for the length of the line.* · radio · 3 essential story · interruptible: yes, and then said again from the start · under it: generatorHum · to be recorded</sub>
+<sub>`tlh-m15-order` · 65 % of the way to the goal "generator" · *The professional voice, and it does not hold for the length of the line.* · radio · 3 essential story · interruptible: yes, and then said again from the start · under it: generatorHum · recorded</sub>
 
 **WATCHTOWER:** I can't lose another one.  
-<sub>`tlh-m15-another` · goal "generator" confirmed · *The engine has died around her and it is suddenly very quiet. No command left in it.* · radio · 3 essential story · interruptible: yes, and then said again from the start · before it: powerDown · to be recorded</sub>
+<sub>`tlh-m15-another` · goal "generator" confirmed · *The engine has died around her and it is suddenly very quiet. No command left in it.* · radio · 3 essential story · interruptible: yes, and then said again from the start · before it: powerDown · recorded</sub>
 
 **WATCHTOWER:** Please. … Not you.  
-<sub>`tlh-m15-please` · goal "generator" confirmed · *Barely a voice. Her batteries are going.* · radio · 3 essential story · interruptible: yes, and then said again from the start · after 2 s of silence · after it: signalLost · to be recorded</sub>
+<sub>`tlh-m15-please` · goal "generator" confirmed · *Barely a voice. Her batteries are going.* · radio · 3 essential story · interruptible: yes, and then said again from the start · after 2 s of silence · after it: signalLost · recorded</sub>
 
 **RAVEN TWO:** Her radio's gone. We'll draw them off to the far side. Get to that door.  
-<sub>`tlh-m15-rotors` · world event "silence" · *Plain. After this the radio is quiet.* · radio · 4 mission information · interruptible: yes · after 2 s of silence · to be recorded</sub>
+<sub>`tlh-m15-rotors` · world event "silence" · *Plain. After this the radio is quiet.* · radio · 4 mission information · interruptible: yes · after 2 s of silence · recorded</sub>
 
 ### When an infected is on the player
 
 **RAVEN TWO:** Seven, get clear of it!  
-<sub>`tlh-m15-contact` · first time an infected is on the player (urgent) · *The only time he raises his voice.* · radio · 2 danger · interruptible: no · to be recorded</sub>
+<sub>`tlh-m15-contact` · first time an infected is on the player (urgent) · *The only time he raises his voice.* · radio · 2 danger · interruptible: no · recorded</sub>
 
 ### Closing scene (after the win, before the result)
 
@@ -1479,12 +1479,12 @@ Chapter 3, THE LAST HOPE. Intensity 8 of 10. About 25 minutes.
 [Silence, 1.2 s]
 
 **WATCHTOWER:** Seven?  
-<sub>`tlh-m15-seven` · closing scene, after the win · *NO RADIO. In the room, an arm's length away. She is looking at someone she has only ever heard footsteps from.* · clean voice, no radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`tlh-m15-seven` · closing scene, after the win · *NO RADIO. In the room, an arm's length away. She is looking at someone she has only ever heard footsteps from.* · clean voice, no radio · 3 essential story (closing scene) · recorded</sub>
 
 [Silence, 3.0 s]
 
 **WATCHTOWER:** You came back.  
-<sub>`tlh-m15-came-back` · closing scene, after the win · *NO RADIO. Close, natural, quiet. Relieved and hardly believing it. Her last line in the story. Record several takes and choose the smallest one.* · clean voice, no radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`tlh-m15-came-back` · closing scene, after the win · *NO RADIO. Close, natural, quiet. Relieved and hardly believing it. Her last line in the story. Record several takes and choose the smallest one.* · clean voice, no radio · 3 essential story (closing scene) · recorded</sub>
 
 [Silence, 3.5 s]
 
@@ -1495,7 +1495,7 @@ Chapter 3, THE LAST HOPE. Intensity 8 of 10. About 25 minutes.
 <sub>sound: rotorsNear</sub>
 
 **RAVEN TWO:** Raven Two. I have two aboard.  
-<sub>`tlh-m15-aboard` · closing scene, after the win · *For the log. He is smiling, and it can just be heard.* · radio · 3 essential story (closing scene) · to be recorded</sub>
+<sub>`tlh-m15-aboard` · closing scene, after the win · *For the log. He is smiling, and it can just be heard.* · radio · 3 essential story (closing scene) · recorded</sub>
 
 [Silence, 3.0 s]
 
@@ -1504,10 +1504,10 @@ Chapter 3, THE LAST HOPE. Intensity 8 of 10. About 25 minutes.
 ### If it fails
 
 **RAVEN TWO:** We can't hold them any longer. Fall back, Seven. She's still in there. We go again.  
-<sub>`tlh-m15-late-fail` · mission over: out of time · *He is not giving up, and says so in his own way.* · radio · 4 mission information · interruptible: no · to be recorded</sub>
+<sub>`tlh-m15-late-fail` · mission over: out of time · *He is not giving up, and says so in his own way.* · radio · 4 mission information · interruptible: no · recorded</sub>
 
 **RAVEN TWO:** Seven, Raven Two. … Seven, answer her.  
-<sub>`tlh-m15-caught` · mission over: caught · *Calling twice. Not for the record.* · radio · 4 mission information · interruptible: no · to be recorded</sub>
+<sub>`tlh-m15-caught` · mission over: caught · *Calling twice. Not for the record.* · radio · 4 mission information · interruptible: no · recorded</sub>
 
 ### Debriefing (text; the narrator reads it only if asked)
 

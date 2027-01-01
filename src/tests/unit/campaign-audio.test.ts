@@ -214,7 +214,6 @@ describe("story sounds and the closing scene", () => {
     await t.advance(7000);
     expect(heard).toBe(true);
     expect(await t.m.scene.line("the-fall", { id: "tf-m01-who" })).toBe(false);
-    expect(await t.m.scene.sfx("breathing")).toBe(false);
     let knocked: boolean | null = null;
     void t.m.scene.sfx("doorKnock").then((x) => { knocked = x; });
     await t.advance(4000);
