@@ -39,9 +39,10 @@ export const AUDIO = {
   zombieNear: "/audio/zombie-near.mp3",
   revealed: "/audio/position-revealed.mp3",
   checkpoint: "/audio/checkpoint-reached.mp3",
-  /** A new infected: someone attacked, bitten and turning (10–12 s each). Number 2 (a woman who sounded
+  /** A new infected: someone attacked, bitten and turning (8–12 s each). Number 3 is cut before the
+   * groan that ended it. Number 2 (a woman who sounded
    * surprised) was removed after the field test; its source is kept. */
-  infected: [1, 3, 4].map((n) => `/audio/infected-${n}.mp3`),
+  infected: ["1", "3-short", "4"].map((n) => `/audio/infected-${n}.mp3`),
   /** The close-zombie layer (SOUND_RULES.prowl); never the same take twice in a row. */
   /** Slow, dry breathing (five, 24–30 s). The dragging steps are gone since 2026-12-31. */
   prowlBreath: [1, 2, 3, 4, 5].map((n) => `/audio/prowl-breath-${n}.mp3`),
