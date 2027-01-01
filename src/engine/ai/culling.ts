@@ -26,7 +26,7 @@ function stackGapM(g: TrailGraph, a: Zombie, b: Zombie): number {
 /** Tar bort överflödiga zombier i högar (se ovan). Muterar `zombies` och returnerar id:n på de borttagna. */
 export function cullStackedZombies(g: TrailGraph, zombies: Zombie[], player: LatLon): string[] {
   const chasing = zombies
-    .filter((z) => (z.state === "chase" || z.state === "intercept") && z.sprintUntilS === undefined)
+    .filter((z) => !z.pack && (z.state === "chase" || z.state === "intercept") && z.sprintUntilS === undefined)
     .map((z) => ({ z, d: haversineM(zombieLatLon(g, z), player) }))
     .filter((x) => x.d >= STACK_MIN_PLAYER_M)
     .sort((a, b) => a.d - b.d);

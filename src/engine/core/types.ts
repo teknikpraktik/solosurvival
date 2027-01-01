@@ -1,3 +1,4 @@
+import type { WorldState } from "../world/world";
 import type { OffNetworkState } from "../offnetwork";
 import type { Activity } from "@/config/activities";
 import type { Difficulty } from "@/config/difficulty";
@@ -66,6 +67,10 @@ export interface Zombie {
   sprintStartS?: number;
   /** Tidigast tid (s) för nästa spurt (återhämtning). */
   sprintReadyAtS?: number;
+  /** Campaign world events: part of a group that came together (never thinned out as a pile). */
+  pack?: boolean;
+  /** Campaign world events: the sound source it is following. */
+  lureId?: string;
 }
 
 export interface PlayerState {
@@ -125,6 +130,8 @@ export interface GameState {
   bonusZombies?: number;
   /** Extraction without a landing point: game time (s) of the next attempt to choose one (rules.extractionRetry). */
   nextExtractionTryAtS?: number;
+  /** Campaign world events (rules.world): what has happened, which sounds are on. */
+  world?: WorldState;
 }
 
 export type GameEvent =
@@ -146,6 +153,12 @@ export type GameEvent =
   | { type: "objective_hold"; targetId: string; change: "started" | "paused" | "resumed" }
   /** A zombie stopped following and is heading for a junction ahead of the player. */
   | { type: "zombie_intercept"; zombieId: string }
+  /** A world event of the mission happened (rules.world). */
+  | { type: "world"; id: string }
+  /** A sound source that draws the infected started or stopped. */
+  | { type: "lure"; id: string; on: boolean }
+  /** Signal tracking: the signal has become this strong (1–5) for the first time; 5 = the source is found. */
+  | { type: "signal"; targetId: string; level: number }
   | { type: "gps_lost_long" }
   | { type: "off_network"; change: "entered" | "left" | "exposed" }
   | { type: "finished"; result: GameResult };

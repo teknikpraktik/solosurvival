@@ -51,7 +51,7 @@ const INTERCEPT_RECHECK_JITTER_S = 5;
 const INTERCEPT_MAX_CANDIDATES = 8;
 
 /** Planeringsalternativ: på terrängkanter går zombien långsammare (kostnad = längd / fart), så den väljer stigen när den är snabbare. Utan terrängkanter inga alternativ (oförändrad planering). */
-function planOpts(g: TrailGraph, rules: Rules, speedMps: number): PlanOptions {
+export function planOpts(g: TrailGraph, rules: Rules, speedMps: number): PlanOptions {
   if (!g.hasOfftrail || rules.offTrailFactor >= 1) return {};
   const slow = speedMps * rules.offTrailFactor;
   return { speed: (e) => (e.offtrail ? slow : speedMps), vMax: speedMps };
@@ -69,7 +69,7 @@ function setState(z: Zombie, s: ZombieState, timeS: number) {
   }
 }
 
-function applyRoute(z: Zombie, r: Route) {
+export function applyRoute(z: Zombie, r: Route) {
   z.route = r.steps;
   z.stopAtM = r.stopAtM;
   z.dir = r.firstDir;
