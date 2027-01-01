@@ -16,7 +16,7 @@ export const RAVEN: Speaker = {
 /** One of the eleven from the cellar, who speaks for the group from mission 01 to 13. Never named. */
 export const SURVIVOR: Speaker = {
   id: "survivor", name: "SURVIVOR", radio: "ground",
-  voice: "One of the eleven from the cellar, the one who talks for the group. A man in his fifties, ordinary and worn, slight local accent, used to speaking quietly. Warm underneath the fear. Must be recognised at once after weeks away, through a door, on a bad recording and face to face: pick a voice with a grain of its own. Generate clean; the radio and recording treatment is added afterwards.",
+  voice: "One of the eleven from the cellar, the one who talks for the group. A man in his fifties, ordinary and worn, slight local accent, used to speaking quietly. Warm underneath the fear. Must be recognised at once after days away, through a door, on a bad recording and face to face: pick a voice with a grain of its own. Generate clean; the radio and recording treatment is added afterwards.",
 };
 
 export const ELENA: Speaker = {

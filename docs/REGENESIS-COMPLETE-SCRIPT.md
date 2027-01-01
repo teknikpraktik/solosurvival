@@ -125,7 +125,7 @@ Chapter 1, THE FALL. Intensity 4 of 10. About 15 minutes.
 
 ### Technical
 
-- Goals: Stay alive for 11 minutes, then reach the door before 16 minutes.
+- Goals: Stay alive for 11 minutes, then reach the door before 18 minutes.
 - Sound effects: doorKnock, infectedAtDoor, doorUnlock, doorOpen, doorClose, breathing.
 - Picture: `public/campaign/the-fall/mission-01.jpg`.
 
@@ -1075,7 +1075,7 @@ Chapter 3, THE LAST HOPE. Intensity 4 of 10. About 30 minutes.
 
 ### Debriefing (narrator)
 
-> They were here a day ago, all seven of them. The relay station on the ridge can reach the farms. But its old alarm has started to sound, and it can be heard for miles.
+> They were here a day ago, all seven of them. They are out at the farms now, and only the station on the ridge can reach that far. But its old alarm has started to sound, and it can be heard for miles.
 
 **Leads to:** mission 12, THE RACE.
 
@@ -1212,11 +1212,17 @@ Chapter 3, THE LAST HOPE. Intensity 8 of 10. About 25 minutes.
 
 ### During the mission
 
+**ELENA VOSS:** This is Voss, at the farm. We've pushed everything we could move against the doors. Take the time you need. … Only, please, not more than that.  
+<sub>`tlh-m13-hold` · 35 % of the way to the goal "siren" · *On the farm's small radio, keeping her voice down for the others' sake. Something heavy is dragged across a floor.* · radio · 3 essential story · interruptible: yes, and then said again from the start · to be recorded</sub>
+
 **WATCHTOWER:** There's a delay on it. Twenty seconds after it's ready, it goes. Be on your way by then.  
 <sub>`tlh-m13-delay` · time in the zone started at "siren" · *Precise.* · radio · 4 mission information · interruptible: yes · to be recorded</sub>
 
 **WATCHTOWER:** It's going. They're turning. They're leaving the house! Keep out of their way, and get to the farm.  
 <sub>`tlh-m13-turning` · world event "siren-on" · *She can hardly believe it is working.* · radio · 4 mission information · interruptible: yes · before it: siren · to be recorded</sub>
+
+**ELENA VOSS:** They've gone from the windows. … The others keep asking if it's you out there, the one who brought the medicine. I've told them I don't know.  
+<sub>`tlh-m13-quiet` · 30 % of the way to the goal "farm" · *The noise outside has stopped. She does not trust it yet.* · radio · 3 essential story · interruptible: yes, and then said again from the start · to be recorded</sub>
 
 **RAVEN TWO:** Watchtower, Raven Two. Yard's clearing. Two minutes. Have them at the door.  
 <sub>`tlh-m13-raven` · 60 % of the way to the goal "farm" · *As always.* · radio · 4 mission information · interruptible: yes · to be recorded</sub>
@@ -1299,6 +1305,8 @@ Chapter 3, THE LAST HOPE. Intensity 9 of 10. About 30 minutes.
 > Watchtower's station has an old long-range transmitter. It can be heard on the other side.
 >
 > She can send from there, if someone keeps up the link between her and the relays out here.
+>
+> Raven Two has offered to take her out first. She said: afterwards.
 
 **Primary objective:** Keep the link alive while Watchtower sends the data. Stay near each relay while it transmits. If one goes down, go back and bring it up again.
 
@@ -1320,6 +1328,9 @@ Chapter 3, THE LAST HOPE. Intensity 9 of 10. About 30 minutes.
 **WATCHTOWER:** That's a quarter. Relay B next.  
 <sub>`tlh-m14-quarter` · goal "link-one" confirmed · *Raising her voice over the engine.* · radio · 4 mission information · interruptible: yes · under it: generatorHum · to be recorded</sub>
 
+**ELENA VOSS:** It's Voss. I can see it going out. That's his file, the man on the ward. He used to ask me every morning when he could go home.  
+<sub>`tlh-m14-his-file` · 40 % of the way to the goal "link-two" · *From the safety zone, watching the same transfer. She is not explaining anything. She is remembering him.* · radio · 3 essential story · interruptible: yes, and then said again from the start · to be recorded</sub>
+
 **WATCHTOWER:** Half of it's through. …  
 <sub>`tlh-m14-half` · goal "link-two" confirmed · *The blow comes as she stops talking. She turns her head.* · radio · 3 essential story · interruptible: yes, and then said again from the start · under it: generatorHum · after it: metalImpact · to be recorded</sub>
 
@@ -1331,6 +1342,9 @@ Chapter 3, THE LAST HOPE. Intensity 9 of 10. About 30 minutes.
 
 **WATCHTOWER:** One more. Relay C. … Then you're done.  
 <sub>`tlh-m14-last` · goal "link-again" confirmed · *Few words. Breath between them. Behind her, far off, not machines.* · radio · 3 essential story · interruptible: yes, and then said again from the start · under it: generatorHum · after it: infectedDistant · to be recorded</sub>
+
+**ELENA VOSS:** Voss again. Has she told you where she's sitting? … That engine's very close to her. I asked if she was alright, and she talked about the relays.  
+<sub>`tlh-m14-engine` · 40 % of the way to the goal "link-last" · *Low, so that Watchtower will not hear. A scientist who has noticed something and does not like it.* · radio · 3 essential story · interruptible: yes, and then said again from the start · to be recorded</sub>
 
 **WATCHTOWER:** Don't let go of it. Whatever you hear.  
 <sub>`tlh-m14-hold` · time in the zone started at "link-last" · *Close to the microphone now, as if to shut the room out.* · radio · 4 mission information · interruptible: yes · under it: generatorHum · after it: metalImpact · to be recorded</sub>
@@ -1389,9 +1403,9 @@ Chapter 3, THE LAST HOPE. Intensity 9 of 10. About 30 minutes.
 
 ### Technical
 
-- Goals: In order: Relay A (20 / 30 / 30 s within 65 / 60 / 55 m) → Relay B (20 / 30 / 30 s within 65 / 60 / 55 m) → Relay A is down (15 / 20 / 25 s within 65 / 60 / 55 m) → Relay C (30 / 40 / 45 s within 65 / 60 / 55 m).
-- `first-wave`, 30 s after "link-one": a group of 1 / 2 / 3 infected comes from behind.
-- `last-wave`, 20 s after "link-again": a group of 2 / 3 / 5 infected comes from behind.
+- Goals: In order: Relay A (15 / 20 / 25 s within 65 / 60 / 55 m) → Relay B (15 / 20 / 25 s within 65 / 60 / 55 m) → Relay A is down (15 / 20 / 25 s within 65 / 60 / 55 m) → Relay C (25 / 30 / 40 s within 65 / 60 / 55 m).
+- `first-wave`, 30 s after "link-one": a group of 1 / 1 / 2 infected comes from behind.
+- `last-wave`, 20 s after "link-again": a group of 1 / 2 / 4 infected comes from behind.
 - Sound effects: metalImpact, generatorHum, infectedDistant, signalLost.
 - Picture: `public/campaign/the-last-hope/mission-14.jpg` (until it exists: `public/campaign/the-fall/mission-05.jpg`).
 

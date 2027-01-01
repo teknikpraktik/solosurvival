@@ -48,6 +48,14 @@ export function radioShowMs(text: string): number {
   return Math.round(Math.max(4_500, Math.min(12_000, 2_500 + words * 420)));
 }
 
+/**
+ * How long a line keeps the channel (ms): as long as its text is shown, and never shorter than it takes to say. Estimated from the text on
+ * the slow side, because the next line must not start over this one and the recording may not be loaded (or exist) yet.
+ */
+export function lineMs(text: string): number {
+  return Math.max(radioShowMs(text), Math.round((text.length / 13) * 1000 + (text.match(/…/g)?.length ?? 0) * 800 + 1_500));
+}
+
 export interface ChannelState {
   /** An infected is close, or hunting within sight: no time to listen. */
   danger: boolean;
@@ -105,7 +113,7 @@ export class DialogueQueue {
     // The silence a line asks for belongs to the scene: nothing else slips in.
     if (t < this.freeAt + next.pauseMs) return null;
     this.waiting.splice(i, 1);
-    this.cur = { msg: next, until: t + radioShowMs(next.text) };
+    this.cur = { msg: next, until: t + lineMs(next.text) };
     return next;
   }
 

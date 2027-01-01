@@ -27,12 +27,11 @@ import { MatchStorage, type HistoryRecord } from "./storage";
 import { findMission, storyOfChapter } from "@/campaign";
 import { prepareMission } from "@/campaign/prepare";
 import { loadProgress, recordResult, recordStart, saveProgress, type MissionResult, type StoryProgress } from "@/campaign/progress";
-import { DialogueQueue, radioShowMs, type RadioMessage } from "@/campaign/dialogue";
+import { DialogueQueue, lineMs, type RadioMessage } from "@/campaign/dialogue";
 import { MissionStory } from "@/campaign/story";
 import type { LineSfx, MissionDef, VoiceSource } from "@/campaign/types";
 import { SIGNAL_LEVELS_M, holdNeedS, signalArea } from "@/engine/objectives/objectives";
 
-export { radioShowMs };
 
 export type Cue = "danger" | "alert" | "goal" | "info" | "end" | "zombie" | "captured" | "jump" | "tension" | "sprint";
 
@@ -1004,7 +1003,7 @@ export class PlaySession {
       if (this.radioNow && this.radioNow.until > t) return;
       const next = this.radioQueue.shift();
       const had = this.radioNow !== null;
-      this.radioNow = next ? { msg: next, until: t + radioShowMs(next.text) } : null;
+      this.radioNow = next ? { msg: next, until: t + lineMs(next.text) } : null;
       if (next || had) this.cached = null;
       return;
     }

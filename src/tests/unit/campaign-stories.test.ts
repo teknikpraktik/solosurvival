@@ -8,16 +8,21 @@ import { describe, expect, it } from "vitest";
 import { CAMPAIGNS, chapterPlace, findCampaign, findMission, STORIES } from "@/campaign";
 import { legacyChapterKey, loadProgress, storyKey } from "@/campaign/progress";
 import { chapterId, chapterTitle, REGENESIS } from "@/campaign/stories";
+import { GROUND_ZERO } from "@/campaign/ground-zero";
 import { THE_FALL } from "@/campaign/the-fall";
+import { THE_LAST_HOPE } from "@/campaign/the-last-hope";
 
 describe("stories: Story → Chapter → Mission", () => {
-  it("REGENESIS: THE FALL is chapter 1 and the only playable one; four chapters are announced by name", () => {
+  it("REGENESIS: three chapters, all playable, five missions each, numbered 01 to 15", () => {
     expect(STORIES.map((s) => s.title)).toEqual(["REGENESIS"]);
-    expect(REGENESIS.chapters.map(chapterTitle)).toEqual(["THE FALL", "GROUND ZERO", "THE HUNT", "NO MAN'S LAND", "THE LAST HOPE"]);
-    expect(CAMPAIGNS).toEqual([THE_FALL]);
-    expect(chapterPlace("the-fall")).toMatchObject({ story: REGENESIS, number: 1, total: 5, comingLater: ["GROUND ZERO", "THE HUNT", "NO MAN'S LAND", "THE LAST HOPE"] });
-    expect(chapterPlace("ground-zero")).toBeNull();
-    expect(findCampaign("ground-zero")).toBeNull();
+    expect(REGENESIS.chapters.map(chapterTitle)).toEqual(["THE FALL", "GROUND ZERO", "THE LAST HOPE"]);
+    expect(CAMPAIGNS).toEqual([THE_FALL, GROUND_ZERO, THE_LAST_HOPE]);
+    expect(CAMPAIGNS.map((c) => c.missions.length)).toEqual([5, 5, 5]);
+    expect(CAMPAIGNS.flatMap((c) => c.missions.map((m) => m.id))).toEqual(Array.from({ length: 15 }, (_, i) => String(i + 1).padStart(2, "0")));
+    expect(chapterPlace("the-fall")).toMatchObject({ story: REGENESIS, number: 1, total: 3, comingLater: [] });
+    expect(chapterPlace("the-last-hope")).toMatchObject({ number: 3, total: 3 });
+    expect(findCampaign("ground-zero")).toBe(GROUND_ZERO);
+    expect(findCampaign("the-hunt")).toBeNull();
   });
 
   it("chapter ids are unique across all stories, so a chapter's saved progress can never be shared", () => {
@@ -41,9 +46,9 @@ describe("stories: Story → Chapter → Mission", () => {
   });
 
   it("matches the Story Bible: title and chapter order", () => {
-    const bible = readFileSync(path.join(import.meta.dirname, "..", "..", "..", "docs", "OUTBREAK_STORY_BIBLE_V2_2.md"), "utf8");
-    expect(bible.split("\n")[0]).toBe(`# OUTBREAK: ${REGENESIS.title}`);
-    const chapters = [...bible.matchAll(/^## \d+\. Kapitel (\d+) – (.+?) \[/gm)].map((m) => [Number(m[1]), m[2]]);
+    const bible = readFileSync(path.join(import.meta.dirname, "..", "..", "..", "docs", "REGENESIS-STORY-BIBLE.md"), "utf8");
+    expect(bible.split("\n")[0]).toBe(`# ${REGENESIS.title} – story bible`);
+    const chapters = [...bible.matchAll(/^### Chapter (\d) – (.+)$/gm)].map((m) => [Number(m[1]), m[2]]);
     expect(chapters).toEqual(REGENESIS.chapters.map((c, i) => [i + 1, chapterTitle(c)]));
   });
 });

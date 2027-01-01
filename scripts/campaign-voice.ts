@@ -20,7 +20,7 @@ import { CAMPAIGNS } from "../src/campaign";
 import { chapterNarrations } from "../src/campaign/narration";
 import { missionLines } from "../src/campaign/lines";
 import { SFX } from "../src/campaign/sfx";
-import { audioManifest, audioProduction, completeScript, triggerText as trigger, type Produced } from "./campaign-docs";
+import { audioManifest, audioProduction, completeScript, missionDesign, triggerText as trigger, type Produced } from "./campaign-docs";
 
 const root = path.join(import.meta.dirname, "..");
 const check = process.argv.includes("--check");
@@ -116,5 +116,6 @@ const manifest = audioManifest(produced);
 put(path.join(root, "docs", "campaign", "regenesis-audio-manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
 put(path.join(root, "docs", "REGENESIS-AUDIO-PRODUCTION.md"), audioProduction(manifest));
 put(path.join(root, "docs", "REGENESIS-COMPLETE-SCRIPT.md"), completeScript(produced));
+put(path.join(root, "docs", "REGENESIS-MISSION-DESIGN.md"), missionDesign());
 if (check && (stale || problems)) process.exit(1);
 if (problems) process.exit(1);

@@ -31,7 +31,7 @@ const firstContact: MissionDef = {
   title: "FIRST CONTACT",
   tagline: "The outbreak begins",
   mode: "survival",
-  layout: { kind: "extraction", durationS: 16 * 60, extractionAtS: 11 * 60, rushFactor: 1.1, exit: "door" },
+  layout: { kind: "extraction", durationS: 18 * 60, extractionAtS: 11 * 60, rushFactor: 1.1, exit: "door" },
   intensity: 4,
   tuning: {
     speed: 0.85,

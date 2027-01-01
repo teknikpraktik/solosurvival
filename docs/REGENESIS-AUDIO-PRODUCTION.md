@@ -13,7 +13,7 @@ closing scene holds each line long enough to read it.
 |---|---|---|
 | REUSE (exists, unchanged) | 67 lines with 48 files | 5 |
 | REPLACE (exists, the text has changed) | 0 | 5 |
-| NEW | 156 | 20 |
+| NEW | 160 | 20 |
 | UNUSED (kept, not played) | 2 | 0 |
 
 A replaced narration is not played: hearing something else than the screen says is worse than silence.
@@ -25,13 +25,13 @@ A replaced narration is not played: hearing something else than the screen says 
 | WATCHTOWER | `Qbw4VpyUrHEG7NigKzty` | 114 | 0 | 8474 | 10 min 39 s |
 | RAVEN TWO | `SAxJUlDKRc79XAyeWyMu` | 10 | 0 | 731 | 0 min 53 s |
 | SURVIVOR | **to be chosen** | 15 | 0 | 798 | 1 min 4 s |
-| ELENA VOSS | **to be chosen** | 14 | 0 | 1024 | 1 min 15 s |
+| ELENA VOSS | **to be chosen** | 18 | 0 | 1580 | 1 min 56 s |
 | UNKNOWN STATION | **to be chosen** | 3 | 0 | 58 | 0 min 5 s |
-| NARRATOR | `Vep3bcB7LhKa3wfjMiI6` | 20 | 5 | 7918 | 8 min 58 s |
-| **Total** |  | 176 | 5 | 19003 | 22 min 54 s |
+| NARRATOR | `Vep3bcB7LhKa3wfjMiI6` | 20 | 5 | 8018 | 9 min 4 s |
+| **Total** |  | 180 | 5 | 19659 | 23 min 41 s |
 
 One take per line. Plan for two or three takes of the lines that carry the story (the confession in 09 and 10, the reunion in 13, everything in
-15), which makes it about 26600 characters in practice.
+15), which makes it about 27500 characters in practice.
 
 ## How to generate (a separate step; it costs credits)
 
@@ -60,7 +60,7 @@ Voice `SAxJUlDKRc79XAyeWyMu`. Military helicopter pilot, man. Clipped aviation r
 
 ### SURVIVOR
 
-No voice chosen. One of the eleven from the cellar, the one who talks for the group. A man in his fifties, ordinary and worn, slight local accent, used to speaking quietly. Warm underneath the fear. Must be recognised at once after weeks away, through a door, on a bad recording and face to face: pick a voice with a grain of its own. Generate clean; the radio and recording treatment is added afterwards.
+No voice chosen. One of the eleven from the cellar, the one who talks for the group. A man in his fifties, ordinary and worn, slight local accent, used to speaking quietly. Warm underneath the fear. Must be recognised at once after days away, through a door, on a bad recording and face to face: pick a voice with a grain of its own. Generate clean; the radio and recording treatment is added afterwards.
 
 ### ELENA VOSS
 
@@ -137,12 +137,12 @@ replaced by its caption until it exists; give it its `file` in `src/campaign/sfx
 | `ground-zero/narration/gz-m10-briefing.mp3` | 10 | NEW | 402 | 27.2 | Mission ten. Patient Zero. Neither of you has said anything about the recording. NEXAGEN's gates stand open. There is no one in the yard, and the emergency lighting is still on. Eleven people walked in here on the second day, because a voice they trusted told them it was safe. Your objective. Search NEXAGEN for any trace of the group. The infected do not know you are there. If that changes, get out. |
 | `ground-zero/narration/gz-m10-debrief.mp3` | 10 | NEW | 230 | 15.7 | Eleven people went into NEXAGEN. Five of them are still there. Six walked out through the loading dock, with the woman who signed the paper. Somewhere in the forest, a signal repeats every ten seconds. Someone is alive to send it. |
 | `the-last-hope/narration/tlh-m11-briefing.mp3` | 11 | NEW | 418 | 28.3 | Mission eleven. The Trail. Six of the eleven left NEXAGEN alive, with a researcher named Elena Voss. Since then an emergency beacon has been repeating, every ten seconds, from somewhere in the forest. It is too weak for Watchtower to place. It can only be followed on foot. Your objective. Follow the emergency signal to where it comes from. It gets stronger as you get closer, and the circle on your map gets smaller. |
-| `the-last-hope/narration/tlh-m11-debrief.mp3` | 11 | NEW | 167 | 11.5 | They were here a day ago, all seven of them. The relay station on the ridge can reach the farms. But its old alarm has started to sound, and it can be heard for miles. |
+| `the-last-hope/narration/tlh-m11-debrief.mp3` | 11 | NEW | 200 | 13.7 | They were here a day ago, all seven of them. They are out at the farms now, and only the station on the ridge can reach that far. But its old alarm has started to sound, and it can be heard for miles. |
 | `the-last-hope/narration/tlh-m12-briefing.mp3` | 12 | NEW | 462 | 31.2 | Mission twelve. The Race. The relay station on the ridge can reach the farms. The survivors listen for a call every hour. The station's old alarm has come on by itself. A broken siren, sounding over the whole valley. The infected are walking towards it from every side. When they get there, there will be no station left. Your objective. Reach the relay station before the horde. As long as the siren sounds they follow it and not you, unless you come too close. |
 | `the-last-hope/narration/tlh-m12-debrief.mp3` | 12 | NEW | 94 | 6.7 | Seven people in a farmhouse, and the infected at every door. Raven Two is starting its engine. |
 | `the-last-hope/narration/tlh-m13-briefing.mp3` | 13 | NEW | 426 | 28.8 | Mission thirteen. The Farmhouse. The six from the cellar are in a farmhouse below the ridge, with Elena Voss. The infected are at every door. Raven Two can fetch them, but it cannot land while the yard is full. On the other side of the fields stands an old fire siren. It still has power. Your objective. Start the fire siren to draw the infected away from the farm. Then get to the farmhouse, so that the helicopter can land. |
 | `the-last-hope/narration/tlh-m13-debrief.mp3` | 13 | NEW | 197 | 13.5 | By midnight six names have been added to the list on the wall. Both of the people you fetched medicine for are among them. Elena's data is still here, inside a line that nobody is allowed to cross. |
-| `the-last-hope/narration/tlh-m14-briefing.mp3` | 14 | NEW | 493 | 33.3 | Mission fourteen. The Transmission. The region is sealed. Raven Two may not carry Elena's data across the line, and no ordinary network reaches past it. Watchtower's station has an old long-range transmitter. It can be heard on the other side. She can send from there, if someone keeps up the link between her and the relays out here. Your objective. Keep the link alive while Watchtower sends the data. Stay near each relay while it transmits. If one goes down, go back and bring it up again. |
+| `the-last-hope/narration/tlh-m14-briefing.mp3` | 14 | NEW | 560 | 37.7 | Mission fourteen. The Transmission. The region is sealed. Raven Two may not carry Elena's data across the line, and no ordinary network reaches past it. Watchtower's station has an old long-range transmitter. It can be heard on the other side. She can send from there, if someone keeps up the link between her and the relays out here. Raven Two has offered to take her out first. She said: afterwards. Your objective. Keep the link alive while Watchtower sends the data. Stay near each relay while it transmits. If one goes down, go back and bring it up again. |
 | `the-last-hope/narration/tlh-m14-debrief.mp3` | 14 | NEW | 155 | 10.7 | The data is out. Somewhere beyond the line, someone is already reading it. Watchtower's transmitter is still on the air. There is nobody at the microphone. |
 | `the-last-hope/narration/tlh-m15-briefing.mp3` | 15 | NEW | 347 | 23.5 | Mission fifteen. Dawn. Raven Two has traced the last transmission to a concrete station at the edge of the district. Watchtower is still inside. Her generator is running. Everything that can hear it is on its way there. She has not asked anyone to come. Your objective. Shut off the generator that feeds Watchtower's station. Then get to her door. |
 | `the-last-hope/narration/tlh-m15-debrief.mp3` | 15 | NEW | 232 | 15.9 | Raven Two lifts in the first light, with two people aboard. Eleven strangers opened a door, and saved your life. Six of them are still alive. The line around the region holds. It is not over. But it is morning, and the door is open. |
@@ -264,8 +264,10 @@ replaced by its caption until it exists; give it its `file` in `src/campaign/sfx
 | `the-last-hope/voice/tlh-m12-who.mp3` | 12 | ELENA VOSS | radio: ground | 9 | 1 | How many? | Scientist's question. |
 | `the-last-hope/voice/tlh-m12-one.mp3` | 12 | WATCHTOWER | radio: ground | 4 | 0.7 | One. | With something close to pride. |
 | `the-last-hope/voice/tlh-m13-start.mp3` | 13 | WATCHTOWER | radio: ground | 119 | 8.3 | They're all at that farmhouse, Seven. Look at your map. We can't clear the yard, but we can give them something louder. | Focused. There is a plan, and it is hers, and she has checked it three times. |
+| `the-last-hope/voice/tlh-m13-hold.mp3` | 13 | ELENA VOSS | radio: ground | 143 | 10.7 | This is Voss, at the farm. We've pushed everything we could move against the doors. Take the time you need. … Only, please, not more than that. | On the farm's small radio, keeping her voice down for the others' sake. Something heavy is dragged across a floor. |
 | `the-last-hope/voice/tlh-m13-delay.mp3` | 13 | WATCHTOWER | radio: ground | 88 | 6.3 | There's a delay on it. Twenty seconds after it's ready, it goes. Be on your way by then. | Precise. |
 | `the-last-hope/voice/tlh-m13-turning.mp3` | 13 | WATCHTOWER | radio: ground | 99 | 7 | It's going. They're turning. They're leaving the house! Keep out of their way, and get to the farm. | She can hardly believe it is working. |
+| `the-last-hope/voice/tlh-m13-quiet.mp3` | 13 | ELENA VOSS | radio: ground | 141 | 10.6 | They've gone from the windows. … The others keep asking if it's you out there, the one who brought the medicine. I've told them I don't know. | The noise outside has stopped. She does not trust it yet. |
 | `the-last-hope/voice/tlh-m13-raven.mp3` | 13 | RAVEN TWO | radio: aircraft | 75 | 5.4 | Watchtower, Raven Two. Yard's clearing. Two minutes. Have them at the door. | As always. |
 | `the-last-hope/voice/tlh-m13-late-fail.mp3` | 13 | RAVEN TWO | radio: aircraft | 92 | 6.5 | Raven Two, I can't put down in that. I'm low on fuel. Turning back. We'll have to try again. | He hates it, and it does not show. |
 | `the-last-hope/voice/tlh-m13-caught.mp3` | 13 | WATCHTOWER | radio: ground | 39 | 3.8 | Raven Two, hold off. … I've lost Seven. | To him, so as not to say it to you. |
@@ -281,10 +283,12 @@ replaced by its caption until it exists; give it its `file` in `src/campaign/sfx
 | `the-last-hope/voice/tlh-m14-loud.mp3` | 14 | WATCHTOWER | radio: ground | 109 | 7.7 | I've had to start the big generator for this. It's loud in here. If I don't answer straight away, that's why. | Offhand. She is leaving something out and hoping you do not ask. |
 | `the-last-hope/voice/tlh-m14-sending.mp3` | 14 | WATCHTOWER | radio: ground | 37 | 2.9 | There you are. Sending. Stay near it. | Working. |
 | `the-last-hope/voice/tlh-m14-quarter.mp3` | 14 | WATCHTOWER | radio: ground | 31 | 2.5 | That's a quarter. Relay B next. | Raising her voice over the engine. |
+| `the-last-hope/voice/tlh-m14-his-file.mp3` | 14 | ELENA VOSS | radio: ground | 127 | 8.9 | It's Voss. I can see it going out. That's his file, the man on the ward. He used to ask me every morning when he could go home. | From the safety zone, watching the same transfer. She is not explaining anything. She is remembering him. |
 | `the-last-hope/voice/tlh-m14-half.mp3` | 14 | WATCHTOWER | radio: ground | 23 | 2.7 | Half of it's through. … | The blow comes as she stops talking. She turns her head. |
 | `the-last-hope/voice/tlh-m14-nothing.mp3` | 14 | WATCHTOWER | radio: ground | 80 | 5.7 | It's nothing. Something came loose. I've lost Relay A, Seven. I need it back up. | A lie told quickly. Back to work in the same breath. |
 | `the-last-hope/voice/tlh-m14-back.mp3` | 14 | WATCHTOWER | radio: ground | 17 | 2.3 | Yes. It's back. … | Short of breath. She has been moving something heavy. |
 | `the-last-hope/voice/tlh-m14-last.mp3` | 14 | WATCHTOWER | radio: ground | 38 | 3.7 | One more. Relay C. … Then you're done. | Few words. Breath between them. Behind her, far off, not machines. |
+| `the-last-hope/voice/tlh-m14-engine.mp3` | 14 | ELENA VOSS | radio: ground | 145 | 10.9 | Voss again. Has she told you where she's sitting? … That engine's very close to her. I asked if she was alright, and she talked about the relays. | Low, so that Watchtower will not hear. A scientist who has noticed something and does not like it. |
 | `the-last-hope/voice/tlh-m14-hold.mp3` | 14 | WATCHTOWER | radio: ground | 38 | 2.9 | Don't let go of it. Whatever you hear. | Close to the microphone now, as if to shut the room out. |
 | `the-last-hope/voice/tlh-m14-late-fail.mp3` | 14 | WATCHTOWER | radio: ground | 79 | 5.7 | The link's gone. I can't hold it from here. Pull back. I'll have to start over. | Worn. She will do it again as many times as it takes. |
 | `the-last-hope/voice/tlh-m14-received.mp3` | 14 | UNKNOWN STATION | radio: ground | 22 | 1.9 | Transmission received. | From very far away. Careful with every word. |

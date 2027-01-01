@@ -1,19 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { missionObjectives, missionRules } from "@/campaign/setup";
-import { trimCourse } from "@/campaign/prepare";
+import { missionRules } from "@/campaign/setup";
+import { CAMPAIGNS } from "@/campaign";
 import { THE_FALL } from "@/campaign/the-fall";
 import type { Difficulty } from "@/config/difficulty";
 import { STEP_S, type Rules } from "@/config/game-rules";
 import { TRACK_SAMPLES, createGame, stepGame } from "@/engine/core/engine";
 import { zombieLatLon } from "@/engine/core/movement";
 import type { GameEvent, GameState } from "@/engine/core/types";
-import { createObjectives } from "@/engine/objectives/objectives";
 import { haversineM } from "@/geo/geometry";
 import { edgeLatLon, indexGraph, serializeGraph } from "@/geo/graph/graph";
 import type { TrailGraph } from "@/geo/graph/types";
-import { generateCourse } from "@/routes/course";
-import { makeGoalBot, newBotStats } from "@/sim/bots";
-import { SimSession, simulateMatch } from "@/sim/runner";
+import { simulateMission } from "@/sim/campaign";
+import { SimSession } from "@/sim/runner";
 import { gridGraph } from "@/sim/test-graphs";
 
 const c = THE_FALL;
@@ -124,8 +122,8 @@ describe("mission rules in the engine", () => {
   const game = (rules: Rules, mode: "survival" | "mission" | "escape" = "survival") =>
     createGame({ g: grid, config: { activity: "walk", difficulty: "normal", durationSeconds: rules.durationS, areaId: "t", seed: 3, rulesVersion: "t", mode }, rules, start }).state;
 
-  it("mission 01: the clock running down is the win, and bad GPS neither moves the clock nor ends the mission", () => {
-    const rules = { ...missionRules(mission("01"), "easy", 60), initialZombies: 1, maxZombies: 1, growthPerMin: 0 };
+  it("a survival layout: the clock running down is the win, and bad GPS neither moves the clock nor ends the mission", () => {
+    const rules = { ...missionRules(mission("01"), "easy", 60), extractionOpensAtS: Infinity, winOnTimeout: true, initialZombies: 1, maxZombies: 1, growthPerMin: 0 };
     const s = game(rules);
     // A minute without location: the clock stands still.
     for (let i = 0; i < 300; i++) stepGame(grid, s, rules, { position: null, quality: "unavailable", accuracyM: Infinity });
@@ -139,7 +137,7 @@ describe("mission rules in the engine", () => {
   });
 
   it("the same clock in Free Play Survival is a loss (unchanged)", () => {
-    const rules = { ...missionRules(mission("01"), "easy", 60), winOnTimeout: undefined, initialZombies: 1, maxZombies: 1, growthPerMin: 0 };
+    const rules = { ...missionRules(mission("01"), "easy", 60), extractionOpensAtS: Infinity, winOnTimeout: undefined, initialZombies: 1, maxZombies: 1, growthPerMin: 0 };
     const s = game(rules);
     for (let i = 0; i < 320 && s.phase !== "finished"; i++) stepGame(grid, s, rules, { position: start, quality: "infection_paused", accuracyM: 30 });
     expect(s.result).toBe("failed");
@@ -204,50 +202,37 @@ describe("mission rules in the engine", () => {
 });
 
 describe("whole missions, simulated (a bot on a street grid; not field evidence)", () => {
-  const start = at(grid, "r7:6", 60);
-  const course = trimCourse(generateCourse(grid, { start, activity: "walk", targetLengthM: 1500, seed: 5, count: 3 }).proposals[0], start, 3, 2)!;
-  const dest = createObjectives([{ id: "B", kind: "destination", ...at(grid, "r2:11", 0) }]);
-  const run = (id: string, difficulty: Difficulty, seed: number, paceFactor: number) => {
-    const m = mission(id);
-    const objectives = m.layout.kind === "checkpoints" ? missionObjectives(m, course, difficulty) : m.layout.kind === "destination" ? structuredClone(dest) : undefined;
-    const durationS = m.layout.kind === "survive" || m.layout.kind === "extraction" ? m.layout.durationS : 1800;
-    const rules = missionRules(m, difficulty, durationS, 1000);
-    return simulateMatch({
-      g: grid, activity: "walk", difficulty, durationS, seed, start, mode: m.mode, objectives, paceFactor, rulesPatch: rules,
-      strategy: m.layout.kind === "extraction" ? "extraction" : "avoid", strategyFn: objectives ? makeGoalBot("planner", newBotStats()) : undefined,
-    });
-  };
+  const start = at(grid, "r7:6", 60), destination = at(grid, "r2:11", 0);
+  const all = CAMPAIGNS.flatMap((x) => x.missions);
+  const run = (id: string, difficulty: Difficulty, seed: number, paceFactor: number) => simulateMission(grid, start, all.find((m) => m.id === id)!, difficulty, seed, paceFactor, { destination })!.result;
   const seeds = [1, 2, 3, 4, 5, 6];
   const wins = (id: string, d: Difficulty, pace: number) => seeds.filter((s) => run(id, d, s, pace).summary.result === "survived").length;
 
-  it("every mission ends with a legal result at every level, and a win is possible", () => {
-    for (const m of c.missions) for (const d of ["easy", "normal", "hard"] as Difficulty[]) {
-      for (const seed of [1, 2]) {
-        const r = run(m.id, d, seed, 1.6);
+  it("every mission of the campaign ends with a legal result at every level, and a brisk walker can win each of them on Easy", () => {
+    for (const m of all) {
+      for (const d of ["easy", "normal", "hard"] as Difficulty[]) {
+        const r = run(m.id, d, 1, 1.6);
         expect(["survived", "infected", "failed"]).toContain(r.summary.result);
         expect(r.summary.survivedSeconds).toBeLessThanOrEqual(r.summary.durationSeconds + 1);
       }
+      expect(wins(m.id, "easy", 1.3), `${m.id} ${m.title}`).toBeGreaterThanOrEqual(3);
     }
-    // On Easy a brisk walker gets through each mission at least sometimes (the bot is far from a clever player).
-    for (const m of c.missions) expect(wins(m.id, "easy", 1.3)).toBeGreaterThan(0);
-  });
+  }, 60_000);
 
-  it("mission 01 on Easy is forgiving for a walker, and mission 01 is never harder than the finale for the same bot", () => {
-    expect(wins("01", "easy", 1.0)).toBeGreaterThanOrEqual(4);
+  it("mission 01 on Easy is forgiving for a walker, and mission 01 is never harder than the chapter's finale for the same bot", () => {
+    expect(wins("01", "easy", 1.0)).toBeGreaterThanOrEqual(5);
     for (const d of ["easy", "normal"] as Difficulty[]) expect(wins("01", d, 1.6)).toBeGreaterThanOrEqual(wins("05", d, 1.6));
   });
 
   it("difficulty separates: Hard is never easier than Easy for the same bot and seeds", () => {
-    for (const id of ["01", "03", "05"]) expect(wins(id, "easy", 1.6)).toBeGreaterThanOrEqual(wins(id, "hard", 1.6));
-  });
+    for (const id of ["01", "03", "05", "08", "10", "12", "14"]) expect(wins(id, "easy", 1.6), id).toBeGreaterThanOrEqual(wins(id, "hard", 1.6));
+  }, 60_000);
 
-  it("a won mission 01 ends exactly at its 15 minutes; a won mission 05 ends at the helicopter after it has landed", () => {
-    const w1 = seeds.map((s) => run("01", "easy", s, 1.3)).find((r) => r.summary.result === "survived")!;
-    expect(w1.summary.survivedSeconds).toBe(900);
-    const w5 = seeds.map((s) => run("05", "easy", s, 1.6)).find((r) => r.summary.result === "survived");
-    if (w5) {
-      expect(w5.summary.survivedSeconds).toBeGreaterThanOrEqual(22 * 60);
-      expect(w5.events.some((e) => e.type === "extraction_opened")).toBe(true);
+  it("a won mission 01 ends at the door after it has opened; a won mission 05 at the helicopter after it has landed", () => {
+    for (const [id, opens] of [["01", 11 * 60], ["05", 22 * 60]] as const) {
+      const w = seeds.map((s) => run(id, "easy", s, 1.6)).find((r) => r.summary.result === "survived")!;
+      expect(w.summary.survivedSeconds).toBeGreaterThanOrEqual(opens);
+      expect(w.events.some((e) => e.type === "extraction_opened")).toBe(true);
     }
   });
 

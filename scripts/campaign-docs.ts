@@ -320,3 +320,102 @@ export const PURPOSE: Record<string, string> = {
   "14": "The task is done, and something is wrong with Watchtower.",
   "15": "The door from mission 01, the other way round. Her last line is the survivor's first thanks.",
 };
+
+/** What a mission plays like and how that carries the story. Only for the documents. */
+const DESIGN: Record<string, { mechanic: string; link: string; gps: string }> = {
+  "01": { mechanic: "Survive, then reach a door. The smallest number of infected in the campaign, growing slowly; none cut ahead.", link: "The player draws the infected away from a street so that strangers dare to open. That is what they are later thanked for.", gps: "Free movement. The door is a place on the network 40–450 m away, chosen when it opens, with seven minutes to get there." },
+  "02": { mechanic: "Checkpoints in any order. Route choice is the whole game.", link: "Two people are sick, and only the player can move. The medicine box comes back in mission 11.", gps: "Each site counts after about 5 s inside 30 m." },
+  "03": { mechanic: "One destination, and infected that cut ahead of the player's direction.", link: "The road between the group and the player is lost. The player ends up safe, and apart from them.", gps: "The line on the map is a hint. Any way there counts." },
+  "04": { mechanic: "Zones to stay in. Sending attracts the infected; leaving the zone only pauses it.", link: "The player makes the noise that brings the helicopter, and everything else.", gps: "Zones of 50–60 m, so that the player can keep moving and GPS noise does not throw them out." },
+  "05": { mechanic: "Survive until the helicopter lands, then get to it. The highest pressure of the chapter, in three steps.", link: "Getting out is the relief that the last message takes back.", gps: "The landing zone is a reachable place on the network, with eight minutes to get there." },
+  "06": { mechanic: "STEALTH, new. The infected do not know where the player is; they notice someone who comes near. The recorder's noise ends it.", link: "The Waystation again, in ruins. Slow searching, and then the recording is the reason to hurry.", gps: "Four stages at up to four places. Distance to the infected on the map is what matters, never speed." },
+  "07": { mechanic: "Stealth, with the infected gathered round the three offices. In any order: wait for a gap.", link: "Reading NEXAGEN's papers piece by piece, in the order the player finds them.", gps: "With only two places around the player there are two offices, and the lines that count them change." },
+  "08": { mechanic: "HORDE, new. A group that is always behind, from the moment the unit is taken.", link: "A short goal and a long way back: the player carries the answer and cannot stop to read it.", gps: "The Bunker is the farthest place on the ring. Nothing asks for a speed: turning off and doubling back works." },
+  "09": { mechanic: "SOUND, new. Each generator draws every infected in range. Start it, leave, and use the first to hide the second.", link: "The player gives the Bunker its power, and the power plays the recording.", gps: "Zones of 55–65 m with 15–30 s. The scene is played after the last generator, when the running is over." },
+  "10": { mechanic: "Stealth, broken by an alarm half-way. Then a pursuit with two places to get through.", link: "Going in quietly because of what happened to five people there, and out with what happened to six.", gps: "As 06 and 08. The long conversation is in the closing scene, never during the chase." },
+  "11": { mechanic: "SIGNAL TRACKING, new. No marker: five steps of signal strength and a circle that shrinks.", link: "The calmest mission, after the hardest. Being careful the way they were careful.", gps: "The levels are at 500, 350, 220 and 120 m, they never go down, and the circle always holds the source. GPS error of 20–30 m changes nothing." },
+  "12": { mechanic: "A race to a place the infected are also walking to. They follow the siren, not the player, until it stops.", link: "If they get there first the only way to reach the survivors is gone.", gps: "There is no moment at which the mission is lost except the time limit. \"Be first\" is the feeling, not a rule." },
+  "13": { mechanic: "Using sound on purpose: start a siren, get away from it, and go the other way round to the farm.", link: "The player does for the eleven what they did in mission 01: draws the infected off a street so a door can open.", gps: "The siren and the farm are never the same place. The siren draws every infected on the map for as long as the mission lasts." },
+  "14": { mechanic: "Zones again, with one that has to be done twice. The longest and most demanding of the zone missions.", link: "While the player keeps the link up, what is heard behind Watchtower tells the other half of the story.", gps: "Zones of 55–65 m. The way back to relay A is the longest walk." },
+  "15": { mechanic: "Two goals. The infected are held round her station by the sound of it; shutting it off and letting the helicopter make the noise opens the way.", link: "Mission 01 turned round: somebody is behind a door, and the player is the one who comes.", gps: "The radio is silent for the last stretch. A goal marker and the map, nothing else." },
+};
+
+export function missionDesign(): string {
+  const all = chapters.flatMap((c) => c.missions);
+  const out = [GENERATED, `# REGENESIS – mission design
+
+How each mission is played, what starts what, how it can fail and what the difficulty changes. The numbers are read from the definitions the game
+uses. The story is in \`docs/REGENESIS-STORY-BIBLE.md\`, every line in \`docs/REGENESIS-COMPLETE-SCRIPT.md\`.
+
+**Verification:** automated tests and simulated GPS only. None of the new missions has been played outdoors.
+
+## The curve
+
+${table(["Mission", "Chapter", "Intensity", "About", "Mechanic"], chapters.flatMap((c) => c.missions.map((m) => [`${m.id} ${m.title}`, c.title, `${"■".repeat(m.intensity)}${"□".repeat(10 - m.intensity)} ${m.intensity}`, `${m.aboutMin} min`, DESIGN[m.id].mechanic])))}
+
+The calm missions (06, 11) come after the two hardest endings. The peaks are 05, 10 and 14; mission 15 is a little easier than 14 on purpose: the story
+carries it, and nobody should have to fail the last door many times.
+
+## Mechanics
+
+| Mechanic | Missions | In the code |
+|---|---|---|
+| Survive until a time, then reach a place | 01 (door), 05 (helicopter) | \`extraction\` layout, \`exit\` |
+| Places in any order | 02, 07 | \`anyOrder\` |
+| One destination on the network | 03 | \`destination\` layout |
+| Zones that hold their progress | 04, 06, 07, 09, 10, 12–15 | \`holdS\`, \`radiusM\`, \`keepProgress\` |
+| Infected that cut ahead | 03 → | \`interceptShare\` |
+| **New:** stages, each with its own words, and places that come back | 06–15 | \`stages\` layout, \`src/campaign/prepare.ts\` |
+| **New:** infected that do not know where you are | 06, 07, 10, 11 | \`stealth\`, \`alert\` |
+| **New:** a horde from a direction | 06, 08, 09, 10, 12–15 | \`horde\` in \`src/engine/world/world.ts\` |
+| **New:** sounds that draw the infected | 09, 12, 13, 15 | \`lure\`, \`lure_off\` |
+| **New:** following a signal without a marker | 11 | \`track\`, \`signalLevel\`, \`signalArea\` |
+| **New:** a closing scene | all | \`finale\`, \`src/campaign/scene.ts\`, \`Finale.tsx\` |
+
+All of them are switched on by a mission's own rules. Free Play and Mini Outbreak have none of them, and the regression fingerprint is unchanged.
+
+## GPS and safety, in every mission
+
+- No goal, line or limit depends on a speed. The infected's speed is a level setting; the player answers with direction and distance.
+- A goal is always a place on the player's own path network, never across a major road that the map data marks as dangerous.
+- A goal counts only with approved accuracy. Poor accuracy never resets what has been done, and a lost position stops the clock.
+- Zones are at least 50 m in radius, and nothing in the radio asks the player to stand still.
+- Long conversations are in the closing scenes, when the running is over. During a mission a story line waits while an infected is within 50 m.
+- "GPS lost", "off the road" and the infection warning always come through, whatever is being said.
+- Closing the app keeps the match. It is restored paused, with the same goals, sounds and events.
+- On a small network the places are fewer: mission 02, 04 and 07 run with two goals, and the \`stages\` missions reuse places, never twice in a row.
+
+## Failure, in every mission
+
+Caught: an infected close for the whole infection timer. Out of time: the limit below. Both fail only this attempt; RETRY lays the mission out again, and
+earlier progress is never lost. Leaving the mission counts as aborted. No story event can fail a mission.
+
+## Difficulty
+
+Speed on foot before the mission's factor: 3.6 / 5.6 / 6.6 km/h. Difficulty changes speed, numbers, interception, how near an infected has to be to leave a
+sound for the player (35 / 45 / 60 m), and the time in zones. It never changes the goals or the story. Simulated results: \`npm run campaign:balance\`.
+In the simulation Easy can be won walking, Normal needs a brisk walk to a jog, and Hard a run. The bot does not plan like a person, so this compares
+missions with each other and is no forecast.
+`];
+  for (const c of chapters) {
+    out.push(`\n## Chapter ${chapterPlace(c.id)!.number} – ${c.title}`);
+    for (const m of c.missions) {
+      const t = m.tuning, d = DESIGN[m.id];
+      const l = m.layout;
+      out.push(`
+### ${m.id} ${m.title}
+
+${d.mechanic}
+
+- **Story:** ${PURPOSE[m.id]}
+- **Why it is played this way:** ${d.link}
+- **Goals:** ${goalsText(m)}
+- **Time limit:** ${l.kind === "extraction" || l.kind === "survive" ? `${l.durationS / 60} minutes` : "from the length of the course at a calm pace, a quarter more, and extra for every zone"}.
+- **Infected (Easy / Normal / Hard):** ${levels({ easy: t.zombies.easy.initial, normal: t.zombies.normal.initial, hard: t.zombies.hard.initial })} at the start, at most ${levels({ easy: t.zombies.easy.max, normal: t.zombies.normal.max, hard: t.zombies.hard.max })}, speed × ${t.speed}; ${levels({ easy: t.interceptShare.easy * 100, normal: t.interceptShare.normal * 100, hard: t.interceptShare.hard * 100 }, " %")} may cut ahead${t.stealth ? "; they do not know where the player is" : ""}${t.intensity ? `; faster from ${t.intensity.map((x) => `${Math.round(x.atFrac * 100)} % (× ${x.speed})`).join(", ")} of the time` : ""}.
+${(m.world ?? []).map((e) => `- **Event** ${eventText(e)}\n`).join("")}- **Triggers for lines:** ${m.beats.filter((b) => !["contact", "end", "start"].includes(b.trigger.on)).map((b) => `${triggerText(b.trigger)}${b.goals ? ` (${b.goals} goals)` : ""}`).filter((x, i, a) => a.indexOf(x) === i).join("; ")}.
+- **GPS:** ${d.gps}`);
+    }
+  }
+  if (all.length !== Object.keys(DESIGN).length) throw new Error("a mission has no design note");
+  return `${out.join("\n")}\n`;
+}

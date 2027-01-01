@@ -8,6 +8,7 @@ import {
   type StoryProgress,
 } from "@/campaign/progress";
 import { REGENESIS, type StoryDef } from "@/campaign/stories";
+import { chapterLines, missionLines } from "@/campaign/lines";
 import type { CampaignDef } from "@/campaign/types";
 import type { Difficulty } from "@/config/difficulty";
 import { THE_FALL } from "@/campaign/the-fall";
@@ -19,7 +20,8 @@ function memory(initial: Record<string, string> = {}) {
   const m = new Map(Object.entries(initial));
   return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v), raw: m };
 }
-const S = REGENESIS;
+/** The rules are tested on a story of one chapter; the whole REGENESIS is tested in campaign-regenesis.test.ts. */
+const S: StoryDef = { ...REGENESIS, chapters: [{ kind: "playable", campaign: THE_FALL }] };
 const F = "the-fall";
 const rr = (p: StoryProgress, id: string, result: MissionResult, d: Difficulty = "normal", secs = 600, at = 1000, story: StoryDef = S, chapter = F) => recordResult(story, p, chapter, id, result, d, secs, at);
 const win = (p: StoryProgress = newProgress(S), id: string, secs = 600, d: Difficulty = "normal") => rr(p, id, "survived", d, secs).progress;
@@ -34,8 +36,8 @@ const GROWN: StoryDef = { ...S, chapters: [{ kind: "playable", campaign: c }, { 
 const OTHER: StoryDef = { id: "other-story", title: "OTHER", cover: "", description: "", chapters: [{ kind: "playable", campaign: { ...c, id: "other-ch" } }] };
 
 describe("THE FALL: the campaign as data", () => {
-  it("is the one campaign offered, with five missions in the story's order", () => {
-    expect(CAMPAIGNS.map((x) => x.id)).toEqual(["the-fall"]);
+  it("is the first chapter, with five missions in the story's order", () => {
+    expect(CAMPAIGNS.map((x) => x.id)).toEqual(["the-fall", "ground-zero", "the-last-hope"]);
     expect(c.missions.map((m) => m.title)).toEqual(["FIRST CONTACT", "THE SUPPLY RUN", "NO WAY BACK", "THE LAST SIGNAL", "FINAL EXTRACTION"]);
     expect(c.missions.map((m) => m.mode)).toEqual(["survival", "mission", "escape", "mission", "survival"]);
     expect(c.missions.map((m) => m.aboutMin)).toEqual([15, 20, 20, 25, 30]);
@@ -59,19 +61,18 @@ describe("THE FALL: the campaign as data", () => {
     for (const m of c.missions) {
       expect(m.intro.length).toBeGreaterThanOrEqual(2);
       expect(m.objective.length).toBeGreaterThan(20);
-      expect(m.beats.filter((b) => b.trigger.on === "start")).toHaveLength(1);
-      // A win is told either as the match ends or as the last goal is confirmed.
-      expect(m.beats.some((b) => (b.trigger.on === "end" && b.trigger.result === "survived") || (b.trigger.on === "objective" && b.trigger.which === "last"))).toBe(true);
+      expect(m.beats.filter((b) => b.trigger.on === "start" && (b.goals ?? 3) === 3)).toHaveLength(1);
+      // A win is told by the mission's closing scene.
+      expect(m.finale!.steps.some((x) => x.kind === "line")).toBe(true);
       expect(m.beats.some((b) => b.trigger.on === "end" && b.trigger.result === "infected")).toBe(true);
-      // Mission 01 cannot run out of time (the clock running down is the win).
-      if (m.layout.kind !== "survive") expect(m.beats.some((b) => b.trigger.on === "end" && b.trigger.result === "failed")).toBe(true);
+      expect(m.beats.some((b) => b.trigger.on === "end" && b.trigger.result === "failed")).toBe(true);
     }
   });
 
   it("radio lines: unique permanent ids, known speakers, short enough to read on the move, stand-ins that exist", () => {
-    const ids = c.missions.flatMap((m) => m.beats.map((b) => b.id));
+    const ids = chapterLines(c).map((b) => b.id);
     expect(new Set(ids).size).toBe(ids.length);
-    for (const m of c.missions) for (const b of m.beats) {
+    for (const m of c.missions) for (const b of missionLines(m)) {
       expect(b.id).toMatch(new RegExp(`^tf-m${m.id}-[a-z0-9-]+$`));
       expect(c.speakers.some((s) => s.id === b.speaker)).toBe(true);
       expect(b.text.split(/\s+/).length).toBeLessThanOrEqual(40);
