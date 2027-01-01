@@ -122,8 +122,10 @@ const en = {
     difficultyLocked: "Locked while a mission is in progress.",
     chooseDifficulty: "Choose your difficulty to begin",
     onDifficulty: (d: string) => `on ${d}`,
-    /** Story progress over every chapter, e.g. "REGENESIS · 2 / 5 MISSIONS". */
-    storyProgress: (story: string, done: number, total: number) => `${story} · ${done} / ${total} MISSIONS`,
+    /** Chapters finished in the whole story, also counting those still to come, e.g. "1 / 5 CHAPTERS COMPLETED". */
+    chaptersDone: (done: number, total: number) => `${done} / ${total} CHAPTERS COMPLETED`,
+    /** Missions won in a chapter, e.g. "THE FALL · 2 / 5 MISSIONS". */
+    chapterProgress: (chapter: string, done: number, total: number) => `${chapter} · ${done} / ${total} MISSIONS`,
     begin: "BEGIN",
     continue: "CONTINUE",
     improveHint: "REPLAY A MISSION ON A HARDER LEVEL TO RAISE YOUR AWARD",

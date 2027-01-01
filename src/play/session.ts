@@ -1,3 +1,4 @@
+import { SOUND_RULES } from "./sound-rules";
 import type { Db } from "./idb";
 import { ACTIVITIES } from "@/config/activities";
 import type { GameEvent, Zombie } from "@/engine/core/types";
@@ -317,6 +318,8 @@ export class PlaySession {
   /** Survival helicopter cards: which have been shown in this match, and the one showing now (until a time on the session clock). */
   private heliShown = { approaching: true, landed: true };
   private heliNow: { kind: HeliNotice; until: number } | null = null;
+  /** New infected whose scream has begun but who are not on the map yet: when each one is shown (SOUND_RULES.reveal). */
+  private readonly revealAt = new Map<string, number>();
   private lastDetectCueMs = -Infinity;
   private lastSprintCueMs = -Infinity;
   /** The hunt has begun in this match (first zombie detection), for the one "position revealed" sound. */
@@ -548,6 +551,7 @@ export class PlaySession {
     this.lastSampleMs = 0;
     this.silentFirstCheck = !fresh;
     // A restored match whose hunt has already begun must not announce it again; one already under way has had its start.
+    this.revealAt.clear();
     this.huntRevealed = !fresh && live.state.phase !== "head_start";
     this.startAnnounced = !fresh && live.state.elapsedSeconds >= 0.5;
     this.armHeli(live, params);
@@ -734,6 +738,8 @@ export class PlaySession {
         case "zombie_spawned":
           this.log?.add(t, "zombie_spawned", { id: e.zombieId, n: live.state.zombies.length });
           this.sound({ type: "infected", stale: this.replaying });
+          // Heard first, then seen. Only where there is a soundscape, and not for what happened while the app was away.
+          if (this.d.onSound && !this.replaying) this.revealAt.set(e.zombieId, t + SOUND_RULES.reveal.delayS * 1000);
           break;
         case "zombie_culled": this.log?.add(t, "zombie_culled", { id: e.zombieId, n: live.state.zombies.length }); break;
         case "zombie_intercept": {
@@ -1187,6 +1193,7 @@ export class PlaySession {
         const ll = zombieLatLon(live.g, z);
         return { id: z.id, edgeId: z.edgeId, distM: z.distanceAlongEdgeM, dir: z.dir, speedMps: z.speedMps * zombieSpeedFactor(live.rules, z, s.elapsedSeconds), sprinting: z.sprintUntilS !== undefined, lat: ll.lat, lon: ll.lon, distanceM: haversineM(ll, pos), state: z.state };
       })
+      .filter((z) => z.distanceM <= SOUND_RULES.reveal.atOnceM || (this.revealAt.get(z.id) ?? 0) <= t)
       .sort((a, b) => a.distanceM - b.distanceM);
     const o = s.objectives;
     const next = o && o.index < o.targets.length ? o.targets[o.index] : null;

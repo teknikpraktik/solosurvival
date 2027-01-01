@@ -4,8 +4,9 @@ import type { Activity } from "@/config/activities";
  * When the adult app's soundscape plays what (src/app/_client/audio.ts plays it). Pure rules on the game's own, visible information: the
  * nearest zombie distance is the number the HUD always shows, so no sound tells the player more than the screen does.
  * All distances and times are gathered here. The threat pulse (bursts within 300 m on foot / 600 m by bike) was removed after the field
- * test: the music plays more often in its place. The close-zombie layer that came after it (`prowl`) is long takes of slow breathing and
- * dragging steps within 300 m, one of each at a time, with pauses between them.
+ * test: the music plays more often in its place. The close-zombie layer that came after it (`prowl`) is long takes of slow breathing
+ * within 300 m, one at a time, with pauses between them. Its dragging steps were removed after the whole chapter had been played (2026-12-31):
+ * the soundscape is carried by the music, and sounds that repeat (roar, contact sting) come less often.
  */
 export const SOUND_RULES = {
   /**
@@ -13,20 +14,22 @@ export const SOUND_RULES = {
    * the zombies' roar (out again beyond 130 m). Each once per approach, with a cooldown and a cap per match.
    */
   approach: { enterM: 200, exitM: 260, cooldownS: 45, maxPerMatch: 8 },
-  near: { enterM: 100, exitM: 130, cooldownS: 45, maxPerMatch: 8 },
+  near: { enterM: 100, exitM: 130, cooldownS: 90, maxPerMatch: 8 },
   /** "Position revealed": at most this often. */
   revealed: { cooldownS: 60 },
   /** A sprinting zombie's roar is skipped when the roar was heard within this time; the contact sting comes at most this often. */
-  sprint: { afterRoarS: 8 },
-  contact: { cooldownS: 10 },
+  sprint: { afterRoarS: 45 },
+  contact: { cooldownS: 30 },
   /** A new infected joins the game (someone has been bitten): a scream, at most this often. (The jump scare itself is silent.) */
   infected: { cooldownS: 20 },
+  /**
+   * A new infected is heard before it is seen: its marker (and its place in the count and the nearest distance) waits this long after the
+   * scream begins. Never when it is this close already.
+   */
+  reveal: { delayS: 3, atOnceM: 150 },
   heli: { loopFadeInS: 3, approachFadeOutS: 3, loopStopS: 0.8 },
   /**
-   * The close-zombie layer, within 300 m (out beyond 330 m). After field test 4 (2026-11-27: the breathing sounded like retching; more
-   * steps, in longer passages):
-   * - steps: one slow, dragging passage at a time (≈ 28–30 s); start to start ≈ 45 s at 300 m (≈ 15 s of silence), ≈ 32 s at 50 m
-   *   (almost back to back);
+   * The close-zombie layer, within 300 m (out beyond 330 m). After field test 4 (2026-11-27: the breathing sounded like retching):
    * - breathing: one slow, dry, quiet take at a time (24–30 s), in the background; start to start ≈ 50 s at 300 m, ≈ 34 s at 50 m.
    * Pairs are [at the edge of the kind's range, at its `nearM` and closer], linear in between; gaps vary ±`jitter`. A sound that is due
    * while its previous take still plays, or within 4 s after the roar, waits and starts as soon as it may. Leaving the range fades its
@@ -34,12 +37,11 @@ export const SOUND_RULES = {
    */
   prowl: {
     breath: { enterM: 300, exitM: 330, nearM: 50, gapS: [50, 34], gain: [0.2, 0.45], firstS: [3, 8] },
-    steps: { enterM: 300, exitM: 330, nearM: 50, gapS: [45, 32], gain: [0.2, 0.45], firstS: [8, 14] },
     jitter: 0.2, afterRoarS: 4, fadeOutS: 2,
   },
 } as const;
 
-export type ProwlKind = "steps" | "breath";
+export type ProwlKind = "breath";
 type Pair = readonly [number, number];
 const lerp = (p: Pair, k: number) => p[0] + (p[1] - p[0]) * k;
 type PulseRule = { enterM: number; exitM: number; nearM: number; gapS: Pair; gain: Pair; firstS: Pair };
@@ -80,7 +82,7 @@ export class Prowl {
   private readonly pulses: Record<ProwlKind, Pulse>;
 
   constructor(r = SOUND_RULES.prowl) {
-    this.pulses = { breath: new Pulse(r.breath, r.jitter), steps: new Pulse(r.steps, r.jitter) };
+    this.pulses = { breath: new Pulse(r.breath, r.jitter) };
   }
 
   inside(kind: ProwlKind): boolean { return this.pulses[kind].on; }
@@ -88,14 +90,14 @@ export class Prowl {
   update(tS: number, nearestM: number | null, running: boolean, random: () => number, held: (kind: ProwlKind) => boolean = () => false): { kind: ProwlKind; gain: number }[] {
     if (!running || nearestM === null) { this.reset(); return []; }
     const out: { kind: ProwlKind; gain: number }[] = [];
-    for (const kind of ["steps", "breath"] as const) {
+    for (const kind of ["breath"] as const) {
       const g = this.pulses[kind].update(tS, nearestM, held(kind), random);
       if (g !== null) out.push({ kind, gain: g });
     }
     return out;
   }
 
-  reset(): void { this.pulses.breath.reset(); this.pulses.steps.reset(); }
+  reset(): void { this.pulses.breath.reset(); }
 }
 
 /** A random variant index in [0, n) that is never `prev` (when there is more than one). */

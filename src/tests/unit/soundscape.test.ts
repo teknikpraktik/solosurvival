@@ -14,7 +14,7 @@ const DUR: Record<string, number> = {
   [AUDIO.heliLoop]: 30, [AUDIO.heliApproach]: 25, [AUDIO.heliSuccess]: 7, [AUDIO.captured]: 4, [AUDIO.safeDoor]: 5,
   [AUDIO.zombieNear]: 3, [AUDIO.revealed]: 2, [AUDIO.checkpoint]: 2,
   ...Object.fromEntries(AUDIO.infected.map((u) => [u, 11])),
-  ...Object.fromEntries(AUDIO.prowlSteps.map((u) => [u, 29])), ...Object.fromEntries(AUDIO.prowlBreath.map((u) => [u, 25])),
+  ...Object.fromEntries(AUDIO.prowlBreath.map((u) => [u, 25])),
   [VOICE.keepMoving.url]: 8, [VOICE.safehouseOnMap.url]: 8, [VOICE.checkpointSecured.url]: 5, [VOICE.getToSafehouse.url]: 7,
   [VOICE.rescueInbound.url]: 6, [VOICE.getToHelicopter.url]: 7, [VOICE.liftingOff.url]: 5, [VOICE.insideSafehouse.url]: 7,
   [VOICE.checkpointStart.url]: 8, [VOICE.count50.url]: 0.8, [VOICE.count40.url]: 0.8, [VOICE.count30.url]: 1, [VOICE.count20.url]: 0.8, [VOICE.count10.url]: 0.8,
@@ -234,6 +234,7 @@ describe("match sounds", () => {
     const t = setup();
     t.s.unlock();
     await run(t, 1);
+    expect(AUDIO.infected.some((u) => /infected-2\./.test(u))).toBe(false); // the surprised woman
     const screams = () => t.ctx.sources.filter((x) => AUDIO.infected.includes(x.buffer?.url as never));
     expect(await t.m.onEvent({ type: "infected", stale: false })).toBe("played");
     expect(screams()).toHaveLength(1);
@@ -771,10 +772,10 @@ describe("music playlist (the theme and the soundtrack)", () => {
     expect(t.media.filter((m) => !m.paused)).toHaveLength(1);
   });
 
-  it("a match: one opening piece as it begins, then a darker pass after every 1–2.5 min of silence for as long as it lasts, the full theme after a win", async () => {
+  it("a match: one opening piece as it begins, then a darker pass after every short silence (8–25 s) for as long as it lasts, the full theme after a win", async () => {
     const t = await playlist(lcg(3));
     const mid = urls(t, t.P.match!.mid as readonly number[]);
-    expect(t.P.gapS).toEqual([60, 150]);
+    expect(t.P.gapS).toEqual([8, 25]);
     expect(t.P.tracks.some((x) => x.url.includes("dirty-riff"))).toBe(false); // removed after the field test (too bright and upbeat)
     t.s.music.want(true);
     await t.advance(1000);
@@ -792,11 +793,11 @@ describe("music playlist (the theme and the soundtrack)", () => {
     for (let k = 0; k < 8; k++) {
       nearEnd(t, 1);
       await t.advance(2000);
-      expect(t.s.music.playing).toBe(false); // the pass is over: a silence of 1–2.5 min (some pieces are short, so watch each second)
+      expect(t.s.music.playing).toBe(false); // the pass is over: a silence of 8–25 s (some pieces are short, so watch each second)
       let silentS = 0;
       while (!t.s.music.playing && silentS < 200) { await t.advance(1000); silentS++; }
-      expect(silentS).toBeGreaterThanOrEqual(58);
-      expect(silentS).toBeLessThanOrEqual(152);
+      expect(silentS).toBeGreaterThanOrEqual(6);
+      expect(silentS).toBeLessThanOrEqual(27);
       passes.push(t.s.music.track!);
     }
     for (const u of passes) expect(mid).toContain(u);
@@ -827,7 +828,7 @@ describe("music playlist (the theme and the soundtrack)", () => {
     nearEnd(t, 1);
     await t.advance(2000);
     expect(t.s.music.playing).toBe(false); // ended by itself, then the silence before a mid pass
-    await t.advance(155_000);
+    await t.advance(27_000);
     expect(mid).toContain(t.s.music.track);
     nearEnd(t, 1);
     await t.advance(2000);
@@ -969,35 +970,33 @@ describe("music playlist (the theme and the soundtrack)", () => {
   });
 });
 
-describe("close-zombie layer in the match (steps and breathing)", () => {
+describe("close-zombie layer in the match (breathing)", () => {
   const prowls = (t: ReturnType<typeof setup>) => t.ctx.sources.filter((x) => /\/audio\/prowl-/.test(x.buffer?.url ?? ""));
   const urlsOf = (t: ReturnType<typeof setup>, from = 0) => prowls(t).slice(from).map((x) => x.buffer!.url);
-  it("within 300 m: long breathing takes and long steps passages, one of each at a time; never the same take twice in a row", async () => {
+  it("within 300 m: long breathing takes, one at a time, and no steps; never the same take twice in a row", async () => {
     const t = setup();
     t.s.unlock();
     await run(t, 30, { nearestM: 400 });
     expect(prowls(t)).toHaveLength(0);
     const live = (k: string) => t.ctx.live().filter((x) => x.buffer?.url.includes(`prowl-${k}-`)).length;
     let most = 0;
-    for (let k = 0; k < 240; k++) { await run(t, 1, { nearestM: 280 }); most = Math.max(most, live("steps"), live("breath")); }
+    for (let k = 0; k < 240; k++) { await run(t, 1, { nearestM: 280 }); most = Math.max(most, live("breath")); }
     const far = urlsOf(t);
-    const breath = far.filter((u) => u.includes("prowl-breath-")), steps = far.filter((u) => u.includes("prowl-steps-"));
+    const breath = far.filter((u) => u.includes("prowl-breath-"));
     expect(most).toBe(1);
     expect(breath.length).toBeGreaterThanOrEqual(4);
-    expect(steps.length).toBeGreaterThanOrEqual(4);
-    for (const list of [breath, steps]) for (let k = 1; k < list.length; k++) expect(list[k]).not.toBe(list[k - 1]);
+    expect(breath).toHaveLength(far.length); // nothing but breathing
+    for (let k = 1; k < breath.length; k++) expect(breath[k]).not.toBe(breath[k - 1]);
     const before = prowls(t).length;
     await run(t, 120, { nearestM: 60 });
     const near = urlsOf(t, before);
-    expect(near.filter((u) => u.includes("prowl-steps-")).length).toBeGreaterThanOrEqual(3); // almost back to back close
-    expect(AUDIO.prowlSteps).toHaveLength(6);
+    expect(near.length).toBeGreaterThanOrEqual(3); // almost back to back close
     expect(AUDIO.prowlBreath).toHaveLength(5);
-    expect(MATCH_SOUNDS).toEqual(expect.arrayContaining([...AUDIO.prowlSteps, ...AUDIO.prowlBreath, ...AUDIO.infected]));
+    expect(MATCH_SOUNDS).toEqual(expect.arrayContaining([...AUDIO.prowlBreath, ...AUDIO.infected]));
   });
 
   it("a take still playing fades out when the zombie leaves its range or the game pauses; nothing new while paused", async () => {
     for (const [kind, near, leave] of [
-      ["steps", 200, { nearestM: 400 }], ["steps", 200, { nearestM: 200, paused: true }],
       ["breath", 200, { nearestM: 400 }], ["breath", 200, { nearestM: 200, paused: true }],
     ] as const) {
       const t = setup();

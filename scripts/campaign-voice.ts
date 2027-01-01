@@ -10,6 +10,7 @@
  *   RECORDED_NARRATION in the manifest    which narrations have a file in public/campaign/<id>/narration/
  * Workflow: generate <beat id>.mp3 per row, put the files in public/campaign/<id>/voice/, run this script, commit.
  */
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { CAMPAIGNS } from "../src/campaign";
@@ -47,6 +48,9 @@ function put(file: string, content: string) {
   console.log(`wrote ${path.relative(root, file)}`);
 }
 
+/** Short content hash per recording: goes into the file's address, so a phone that has the old take in its cache fetches the new one. */
+const versions: Record<string, Record<string, string>> = {};
+const hash = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex").slice(0, 8);
 const recorded: Record<string, string[]> = {};
 const narrated: Record<string, string[]> = {};
 for (const c of CAMPAIGNS) {
@@ -65,6 +69,8 @@ for (const c of CAMPAIGNS) {
   const missing = [...ids].filter((id) => !recorded[c.id].includes(id));
   console.log(`${c.id}: ${recorded[c.id].length} of ${ids.size} lines recorded${missing.length ? `, ${missing.length} to record` : ""}`);
 
+  versions[c.id] = Object.fromEntries(recorded[c.id].map((id) => [id, hash(path.join(dir, `${id}.mp3`))]));
+
   // The narrator. A take whose text no longer matches the screens it reads is reported (regenerate it with --only <id>).
   const narrations = chapterNarrations(c);
   put(path.join(root, "docs", "campaign", `${c.id}-narration-script.csv`), [csv(["file", "mission", "kind", "voice direction", "text"]),
@@ -74,6 +80,7 @@ for (const c of CAMPAIGNS) {
   const nIds = new Set(narrations.map((n) => n.id));
   for (const f of nFiles) if (!nIds.has(f)) { problems++; console.error(`${c.id}: narration ${f}.mp3 has no narration with that id`); }
   narrated[c.id] = nFiles.filter((f) => nIds.has(f));
+  for (const id of narrated[c.id]) versions[c.id][id] = hash(path.join(nDir, `${id}.mp3`));
   const takesFile = path.join(root, "assets", "audio", "campaign", c.id, "narration", "takes.json");
   const takes = existsSync(takesFile) ? (JSON.parse(readFileSync(takesFile, "utf8")) as Record<string, { text?: string }>) : {};
   for (const n of narrations) if (narrated[c.id].includes(n.id) && takes[n.id] && takes[n.id].text !== n.text) console.warn(`${c.id}: ${n.id} was recorded from another text than the screen shows now (regenerate it)`);
@@ -89,6 +96,9 @@ export const RECORDED_BEATS: Record<string, readonly string[]> = ${JSON.stringif
 
 /** Which narrations (src/campaign/narration.ts: briefing, debrief) have a recording, per campaign. A missing one is only text. */
 export const RECORDED_NARRATION: Record<string, readonly string[]> = ${JSON.stringify(narrated, null, 2).replace(/\[\s+\]/g, "[]")};
+
+/** Content hash of each recording (radio lines and narrations), per campaign: part of its address, because the files are cached for a week. */
+export const RECORDING_VERSION: Record<string, Record<string, string>> = ${JSON.stringify(versions, null, 2)};
 `);
 if (check && (stale || problems)) process.exit(1);
 if (problems) process.exit(1);

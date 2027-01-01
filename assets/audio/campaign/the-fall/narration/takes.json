@@ -25,7 +25,7 @@
       "speed": 0.94
     },
     "seed": 1654941158,
-    "text": "Mission complete. The cellar door opens and you are pulled inside. Eleven strangers, hiding in the dark. Two of them are sick, and the medicine is gone. At first light, Watchtower has a job for you."
+    "text": "The door is barred behind you. Eleven strangers, sitting in the dark. Two of them are sick, and the medicine is gone. No one sleeps."
   },
   "tf-m02-briefing": {
     "speaker": "NARRATOR",
@@ -39,7 +39,7 @@
       "speed": 0.94
     },
     "seed": 3512327834,
-    "text": "Mission two. The Supply Run. Morning. You spent the night in the cellar with eleven strangers. Two of them will not last the day without medicine. Watchtower has found three places near you where supplies were left behind. You are the only one who can still move. Your objective. Reach the three supply sites, in any order. Plan your way around the infected."
+    "text": "Mission two. The Supply Run. Morning in the cellar. The two who are sick have grown worse. They will not last the day. Overnight, Watchtower has found three places near you where supplies were left behind. You are the only one who can still move. Your objective. Reach the three supply sites, in any order. Plan your way around the infected."
   },
   "tf-m02-debrief": {
     "speaker": "NARRATOR",
@@ -53,7 +53,7 @@
       "speed": 0.94
     },
     "seed": 142453991,
-    "text": "Mission complete. The supplies are in. The group can hold out, but the evacuation routes are closing."
+    "text": "The medicine works. By midday the fever is breaking, and for a moment the cellar is almost calm. Then, out on the evacuation road, the engines stop."
   },
   "tf-m03-briefing": {
     "speaker": "NARRATOR",
@@ -81,7 +81,7 @@
       "speed": 0.94
     },
     "seed": 2334999528,
-    "text": "Mission complete. You are inside the Waystation. But the evacuation force has gone silent."
+    "text": "Inside the Waystation, people sit along the walls with their bags packed, waiting to be taken out of here. No one has told them yet."
   },
   "tf-m04-briefing": {
     "speaker": "NARRATOR",
@@ -95,7 +95,7 @@
       "speed": 0.94
     },
     "seed": 3119300824,
-    "text": "Mission four. The Last Signal. No one has heard from the evacuation force in six hours. An old relay network still has power. Three sites. Each has to be brought on the air by hand. A signal that strong will be heard by everything out there. Your objective. Reach each relay site and stay inside its zone while the signal is established. Leaving the zone only pauses it."
+    "text": "Mission four. The Last Signal. Six hours. Still nothing from the evacuation force. The old relay network has power, but each of its three sites has to be brought on the air by hand. A signal that strong will be heard by everything out there. Your objective. Reach each relay site and stay inside its zone while the signal is established. Leaving the zone only pauses it."
   },
   "tf-m04-debrief": {
     "speaker": "NARRATOR",
@@ -109,7 +109,7 @@
       "speed": 0.94
     },
     "seed": 527545065,
-    "text": "Mission complete. The signal is out. A helicopter is coming, if you can stay alive until it lands."
+    "text": "For the first time since this began, someone is coming for you. But they were not the only ones who heard the signal."
   },
   "tf-m05-briefing": {
     "speaker": "NARRATOR",
@@ -123,7 +123,7 @@
       "speed": 0.94
     },
     "seed": 2922787319,
-    "text": "Mission five. Final Extraction. Raven Two is in the air. Twenty-two minutes out. The district is being overrun. Every street has them now. One aircraft. One pickup. They will not wait. Your objective. Stay alive until the helicopter lands, then reach the landing zone before it has to leave."
+    "text": "Mission five. Final Extraction. They are coming in from every side. No street is clear now. Somewhere beyond the fires, a helicopter is on its way to you. It will land once. It will not come back. Your objective. Stay alive until the helicopter lands, then reach the landing zone before it has to leave."
   },
   "tf-m05-debrief": {
     "speaker": "NARRATOR",
@@ -137,6 +137,6 @@
       "speed": 0.94
     },
     "seed": 3015057898,
-    "text": "Mission complete. You are aboard. Raven Two is lifting off. From the air the fires reach the horizon. Watchtower's channel is still open. Other towns are calling in. One call does not belong. The evacuation force, hours after she lost them: “…NEXAGEN perimeter… do not…” Then static. You got out. Most did not. This is not over."
+    "text": "The ground falls away beneath you. From the air the fires reach the horizon. Watchtower's channel is still open. Other towns are calling in. One call does not belong. The evacuation force, hours after she lost them: “…NEXAGEN perimeter… do not…” Then static. You got out. Most did not. This is not over."
   }
 }

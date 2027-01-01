@@ -4,8 +4,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { chapterPlace, findCampaign, findMission, storyOfChapter } from "@/campaign";
 import {
-  canPlay, chapterCompletedCount, completedCount, DIFFICULTY_ORDER, highestAward, isChapterComplete, markIntroSeen, missionProgress, missionStatus,
-  nextMission, setDifficulty, storyMissions, type StoryProgress,
+  canPlay, chapterCompletedCount, DIFFICULTY_ORDER, highestAward, isChapterComplete, markIntroSeen, missionProgress, missionStatus,
+  nextMission, setDifficulty, type StoryProgress,
 } from "@/campaign/progress";
 import type { StoryDef } from "@/campaign/stories";
 import { missionParams } from "@/campaign/setup";
@@ -43,13 +43,13 @@ function MissionCard({ s, c, m, progress, onOpen }: { s: StoryDef; c: CampaignDe
   // A won mission shows the highest difficulty it has been won on (none for a win from before difficulties were recorded).
   const best = status === "completed" && mp?.bestDifficulty ? DIFFICULTY_LABEL[mp.bestDifficulty].toUpperCase() : null;
   return (
-    <button type="button" className="missioncard" data-status={status} disabled={locked} onClick={onOpen}
+    <button type="button" className="missioncard" data-status={status} data-best={status === "completed" ? mp?.bestDifficulty : undefined} disabled={locked} onClick={onOpen}
       aria-label={`${S.mission(m.id)}: ${m.title}. ${S.status[status]}${best ? ` ${S.onDifficulty(best)}` : ""}`}>
       <span className="missioncard-bg" aria-hidden="true" style={{ backgroundImage: `url(${m.image})`, backgroundPosition: m.imagePosition }} />
       <span className="missioncard-body" aria-hidden="true">
         <span className="missioncard-top">
           <span className="missioncard-n">{S.mission(m.id)}</span>
-          <span className="campchip" data-state={status} data-best={mp?.bestDifficulty}>{status === "locked" ? "🔒 " : status === "completed" ? "✓ " : ""}{best ?? S.status[status]}</span>
+          <span className="campchip" data-state={status}>{status === "locked" ? "🔒 " : status === "completed" ? "✓ " : ""}{best ?? S.status[status]}</span>
         </span>
         <b className="missioncard-title">{m.title}</b>
         <span className="missioncard-sub">
@@ -64,7 +64,7 @@ function MissionCard({ s, c, m, progress, onOpen }: { s: StoryDef; c: CampaignDe
 
 /**
  * Before a mission: one screen between the overview and the match. The picture, the story so far, the goal, the time it takes and START
- * MISSION; the narrator reads the story and the goal aloud as it opens (LISTEN again, or STOP). Pressing START ends the read.
+ * MISSION; the narrator reads the story and the goal aloud the first time it opens (LISTEN again, or STOP). Pressing START ends the read.
  */
 function Briefing({ c, m, difficulty, onClose, onSeen }: { c: CampaignDef; m: MissionDef; difficulty: Difficulty; onClose: () => void; onSeen: () => void }) {
   const S = t().campaign;
@@ -116,7 +116,7 @@ function Briefing({ c, m, difficulty, onClose, onSeen }: { c: CampaignDef; m: Mi
         </div>
       </div>
       <div className="brief-body">
-        <NarrationControl campaignId={c.id} id={narration.id} autoplay />
+        <NarrationControl campaignId={c.id} id={narration.id} occasion={narration.id} autoplay />
         <p className="brief-story">{m.intro.join(" ")}</p>
         <section className="brief-obj" aria-labelledby="brief-obj">
           <h2 id="brief-obj">{S.objective}</h2>
@@ -220,8 +220,6 @@ export default function CampaignView({ id }: { id: string }) {
   const complete = isChapterComplete(c, progress);
   const next = nextMission(story, progress);
   const nextDef = next ? findMission({ id: next.chapterId, mission: next.missionId }) : null;
-  const storyDone = completedCount(story, progress);
-  const storyTotal = storyMissions(story).length;
   const award = highestAward(progress);
   const choosing = ready && progress.difficulty === null;
   const goNext = () => {
@@ -261,14 +259,14 @@ export default function CampaignView({ id }: { id: string }) {
 
       {ready && nextDef && (
         <div className="campnext">
-          <span className="campnext-k">{S.storyProgress(story.title, storyDone, storyTotal)}</span>
+          <span className="campnext-k">{S.chapterProgress(c.title, done, c.missions.length)}</span>
           <button type="button" className="btn cta camp-cta big campcontinue" onClick={goNext} aria-label={`${progress.started ? S.continue : S.begin}: ${S.mission(nextDef.mission.id)} ${nextDef.mission.title}`}>
             <b>{progress.started ? S.continue : S.begin}</b>
             <span>{S.mission(nextDef.mission.id)} · {nextDef.mission.title}</span>
           </button>
         </div>
       )}
-      {ready && !next && <p className="campnext-k campnext-done">{S.storyProgress(story.title, storyDone, storyTotal)}{award !== "hard" ? ` · ${S.improveHint}` : ""}</p>}
+      {ready && !next && <p className="campnext-k campnext-done">{S.chapterProgress(c.title, done, c.missions.length)}{award !== "hard" ? ` · ${S.improveHint}` : ""}</p>}
 
       {complete && (
         <section className="epilogue" aria-label={c.epilogue.title}>

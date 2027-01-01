@@ -1,3 +1,4 @@
+import { recordingQuery } from "./recording";
 import { STORIES, playableChapters } from "./stories";
 import type { CampaignDef, CampaignRef, MissionDef } from "./types";
 
@@ -20,7 +21,7 @@ export function findMission(ref: CampaignRef | null | undefined): { campaign: Ca
 }
 
 /** Where a beat's recording is served from (if it has been recorded, see voice-manifest.json). */
-export const beatVoiceUrl = (campaignId: string, beatId: string): string => `/campaign/${campaignId}/voice/${beatId}.mp3`;
+export const beatVoiceUrl = (campaignId: string, beatId: string): string => `/campaign/${campaignId}/voice/${beatId}.mp3${recordingQuery(campaignId, beatId)}`;
 
 export { STORIES, chapterPlace, findStory, storyOfChapter } from "./stories";
 export type { ChapterPlace, ChapterSlot, StoryDef } from "./stories";

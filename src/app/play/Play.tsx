@@ -30,10 +30,10 @@ import type { MapMarker } from "../_client/GameMap";
 const fmtDist = (m: number): string => (m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(1)} km`);
 
 /** A won mission's debrief, read by the narrator once the ending's own sounds (door, helicopter, the operator's last line) are over. */
-function DebriefNarration({ campaignId, id }: { campaignId: string; id: string }) {
+function DebriefNarration({ campaignId, id, matchId }: { campaignId: string; id: string; matchId: string }) {
   const [endDone, setEndDone] = useState(() => matchAudio().endSequenceDone);
   useEffect(() => matchAudio().onEndSequence(setEndDone), []);
-  return <NarrationControl campaignId={campaignId} id={id} autoplay={endDone} />;
+  return <NarrationControl campaignId={campaignId} id={id} occasion={`${id}:${matchId}`} autoplay={endDone} />;
 }
 
 const GameMap = dynamic(() => import("../_client/GameMap"), { ssr: false });
@@ -491,7 +491,7 @@ export default function Play() {
               }
             >
               <div className="missionres-k">{camp.campaignTitle} · {C.mission(camp.missionId)} · {camp.title}</div>
-              {debrief && <DebriefNarration campaignId={camp.campaignId} id={debrief.id} />}
+              {debrief && <DebriefNarration campaignId={camp.campaignId} id={debrief.id} matchId={m.id} />}
               {/* In story order: what was said on the radio as the mission ended, then what happens after it (the success line may move time on). */}
               {camp.endLines.length > 0 && (
                 <div className="radiolog" aria-label="Radio">

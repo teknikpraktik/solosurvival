@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { findMission, findStory } from "@/campaign";
-import { chapterCompletedCount, completedCount, isChapterComplete, nextMission, storyMissions, type StoryProgress } from "@/campaign/progress";
+import { chapterCompletedCount, chaptersDone, isChapterComplete, nextMission, type StoryProgress } from "@/campaign/progress";
 import { chapterId, type ChapterSlot } from "@/campaign/stories";
 import { useStoryProgress } from "../../_client/campaignStore";
 import { unlockAudio } from "../../_client/cues";
@@ -47,6 +47,7 @@ export default function StoryView({ id }: { id: string }) {
   const story = findStory(id)!;
   const S = t().campaign;
   const { progress, ready } = useStoryProgress(story);
+  const chapters = chaptersDone(story, progress);
   const next = ready ? nextMission(story, progress) : null;
   const nextDef = next ? findMission({ id: next.chapterId, mission: next.missionId }) : null;
   return (
@@ -55,7 +56,7 @@ export default function StoryView({ id }: { id: string }) {
       <div className="camphero">
         <div className="camphero-bg" aria-hidden="true" style={{ backgroundImage: `url(${story.cover})`, backgroundPosition: story.coverPosition }} />
         <p className="camphero-desc">{story.description}</p>
-        <span className="campbar-n">{S.storyProgress(story.title, completedCount(story, progress), storyMissions(story).length)}</span>
+        <span className="campbar-n">{S.chaptersDone(chapters.done, chapters.total)}</span>
       </div>
       {ready && progress.started && nextDef && next && (
         <Link className="btn cta camp-cta big campcontinue" href={`/campaigns/${next.chapterId}?mission=${next.missionId}`} onClick={() => unlockAudio()}>

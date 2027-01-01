@@ -39,8 +39,8 @@ Målmodellen (`src/engine/objectives/objectives.ts`) fick `anyOrder` (valfri ord
 
 **Övergången 01 → 02 (2026-11-25):** uppdrag 1 har nu ett uttalat mål. Tidigt (25 %) berättar Watchtower att en grupp överlevare
 gömmer sig i en källare i närheten och öppnar dörren när gatan är fri; vid 50 % "håll dem borta från källaren"; sista minuten "gatan
-är nästan fri". När tiden gått öppnas källardörren och spelaren kommer in. Debriefen: elva främlingar, två sjuka, medicinen slut, och
-Watchtower har ett uppdrag i gryningen. Uppdrag 2 börjar i källaren nästa morgon.
+är nästan fri". När tiden gått öppnas källardörren och spelaren kommer in. Debriefen: dörren bommas, elva främlingar, två sjuka,
+medicinen slut. Uppdrag 2 börjar i källaren nästa morgon.
 
 | # | Uppdrag | Basläge | Mål | Tid | Nytt för spelaren |
 |---|---|---|---|---|---|
@@ -147,9 +147,16 @@ En manlig berättare (ElevenLabs-rösten Damian, `Vep3bcB7LhKa3wfjMiI6`, sedan 2
 ingen radioeffekt, aldrig under en match. Två läsningar per uppdrag, byggda ordagrant ur uppdragets text i `src/campaign/narration.ts`:
 
 - **Briefing** (`tf-mNN-briefing`): uppdragets namn, introraderna och målet. Den separata intro-skärmen (bild, text, SKIP) är borttagen:
-  före ett uppdrag finns en enda skärm, briefingen, och berättaren börjar läsa när den öppnas.
+  före ett uppdrag finns en enda skärm, briefingen, och berättaren börjar läsa första gången den öppnas.
 - **Debrief** (`tf-mNN-debrief`): vad vinsten ledde till (`success`), på resultatskärmen efter vinst. Den börjar när slutets egna ljud
   (dörr, helikopter, WATCHTOWERs sista replik) är klara. Efter kapitlets sista uppdrag läses även epilogen.
+
+**Inget sägs två gånger (2026-12-31).** Radions slutreplik är ögonblicket och operatörens nyhet, debriefen vad som följer (aldrig samma
+sak med andra ord), nästa briefing det nya läget. Ett test vaktar att ingen mening är gemensam, men omskrivna upprepningar får man
+lyssna efter själv.
+
+**Läses av sig självt en gång.** Debriefen en gång per vunnen match, briefingen en gång per uppdrag tills appen laddas om. Tillbaka från
+SHOW MATCH, från översikten eller via RETRY är det tyst; LISTEN läser igen.
 
 Flödet blir: vinst → resultatskärm (debrief läses) → NEXT → nästa uppdrags briefing (läses). Knappen LISTEN/STOP på båda skärmarna
 läser igen eller tystar; att lämna skärmen eller trycka START MISSION stoppar läsningen. Musiken sänks under rösten. Med ljudet av läses
@@ -159,6 +166,7 @@ Filer: tagningar i `assets/audio/campaign/the-fall/narration/`, spelfiler i `pub
 kompressor), manus i `docs/campaign/the-fall-narration-script.csv`, lista i `RECORDED_NARRATION` (`npm run campaign:voice`). Samma
 generator som radiorepliken: `npm run campaign:voice:generate -- --only tf-m01-briefing`. Ändras en text i `the-fall.ts` varnar
 `campaign:voice` för att inspelningen inte längre stämmer med skärmen; generera då om den läsningen.
+Inspelningarnas adress bär en innehållshash (`RECORDING_VERSION`), så en ny inspelning hörs direkt fast filerna cachas i en vecka.
 
 ## 7. Bilder
 
