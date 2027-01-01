@@ -4,6 +4,9 @@ import type { SoundEvent } from "@/play/session";
 import { Cooldown, NearGate, Prowl, SOUND_RULES, pickVariant, type ProwlKind } from "@/play/sound-rules";
 import { VOICE_COUNTDOWN_M, nextCountdown, type CountdownStep } from "@/play/countdown";
 import { beatVoiceUrl } from "@/campaign";
+import { recordingOf } from "@/campaign/lines";
+import { sfxUrl, type SfxId } from "@/campaign/sfx";
+import type { LineSfx } from "@/campaign/types";
 import { RECORDED_BEATS } from "@/campaign/voice-manifest";
 import { Soundscape, type Bus, type Levels, type LoopVoice, type MusicSource, type MusicTrack, type PlayResult, type SoundscapeEnv, type Voice } from "@/audio/soundscape";
 
@@ -103,6 +106,8 @@ export const GAIN = {
   prowl: 0.8,
   // Campaign: the soft chime that says "a radio message came in" while a line has no recording yet.
   radioCue: 0.45,
+  // Campaign: a mission's own sounds (campaign/sfx.ts): in a scene, under a line, and the tracked beacon.
+  storySfx: 0.8, storyUnder: 0.28, signalPing: 0.4,
   // The operator's lines −2.5 dB after the field test (the radio static was felt too loud; the files also have it lowered between the words).
   voice: 0.75,
   // The narrator between missions (files at −18 LUFS, no radio static): about as loud as the operator, a touch fuller.
@@ -258,6 +263,8 @@ export interface MatchSoundInput {
   paused: boolean;
   finished: boolean;
   nearestM: number | null;
+  /** Campaign: the way out is a door, so there is no helicopter to hear. */
+  exitDoor?: boolean;
 }
 
 export interface Clock { nowS(): number }
@@ -350,7 +357,7 @@ export class MatchAudio {
     this.countdown = c.last;
     if (c.say !== null) void this.radio.say(COUNT_LINE[c.say as keyof typeof COUNT_LINE], { urgent: true });
     // The helicopter waits while extraction is open (Survival). A restored match in that phase gets the loop without the approach.
-    const wantLoop = run && i.mode === "survival" && i.phase === "extraction";
+    const wantLoop = run && i.mode === "survival" && i.phase === "extraction" && !i.exitDoor;
     if (wantLoop && !this.heliLoop?.playing) {
       this.heliLoop = this.s.loop(AUDIO.heliLoop, "heli", GAIN.heliLoop, 0.35);
       void this.heliLoop.start(SOUND_RULES.heli.loopFadeInS);
@@ -365,9 +372,14 @@ export class MatchAudio {
 
   /** A game moment from the session. Resolves with what came of its sound (for the field log), or null when it has none. */
   onEvent(e: SoundEvent): Promise<PlayResult | null> {
-    if (e.type === "finished") return this.finish(e.result, e.mode, !!e.campaign, e.ending);
+    if (e.type === "finished") return this.finish(e.result, e.mode, !!e.campaign, e.finale ? "scene" : e.ending);
     if (e.type === "match_started") return this.started(e.id, e.mode, !!e.campaign);
     if (e.type === "story") return this.storyLine(e);
+    if (e.type === "story_cut") { if (!this.done) { this.radio.stop({ keepFinal: true }); this.stopUnder(); } return Promise.resolve(null); }
+    if (e.type === "signal") {
+      const url = this.hidden || this.done || this.radio.busy ? null : sfxUrl("signalPing");
+      return url ? this.s.play(url, "fx", GAIN.signalPing * (0.5 + e.level / 8)).then((r) => r.result) : Promise.resolve("suppressed");
+    }
     // Moments worked out on return from the background happened while the app was away: no late sound for them.
     if (e.stale || this.hidden || this.done) return Promise.resolve("suppressed");
     const res = (p: Promise<{ result: PlayResult }>) => p.then((r) => r.result);
@@ -423,8 +435,13 @@ export class MatchAudio {
   private storyLine(e: Extract<SoundEvent, { type: "story" }>): Promise<PlayResult | null> {
     if (e.stale || this.hidden || (this.done && !e.final)) return Promise.resolve("suppressed");
     const o = { final: e.final, queue: e.queue };
-    if (RECORDED_BEATS[e.campaignId]?.includes(e.id)) {
-      return this.radio.sayClip(e.id, beatVoiceUrl(e.campaignId, e.id), o).then((r) => {
+    const url = lineUrl(e.campaignId, e);
+    this.stopUnder();
+    if (e.sfx?.before) void this.storySfx(e.sfx.before);
+    if (e.sfx?.under) this.startUnder(e.sfx.under);
+    if (e.sfx?.after) this.afterLine(e.sfx.after);
+    if (url) {
+      return this.radio.sayClip(e.id, url, o).then((r) => {
         if (failed(r) && !e.final) void this.s.play(AUDIO.checkpoint, "fx", GAIN.radioCue);
         return r;
       });
@@ -432,6 +449,39 @@ export class MatchAudio {
     if (e.fallbackVoice && e.fallbackVoice in VOICE) return this.radio.say(e.fallbackVoice, o);
     if (e.final) return Promise.resolve(null);
     return this.s.play(AUDIO.checkpoint, "fx", GAIN.radioCue).then((r) => r.result);
+  }
+
+  private storySfx(id: SfxId, gain: number = GAIN.storySfx): Promise<PlayResult | null> {
+    const url = sfxUrl(id);
+    return url ? this.s.play(url, "fx", gain).then((r) => r.result) : Promise.resolve(null);
+  }
+  /** A sound under a line (the generator behind Watchtower): goes when the line does, or with the next line. */
+  private under: Voice | null = null;
+  private underToken = 0;
+  private startUnder(id: SfxId): void {
+    const url = sfxUrl(id);
+    if (!url) return;
+    const token = ++this.underToken;
+    void this.s.play(url, "fx", GAIN.storyUnder).then((r) => {
+      if (!r.voice) return;
+      if (token !== this.underToken || this.done || this.hidden) { r.voice.stop(0.1); return; }
+      this.under = r.voice;
+      void this.radio.whenIdle().then(() => { if (token === this.underToken) this.stopUnder(0.8); });
+    });
+  }
+  private stopUnder(fadeS = 0.2): void {
+    this.underToken++;
+    this.under?.stop(fadeS);
+    this.under = null;
+  }
+  /** A sound when the line has ended (not if the match ended or the line was replaced). */
+  private afterLine(id: SfxId): void {
+    const match = this.matchId;
+    const h = this.s.later(() => {
+      this.waits.delete(h);
+      void this.radio.whenIdle().then(() => { if (!this.done && !this.hidden && this.matchId === match) void this.storySfx(id); });
+    }, 300);
+    this.waits.add(h);
   }
 
   private waits = new Set<unknown>();
@@ -460,7 +510,7 @@ export class MatchAudio {
   }
 
   /** The match ended: background loops out, then the ending's own sound (once). */
-  private finish(result: string, mode: GameMode, campaign = false, ending?: "heli" | "safehouse" | "plain"): Promise<PlayResult | null> {
+  private finish(result: string, mode: GameMode, campaign = false, ending?: "heli" | "safehouse" | "plain" | "scene"): Promise<PlayResult | null> {
     if (this.done && this.endedWith !== null) return Promise.resolve(null);
     this.done = true;
     this.endedWith = result;
@@ -475,6 +525,8 @@ export class MatchAudio {
     const url = result === "infected" ? AUDIO.captured
       : result === "survived" ? winSound
       : null; // out of time, quit: no sound
+    // A closing scene has the ending's sounds and lines (Finale.tsx plays them and says when it is over).
+    if (ending === "scene") { this.inScene = true; return Promise.resolve(null); }
     // The ending's sounds are done when its effect has ended and the operator has finished speaking (the music comes back then). A safety
     // limit keeps a lost "ended" from holding the music back.
     let effectEnded!: () => void;
@@ -495,6 +547,56 @@ export class MatchAudio {
     return played;
   }
 
+  private inScene = false;
+  private sceneSounds = new Set<Voice>();
+  /** The closing scene's sounds (campaign/scene.ts runs it). Each resolves when it has been heard out, false if it could not be heard. */
+  readonly scene = {
+    line: async (campaignId: string, l: { id: string; recording?: string }): Promise<boolean> => {
+      const url = lineUrl(campaignId, l);
+      if (!url || this.hidden) return false;
+      if ((await this.radio.sayClip(l.id, url, { final: true, queue: true })) !== "played") return false;
+      await this.radio.whenIdle();
+      return true;
+    },
+    sfx: (id: SfxId): Promise<boolean> => {
+      const url = sfxUrl(id);
+      if (!url || this.hidden) return Promise.resolve(false);
+      return new Promise((resolve) => {
+        let voice: Voice | undefined;
+        void this.s.play(url, "fx", GAIN.storySfx, 3000, () => { if (voice) this.sceneSounds.delete(voice); resolve(true); }).then((r) => {
+          if (!r.voice) { resolve(false); return; }
+          voice = r.voice;
+          this.sceneSounds.add(voice);
+        }, () => resolve(false));
+      });
+    },
+    under: (id: SfxId | null): void => {
+      this.stopUnder(0.6);
+      const url = id && !this.hidden ? sfxUrl(id) : null;
+      if (!url) return;
+      const token = this.underToken;
+      const again = () => {
+        void this.s.play(url, "fx", GAIN.storyUnder, 3000, () => { if (token === this.underToken && !this.hidden) again(); }).then((r) => {
+          if (r.voice && token !== this.underToken) r.voice.stop(0.1);
+          else if (r.voice) this.under = r.voice;
+        });
+      };
+      again();
+    },
+    stop: (): void => {
+      this.radio.stop();
+      this.stopUnder(0.3);
+      for (const v of [...this.sceneSounds]) v.stop(0.3);
+      this.sceneSounds.clear();
+    },
+  };
+  /** The closing scene has ended or was skipped: what follows an ending (the narrator, the menu music) may begin. */
+  sceneDone(): void {
+    if (!this.inScene) return;
+    this.inScene = false;
+    this.setEndDone(true);
+  }
+
   /** The ending's own sounds (effect and win line) have been heard: the menu music may come back. */
   get endSequenceDone(): boolean { return this.endDone; }
   private endDone = false;
@@ -508,6 +610,7 @@ export class MatchAudio {
   private endedWith: string | null = null;
 
   private stopLoops(fadeS: number): void {
+    this.stopUnder(fadeS);
     for (const h of this.waits) this.s.cancel(h);
     this.waits.clear();
     this.heliLoop?.stop(fadeS);
@@ -549,6 +652,7 @@ export class MatchAudio {
     this.prowlPending = { breath: false };
     this.matchId = i.id;
     this.done = false;
+    this.inScene = false;
     this.endedWith = null;
     this.setEndDone(false);
     this.s.preload(i.mode === "survival" ? [...MATCH_SOUNDS, ...HELI_SOUNDS] : MATCH_SOUNDS);
@@ -558,7 +662,7 @@ export class MatchAudio {
   end(): void {
     if (this.ticker !== null) { this.s.cancel(this.ticker); this.ticker = null; }
     this.stopLoops(0.4);
-    this.radio.stop(); // also the win line: the ending was left
+    this.scene.stop(); // also the win line: the ending was left
     this.input = null;
     this.matchId = null;
   }
@@ -664,11 +768,15 @@ export const MUSIC_PLAYLIST: MusicSource = {
 };
 /** Every music file (fetched before a match, so the match's pieces play offline too). */
 export const MUSIC_URLS: readonly string[] = MUSIC_TRACKS.map((t) => t.url);
+/** Where a line's recording is: its own, or the existing one it is said with. Null while it has none (it is shown as text). */
+export function lineUrl(campaignId: string, l: { id: string; recording?: string }): string | null {
+  const r = recordingOf(campaignId, l);
+  return RECORDED_BEATS[r.campaignId]?.includes(r.id) ? beatVoiceUrl(r.campaignId, r.id) : null;
+}
 /** Campaign: decode a mission's recorded lines before the match (only those that exist), with the sounds its ending may use. */
-export function preloadMissionVoices(campaignId: string, beatIds: readonly string[]): void {
+export function preloadMissionVoices(campaignId: string, lines: readonly { id: string; recording?: string; sfx?: LineSfx }[], sfx: readonly SfxId[] = []): void {
   void soundscape().music.prefetch("all");
-  const have = RECORDED_BEATS[campaignId] ?? [];
-  soundscape().preload([...MATCH_SOUNDS, ...HELI_SOUNDS, ...beatIds.filter((id) => have.includes(id)).map((id) => beatVoiceUrl(campaignId, id))]);
+  soundscape().preload([...MATCH_SOUNDS, ...HELI_SOUNDS, ...[...lines.map((l) => lineUrl(campaignId, l)), ...[...sfx, ...lines.flatMap((l) => Object.values(l.sfx ?? {}))].map((x) => sfxUrl(x))].filter((u): u is string => !!u)]);
 }
 export function matchAudio(): MatchAudio {
   match ??= new MatchAudio(soundscape(), { nowS: () => Date.now() / 1000 });

@@ -8,6 +8,8 @@ import {
   nextMission, setDifficulty, type StoryProgress,
 } from "@/campaign/progress";
 import type { StoryDef } from "@/campaign/stories";
+import { effectiveImage } from "@/campaign/art";
+import { missionLines } from "@/campaign/lines";
 import { missionParams } from "@/campaign/setup";
 import type { CampaignDef, MissionDef } from "@/campaign/types";
 import type { Difficulty } from "@/config/difficulty";
@@ -45,7 +47,7 @@ function MissionCard({ s, c, m, progress, onOpen }: { s: StoryDef; c: CampaignDe
   return (
     <button type="button" className="missioncard" data-status={status} data-best={status === "completed" ? mp?.bestDifficulty : undefined} disabled={locked} onClick={onOpen}
       aria-label={`${S.mission(m.id)}: ${m.title}. ${S.status[status]}${best ? ` ${S.onDifficulty(best)}` : ""}`}>
-      <span className="missioncard-bg" aria-hidden="true" style={{ backgroundImage: `url(${m.image})`, backgroundPosition: m.imagePosition }} />
+      <span className="missioncard-bg" aria-hidden="true" style={{ backgroundImage: `url(${effectiveImage(m.image, m.art)})`, backgroundPosition: m.imagePosition }} />
       <span className="missioncard-body" aria-hidden="true">
         <span className="missioncard-top">
           <span className="missioncard-n">{S.mission(m.id)}</span>
@@ -53,7 +55,7 @@ function MissionCard({ s, c, m, progress, onOpen }: { s: StoryDef; c: CampaignDe
         </span>
         <b className="missioncard-title">{m.title}</b>
         <span className="missioncard-sub">
-          {`${m.tagline} · ${S.about(m.aboutMin)}`}
+          {locked ? S.about(m.aboutMin) : `${m.tagline} · ${S.about(m.aboutMin)}`}
           {status === "completed" && mp?.bestTimeS !== undefined ? ` · ${S.best(fmtTime(mp.bestTimeS))}` : ""}
         </span>
       </span>
@@ -81,7 +83,7 @@ function Briefing({ c, m, difficulty, onClose, onSeen }: { c: CampaignDef; m: Mi
   useEffect(() => { onSeen(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { session?.startLocating(); }, [session]);
   // The mission's pictures and recorded lines load in the background while the player reads.
-  useEffect(() => { preloadMatchPictures(m.mode); preloadMissionVoices(c.id, m.beats.map((b) => b.id)); }, [c.id, m]);
+  useEffect(() => { preloadMatchPictures(m.mode); preloadMissionVoices(c.id, missionLines(m), m.finale?.steps.flatMap((s) => (s.kind === "sfx" ? [s.sfx] : []))); }, [c.id, m]);
   // Leaving the briefing while the area is being scouted: the half-made match is dropped.
   useEffect(() => () => { if (!started.current) session?.backToConfig(); }, [session]);
 
@@ -108,7 +110,7 @@ function Briefing({ c, m, difficulty, onClose, onSeen }: { c: CampaignDef; m: Mi
   return (
     <main className="brief">
       <div className="brief-hero">
-        <div className="brief-bg" aria-hidden="true" style={{ backgroundImage: `url(${m.image})`, backgroundPosition: m.imagePosition }} />
+        <div className="brief-bg" aria-hidden="true" style={{ backgroundImage: `url(${effectiveImage(m.image, m.art)})`, backgroundPosition: m.imagePosition }} />
         <button type="button" className="pageback brief-back" aria-label={S.backToCampaign} onClick={onClose} disabled={!!busy}><span aria-hidden="true">‹</span></button>
         <div className="brief-head">
           <span className="cine-k">{c.title} · {S.mission(m.id)}</span>
@@ -234,7 +236,7 @@ export default function CampaignView({ id }: { id: string }) {
     <main className="page camp">
       <PageHeader title={c.title} href={`/campaigns/${story.id}`} />
       <div className="camphero">
-        <div className="camphero-bg" aria-hidden="true" style={{ backgroundImage: `url(${c.cover})`, backgroundPosition: c.coverPosition }} />
+        <div className="camphero-bg" aria-hidden="true" style={{ backgroundImage: `url(${effectiveImage(c.cover, c.coverArt)})`, backgroundPosition: c.coverPosition }} />
         {place && <span className="cine-k camphero-k">{S.chapterOf(place.story.title, place.number)}</span>}
         <p className="camphero-desc">{c.description}</p>
         <div className="campbar" role="img" aria-label={S.missions(done, c.missions.length)}>

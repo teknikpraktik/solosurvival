@@ -21,7 +21,7 @@ export interface Narration {
   text: string;
 }
 
-const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
 /** "MISSION 01" read as "Mission one". */
 const spokenNumber = (id: string) => NUMBER_WORDS[Number(id)] ?? id;
 /** "FIRST CONTACT" read as a name, not spelled out letter by letter. */

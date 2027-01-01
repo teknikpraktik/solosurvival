@@ -177,6 +177,12 @@ const en = {
       waiting: "Reach the zone to transmit",
     },
     infected: "Infected",
+    /** Signal tracking in the HUD. */
+    signal: (level: number) => `SIGNAL ${level} / 5`,
+    /** Mission 01: the way out is a door. */
+    door: { opensIn: "Door opens in", open: "Cellar door", label: "DOOR" },
+    holdPaused: "PAUSED · return to the zone when it is clear",
+    scene: { label: "Scene", skip: "SKIP", recording: "RECORDING", transcript: "TRANSCRIPT" },
   },
   hud: {
     soundOn: "Sound on (tap to mute)",

@@ -13,7 +13,6 @@ export const RECORDED_BEATS: Record<string, readonly string[]> = {
     "tf-m01-spread",
     "tf-m01-start",
     "tf-m01-survivors",
-    "tf-m01-win",
     "tf-m02-caught",
     "tf-m02-contact",
     "tf-m02-first",
@@ -30,7 +29,6 @@ export const RECORDED_BEATS: Record<string, readonly string[]> = {
     "tf-m03-late-fail",
     "tf-m03-near",
     "tf-m03-start",
-    "tf-m03-win",
     "tf-m04-caught",
     "tf-m04-contact",
     "tf-m04-drawn",
@@ -55,23 +53,22 @@ export const RECORDED_BEATS: Record<string, readonly string[]> = {
     "tf-m05-start",
     "tf-m05-two-min",
     "tf-m05-win"
-  ]
+  ],
+  "ground-zero": [],
+  "the-last-hope": []
 };
 
 /** Which narrations (src/campaign/narration.ts: briefing, debrief) have a recording, per campaign. A missing one is only text. */
 export const RECORDED_NARRATION: Record<string, readonly string[]> = {
   "the-fall": [
-    "tf-m01-briefing",
     "tf-m01-debrief",
     "tf-m02-briefing",
     "tf-m02-debrief",
-    "tf-m03-briefing",
-    "tf-m03-debrief",
-    "tf-m04-briefing",
     "tf-m04-debrief",
-    "tf-m05-briefing",
-    "tf-m05-debrief"
-  ]
+    "tf-m05-briefing"
+  ],
+  "ground-zero": [],
+  "the-last-hope": []
 };
 
 /** Content hash of each recording (radio lines and narrations), per campaign: part of its address, because the files are cached for a week. */
@@ -85,7 +82,6 @@ export const RECORDING_VERSION: Record<string, Record<string, string>> = {
     "tf-m01-spread": "f204a21d",
     "tf-m01-start": "f1387e7e",
     "tf-m01-survivors": "ccf4f86e",
-    "tf-m01-win": "a6e88d74",
     "tf-m02-caught": "3546a512",
     "tf-m02-contact": "af4eb016",
     "tf-m02-first": "cf15dd29",
@@ -102,7 +98,6 @@ export const RECORDING_VERSION: Record<string, Record<string, string>> = {
     "tf-m03-late-fail": "2fcf748a",
     "tf-m03-near": "21f6fd50",
     "tf-m03-start": "ad29ede9",
-    "tf-m03-win": "cbc36399",
     "tf-m04-caught": "69ae88db",
     "tf-m04-contact": "85caf9cb",
     "tf-m04-drawn": "ff95adac",
@@ -127,15 +122,12 @@ export const RECORDING_VERSION: Record<string, Record<string, string>> = {
     "tf-m05-start": "af35a8e5",
     "tf-m05-two-min": "ff178b87",
     "tf-m05-win": "b01231f5",
-    "tf-m01-briefing": "6aaf9f24",
     "tf-m01-debrief": "c6fede52",
     "tf-m02-briefing": "19e6e64a",
     "tf-m02-debrief": "743c3491",
-    "tf-m03-briefing": "c592602c",
-    "tf-m03-debrief": "27742f56",
-    "tf-m04-briefing": "6cddccac",
     "tf-m04-debrief": "8090dd14",
-    "tf-m05-briefing": "669a9ec2",
-    "tf-m05-debrief": "96b73dea"
-  }
+    "tf-m05-briefing": "669a9ec2"
+  },
+  "ground-zero": {},
+  "the-last-hope": {}
 };
