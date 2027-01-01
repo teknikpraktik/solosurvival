@@ -43,7 +43,7 @@ const theTrail: MissionDef = {
   aboutMin: 30,
   image: "/img/backdrop.jpg",
   art: `${ART}/mission-11.jpg`,
-  imagePosition: "50% 40%",
+  imagePosition: "50% 18%",
   intro: [
     "Six of the eleven left NEXAGEN alive, with a researcher named Elena Voss.",
     "Since then an emergency beacon has been repeating, every ten seconds, from somewhere in the forest.",
@@ -115,7 +115,7 @@ const theRace: MissionDef = {
   aboutMin: 20,
   image: "/campaign/the-fall/mission-04.jpg",
   art: `${ART}/mission-12.jpg`,
-  imagePosition: "60% 20%",
+  imagePosition: "50% 12%",
   intro: [
     "The relay station on the ridge can reach the farms. The survivors listen for a call every hour.",
     "The station's old alarm has come on by itself. A broken siren, sounding over the whole valley.",
@@ -195,7 +195,7 @@ const theFarmhouse: MissionDef = {
   aboutMin: 25,
   image: "/campaign/the-fall/mission-02.jpg",
   art: `${ART}/mission-13.jpg`,
-  imagePosition: "45% 66%",
+  imagePosition: "50% 40%",
   intro: [
     "The six from the cellar are in a farmhouse below the ridge, with Elena Voss. The infected are at every door.",
     "Raven Two can fetch them, but it cannot land while the yard is full.",
@@ -281,7 +281,7 @@ const theTransmission: MissionDef = {
   aboutMin: 30,
   image: "/campaign/the-fall/mission-05.jpg",
   art: `${ART}/mission-14.jpg`,
-  imagePosition: "55% 34%",
+  imagePosition: "50% 35%",
   intro: [
     "The region is sealed. Raven Two may not carry Elena's data across the line, and no ordinary network reaches past it.",
     "Watchtower's station has an old long-range transmitter. It can be heard on the other side.",
@@ -372,7 +372,7 @@ const dawn: MissionDef = {
   aboutMin: 25,
   image: "/campaign/the-fall/mission-01.jpg",
   art: `${ART}/mission-15.jpg`,
-  imagePosition: "50% 46%",
+  imagePosition: "50% 22%",
   intro: [
     "Raven Two has traced the last transmission to a concrete station at the edge of the district. Watchtower is still inside.",
     "Her generator is running. Everything that can hear it is on its way there.",
@@ -435,7 +435,7 @@ export const THE_LAST_HOPE: CampaignDef = {
   title: "THE LAST HOPE",
   cover: "/img/hero-v2.jpg",
   coverArt: `${ART}/cover.jpg`,
-  coverPosition: "50% 72%",
+  coverPosition: "77% 50%",
   description: "Someone is still out there. Five missions to bring them home.",
   speakers: [
     watchtower("Chapter 3: more personal, tired, invested, determined. In mission 14 she hides what is happening; in mission 15 the professional voice breaks. Her last two lines are clean: no radio, close, natural."),
