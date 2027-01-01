@@ -1,6 +1,6 @@
 # REGENESIS – bilder att producera
 
-Tolv nya bilder. Inga är genererade. Tills en fil finns visar spelet en befintlig bild, så inget är trasigt (`effectiveImage` i `src/campaign/art.ts`).
+Tolv nya bilder. **De sex till GROUND ZERO är klara** (2027-01-02), de sex till THE LAST HOPE återstår. Tills en fil finns visar spelet en befintlig bild, så inget är trasigt (`effectiveImage` i `src/campaign/art.ts`).
 
 **Så läggs en bild in:** spara filen på sökvägen nedan, kör `npm run campaign:voice` (uppdaterar listan över vilka bilder som finns) och checka in båda. Ingen kod behöver ändras.
 

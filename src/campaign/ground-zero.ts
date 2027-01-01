@@ -45,7 +45,7 @@ const backInside: MissionDef = {
   aboutMin: 25,
   image: "/img/safehouse.jpg",
   art: `${ART}/mission-06.jpg`,
-  imagePosition: "50% 30%",
+  imagePosition: "50% 39%",
   intro: [
     "Two days in the safety zone. There are more calls for help than there are crews.",
     "Watchtower has tried NEXAGEN every hour since you heard them. No one answers.",
@@ -119,7 +119,7 @@ const researchLogs: MissionDef = {
   aboutMin: 25,
   image: "/campaign/the-fall/mission-03.jpg",
   art: `${ART}/mission-07.jpg`,
-  imagePosition: "50% 44%",
+  imagePosition: "50% 17%",
   intro: [
     "On the recording, a voice reads a word from a patient's wristband. REGENESIS.",
     "Watchtower has never heard it. It is not in the evacuation plan, or in anything else she was given.",
@@ -188,7 +188,7 @@ const thePursuit: MissionDef = {
   aboutMin: 25,
   image: "/img/hero-v2.jpg",
   art: `${ART}/mission-08.jpg`,
-  imagePosition: "50% 72%",
+  imagePosition: "50% 50%",
   intro: [
     "NEXAGEN's measurements from the last week before the outbreak are on a single storage unit, left behind in a transport box.",
     "There is one machine in the district that can still read it: in the Bunker, an old shelter with its own power.",
@@ -344,7 +344,7 @@ const patientZero: MissionDef = {
   aboutMin: 30,
   image: "/campaign/the-fall/mission-04.jpg",
   art: `${ART}/mission-10.jpg`,
-  imagePosition: "60% 20%",
+  imagePosition: "50% 45%",
   intro: [
     "Neither of you has said anything about the recording.",
     "NEXAGEN's gates stand open. There is no one in the yard, and the emergency lighting is still on.",
@@ -406,7 +406,7 @@ export const GROUND_ZERO: CampaignDef = {
   title: "GROUND ZERO",
   cover: "/img/backdrop.jpg",
   coverArt: `${ART}/cover.jpg`,
-  coverPosition: "50% 40%",
+  coverPosition: "88% 50%",
   description: "You got out. They did not. Five missions back into the sealed region, after the people who opened their door.",
   speakers: [
     watchtower("Chapter 2: still controlled, but uneasy. Guarded when NEXAGEN or the evacuation comes up, quicker to change the subject, longer pauses. From mission 09 the guilt is out: plain, quiet, no self-pity."),
