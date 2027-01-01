@@ -7,7 +7,7 @@ Tolv nya bilder. Inga är genererade. Tills en fil finns visar spelet en befintl
 ## Regler för alla bilder
 
 - JPG, sRGB, kvalitet omkring 82, under 350 kB. Ingen genomskinlighet.
-- Uppdragsbilder är stående 1086 × 1448 (3:4), samma som THE FALL. Omslag är liggande 1680 × 704.
+- Uppdragsbilder är stående 1086 × 1448 (3:4), samma som THE FALL; 1024 × 1536 (2:3) går också bra, som uppdrag 05. Omslag är liggande 1680 × 704 och kan beskäras ur en 3:2-bild om motivet ligger i mittbandet.
 - **Beskärning på mobil:** samma fil används på tre sätt: kortet i listan (brett, cirka 360 × 150, visar en remsa), briefingens topp (cirka 390 × 320) och slutscenen (hela skärmen, cirka 390 × 844, sidorna beskärs). Motivet ska
   därför ligga i mitten i sidled och i den övre halvan. Den nedre tredjedelen ska vara mörk och lugn, där ligger text. Positionen kan finjusteras med `imagePosition`.
 - **Watchtower får aldrig synas**, inte som skugga, hand eller spegling. Inte heller bakom den öppna dörren i uppdrag 15.
@@ -148,7 +148,7 @@ Prio 1 behövs före lansering av kapitlet. Prio 2 kan vänta. Börja med 15, 09
 - **Motivets plats:** Dörren i mitten, mörk nedre halva för text
 - **Referens för stil:** `public/campaign/the-fall/mission-01.jpg`
 
-> A heavy steel door in a raw concrete wall, standing open, seen from outside. Warm first sunlight falls across the threshold into a dark room. A bent iron bar lies on the ground. Nobody is visible inside and nobody in the doorway. The same framing as the closed door in the reference image.
+> A heavy steel door in a raw concrete wall, standing open, seen from outside. Warm first sunlight falls across the threshold into a dark room. A bent iron bar lies on the ground. Nobody is visible inside and nobody in the doorway.
 
 ### `the-last-hope/cover.jpg`
 
