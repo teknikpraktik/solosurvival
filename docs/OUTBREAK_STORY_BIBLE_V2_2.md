@@ -1,6 +1,9 @@
 # OUTBREAK: REGENESIS
 ## Story Bible v2.5
 
+> **ERSATT 2027-01-01.** Gäller inte längre. REGENESIS har tre kapitel med femton uppdrag, och Shepherd finns inte. Gällande version: [`REGENESIS-STORY-BIBLE.md`](REGENESIS-STORY-BIBLE.md).
+> Dokumentet sparas som historik.
+
 **Spel:** OUTBREAK: SOLO SURVIVAL. Detta dokument beskriver spelets första story, **REGENESIS**.
 **Format:** GPS-baserad överlevnadsthriller, en story i fem kapitel med fem uppdrag vardera (25 uppdrag)
 **Status:** Kanonisk berättelsereferens. Kreativ riktning och produktionsunderlag, inte slutgiltigt manus
