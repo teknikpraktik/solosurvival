@@ -182,7 +182,7 @@ const en = {
     /** Mission 01: the way out is a door. */
     door: { opensIn: "Door opens in", open: "Cellar door", label: "DOOR" },
     holdPaused: "PAUSED · return to the zone when it is clear",
-    scene: { label: "Scene", skip: "SKIP", recording: "RECORDING", transcript: "TRANSCRIPT" },
+    scene: { label: "Scene", skip: "SKIP", recording: "RECORDING", transcript: "READ THE SCENE AGAIN" },
   },
   hud: {
     soundOn: "Sound on (tap to mute)",

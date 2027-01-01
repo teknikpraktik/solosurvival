@@ -1077,6 +1077,8 @@ main.page, main.center, .map-shell { animation: screen-in .32s ease-out both; }
 @keyframes finale-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .finale, .finale-line, .finale-caption, .finale-card { animation: none; } }
 .transcript > summary { min-height: 44px; display: flex; align-items: center; font: 700 .78rem var(--font-display); letter-spacing: .2em; color: #b9c8c6; cursor: pointer; }
+.transcript > summary::after { content: "+"; margin-left: 8px; }
+.transcript[open] > summary::after { content: "–"; }
 .sigbars { display: inline-flex; align-items: flex-end; gap: 3px; height: 1em; }
 .sigbars i { width: 5px; background: #ffffff2e; border-radius: 1px; }
 .sigbars i:nth-child(1) { height: 30%; } .sigbars i:nth-child(2) { height: 47%; } .sigbars i:nth-child(3) { height: 64%; } .sigbars i:nth-child(4) { height: 82%; } .sigbars i:nth-child(5) { height: 100%; }

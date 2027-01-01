@@ -434,7 +434,7 @@ export default function Play() {
       {/* Campaign: what the radio says, as text. One short line at a time, above the controls, never in the way of a touch. */}
       {camp && view.radio && !finished && !m.paused && (
         <div className={`radiocard${heliNotice ? " raised" : ""}`} key={view.radio.id} role="status" aria-live="polite">
-          <span className="radiocard-who">{view.radio.speaker}</span>
+          <span className="radiocard-who">{view.radio.speaker}{view.radio.source === "recording" ? ` · ${C.scene.recording}` : ""}</span>
           <span className="radiocard-text">{view.radio.text}</span>
         </div>
       )}
@@ -521,14 +521,6 @@ export default function Play() {
                 <span className="outcomeicon" aria-hidden="true">{won && camp.quiet ? "–" : tone === "won" ? "✓" : tone === "lost" ? "✕" : tone === "late" ? "⏱" : "■"}</span>
                 <p>{won ? camp.success : res === "infected" ? R2.caught : res === "failed" ? R2.outOfTime : ""}</p>
               </div>
-              {won && missionDef?.finale && (
-                <details className="transcript">
-                  <summary>{C.scene.transcript}</summary>
-                  <div className="radiolog">
-                    {sceneSteps(missionDef.finale, m.objectives?.total ?? 0).map((s, i) => (s.kind === "line" ? <p key={i}><b>{found?.campaign.speakers.find((x) => x.id === s.speaker)?.name}</b> {s.text}</p> : s.kind === "sfx" ? <p key={i} className="muted">{s.caption}</p> : null))}
-                  </div>
-                </details>
-              )}
               {epilogue && <div className="epilogue inres">{epilogue.lines.map((l, i) => <p key={i}>{l}</p>)}</div>}
               {won && out?.firstCompletion && out.nextTitle && !campaignDone && <div className="recordline">★ {R2.unlocked(out.nextTitle)}</div>}
               {won && out?.award && <div className="recordline award">★ {R2.awardEarned(C.award[out.award])}</div>}
@@ -540,6 +532,14 @@ export default function Play() {
                   <div><dt>{R.distance}</dt><dd>{fmtKm(m.distanceM)}</dd></div>
                   <div><dt>{R.avgSpeed}</dt><dd>{avg}</dd></div>
                 </dl>
+              )}
+              {won && missionDef?.finale && (
+                <details className="transcript">
+                  <summary>{C.scene.transcript}</summary>
+                  <div className="radiolog">
+                    {sceneSteps(missionDef.finale, m.objectives?.total ?? 0).map((s, i) => (s.kind === "line" ? <p key={i}><b>{found?.campaign.speakers.find((x) => x.id === s.speaker)?.name}</b> {s.text}</p> : s.kind === "sfx" ? <p key={i} className="muted">{s.caption}</p> : null))}
+                  </div>
+                </details>
               )}
               {((out && !out.saved) || view.storageWarning) && <div className="muted">{R2.notSaved}</div>}
             </Modal>

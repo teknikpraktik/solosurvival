@@ -20,7 +20,7 @@
     "balance": "tsx scripts/balance-v22.ts",
     "lint": "tsc --noEmit --noUnusedLocals --noUnusedParameters",
     "campaign:voice": "tsx scripts/campaign-voice.ts",
-    "e2e:campaign": "node e2e/campaign.e2e.mjs",
+    "e2e:campaign": "node e2e/campaign.e2e.mjs && node e2e/regenesis.e2e.mjs",
     "campaign:balance": "tsx scripts/campaign-balance.ts",
     "campaign:sfx": "tsx scripts/campaign-sfx.ts",
     "campaign:voice:generate": "tsx scripts/campaign-voice-generate.ts"
