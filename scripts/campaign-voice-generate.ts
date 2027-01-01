@@ -19,7 +19,7 @@
  * The API key is read from ELEVENLABS_API_KEY by the SDK (never written in code or printed). Needs ffmpeg for step 2.
  */
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { ElevenLabsClient } from "@elevenlabs/elevenlabs-js";
 import { CAMPAIGNS } from "../src/campaign";
@@ -95,6 +95,25 @@ const NARRATION_FILTER = "[0:a]aresample=48000,aformat=channel_layouts=mono,adel
 /** An old recording played back: a narrow, slightly unsteady telephone sound with low hiss and no squelch. */
 const RECORDING_FILTER = (durationS: number) => `[0:a]aresample=48000,aformat=channel_layouts=mono,adelay=200:all=1,apad=pad_dur=0.3,highpass=f=300,lowpass=f=3000,vibrato=f=0.7:d=0.02,acompressor=threshold=0.1:ratio=4:attack=5:release=120:makeup=2.5,asoftclip=type=tanh:threshold=0.8[v];anoisesrc=color=pink:duration=${(durationS + 0.5).toFixed(2)}:sample_rate=48000:seed=11,highpass=f=400,lowpass=f=5000,volume=0.014[n];[v][n]amix=inputs=2:duration=shortest:normalize=0,pan=stereo|c0=c0|c1=c0[m]`;
 
+/**
+ * Sounds the voice made where the text only has a pause ("…"), replaced by silence when the game file is built: from and to (s) in the
+ * take, and how long the pause should be. Only for the take with this seed: a new take has other sounds in other places.
+ */
+const PAUSES: Record<string, { seed: number; from: number; to: number; s: number }> = {
+  "gz-m10-caught": { seed: 3559982737, from: 1.19, to: 1.55, s: 0.8 },
+  "tlh-m15-caught": { seed: 2585208637, from: 1.5, to: 2.68, s: 1.1 },
+};
+/** The take with its pause cleaned, as a temporary file; the take itself when it has none. */
+function cleaned(j: Job): string {
+  const p = PAUSES[j.id];
+  if (!p || recordedTake(j)?.seed !== p.seed) return j.take;
+  const tmp = `${j.out}.pause.wav`;
+  execFileSync("ffmpeg", ["-hide_banner", "-v", "error", "-y", "-i", j.take, "-filter_complex",
+    `[0:a]asplit[x][y];[x]atrim=0:${p.from},afade=t=out:st=${p.from - 0.03}:d=0.03,apad=pad_dur=${p.s}[a];[y]atrim=${p.to},asetpts=PTS-STARTPTS,afade=t=in:d=0.02[b];[a][b]concat=n=2:v=0:a=1[o]`,
+    "-map", "[o]", "-c:a", "pcm_s16le", tmp]);
+  return tmp;
+}
+
 type Chain = Speaker["radio"] | "narration" | "recording" | "clean";
 function build(take: string, out: string, kind: Chain, tempo = 1): { I: number; TP: number; duration: number; bytes: number } {
   const tmp = `${out}.tmp.wav`;
@@ -137,11 +156,11 @@ for (const c of CAMPAIGNS) {
 if (only) for (const id of only) if (!jobs.some((j) => j.id === id)) throw new Error(`--only: no radio line or narration with the id ${id}`);
 
 // A narration recorded from another text than the screen shows now is made again.
-const recordedText = (j: Job): string | undefined => {
+function recordedTake(j: Job): { seed?: number; text?: string } | undefined {
   const f = path.join(j.dir, "takes.json");
-  return existsSync(f) ? (JSON.parse(readFileSync(f, "utf8")) as Record<string, { text?: string }>)[j.id]?.text : undefined;
-};
-const changed = (j: Job) => { const t = recordedText(j); return t !== undefined && t !== j.text; };
+  return existsSync(f) ? (JSON.parse(readFileSync(f, "utf8")) as Record<string, { seed?: number; text?: string }>)[j.id] : undefined;
+}
+const changed = (j: Job) => { const t = recordedTake(j)?.text; return t !== undefined && t !== j.text; };
 const wanted = flag("--build") ? [] : jobs.filter((j) => (only ? only.has(j.id) : flag("--force") || !existsSync(j.take) || changed(j)));
 // A speaker whose voice has not been chosen (speakers.ts) is listed, never guessed.
 const voiceless = wanted.filter((j) => !j.voiceId);
@@ -160,13 +179,14 @@ if (toGenerate.length) {
   await Promise.all([0, 1, 2].map(async () => {
     for (let j = queue.shift(); j; j = queue.shift()) {
       try {
+        const seed = nextSeed(j);
         const audio = await collect(await client.textToSpeech.convert(j.voiceId!, {
-          text: j.text, modelId: MODEL, outputFormat: OUTPUT, languageCode: "en", voiceSettings: j.settings, seed: seedOf(j.id),
+          text: j.text, modelId: MODEL, outputFormat: OUTPUT, languageCode: "en", voiceSettings: j.settings, seed,
         }));
         if (audio.length < 2000 || !(audio[0] === 0xff || audio.subarray(0, 3).toString() === "ID3")) throw new Error(`the service did not return an MP3 (${audio.length} bytes)`);
         mkdirSync(path.dirname(j.take), { recursive: true });
         writeFileSync(j.take, audio);
-        record(j);
+        record(j, seed);
         console.log(`  take  ${j.id}  ${j.who}  ${audio.length} B`);
       } catch (e) {
         errors.push(`${j.id}: ${String(e).slice(0, 300)}`);
@@ -177,11 +197,17 @@ if (toGenerate.length) {
   if (errors.length) { console.error(`not generated:\n  ${errors.join("\n  ")}`); process.exitCode = 1; }
 }
 
+/** The line's own seed; another one when the same text is asked for again, or the service would return the take that was just turned down. */
+function nextSeed(j: Job): number {
+  const last = recordedTake(j);
+  return last?.seed !== undefined && last.text === j.text ? last.seed + 1 : seedOf(j.id);
+}
+
 /** What a take was made with, next to it (for whoever regenerates a line later). */
-function record(j: Job): void {
+function record(j: Job, seed: number): void {
   const file = path.join(j.dir, "takes.json");
   const prev = existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as Record<string, unknown>) : {};
-  prev[j.id] = { speaker: j.who, voiceId: j.voiceId, model: MODEL, settings: j.settings, seed: seedOf(j.id), text: j.text };
+  prev[j.id] = { speaker: j.who, voiceId: j.voiceId, model: MODEL, settings: j.settings, seed, text: j.text };
   writeFileSync(file, JSON.stringify(Object.fromEntries(Object.entries(prev).sort(([x], [y]) => x.localeCompare(y))), null, 2) + "\n");
 }
 
@@ -192,7 +218,9 @@ for (const j of jobs) {
   // A plain run builds what is missing or new; --build makes every file again.
   if (existsSync(j.out) && (only ? !only.has(j.id) : !flag("--build") && !toGenerate.includes(j))) continue;
   mkdirSync(path.dirname(j.out), { recursive: true });
-  const r = build(j.take, j.out, j.chain, j.tempo);
+  const take = cleaned(j);
+  const r = build(take, j.out, j.chain, j.tempo);
+  if (take !== j.take) rmSync(take);
   built++;
   console.log(`  built ${j.id.padEnd(22)} ${r.duration.toFixed(1)} s  I ${r.I.toFixed(1)} LUFS  TP ${r.TP.toFixed(1)} dBTP  ${r.bytes} B`);
 }
