@@ -946,6 +946,26 @@
       },
       "durationS": 27
     },
+    "infected-1": {
+      "measure": "M",
+      "target": -12,
+      "gainDb": -9,
+      "limiter": true,
+      "gate": false,
+      "before": {
+        "I": -7.5,
+        "M": -3,
+        "TP": 0.7,
+        "bytes": 160957
+      },
+      "after": {
+        "I": -17,
+        "M": -12.5,
+        "TP": -8.3,
+        "bytes": 160896
+      },
+      "durationS": 10.031
+    },
     "infected-3": {
       "measure": "M",
       "target": -12,

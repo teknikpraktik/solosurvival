@@ -25,7 +25,7 @@ Källfiler, nivåer och storlekar: [`assets/audio/README.md`](../assets/audio/RE
 | (threat-pulse-1…14) | – | Borttagen efter fälttestet: musiken spelas oftare i stället. Källfilerna finns kvar i `assets/audio/source/`. |
 | prowl-breath-1…5 (24–30 s) | Under match: närmaste zombie inom 300 m | Närlagret på bussen `threat`: långsam, torr andning i bakgrunden, en tagning i taget. Stegen (`prowl-steps-1…6`) är borttagna. Se avsnittet Närlager. |
 | zombie-near ("ROAR", gläfsande zombies) | Närmaste zombie inom **100 m**, för både gång och cykel (ut igen bortom 130 m) | En gång per närmande, 90 s cooldown, högst 8 per match. Följer bara närmaste avståndet, så många zombier ger ett ljud. Flyttat efter fälttestet; förut 100 m till fots och 200 m på cykel. |
-| infected-3 och -4 ("ny smittad", 12 s) | `zombie_spawned` under matchen (inte zombierna matchen börjar med): någon har just blivit biten | En hel attack på avstånd: kamp, bett, ett långt skrik som övergår i ett omänskligt läte. Skriket kommer först; markören visas 3 s senare och växer fram (`SOUND_RULES.reveal`). Aldrig samma variant två gånger i rad, på nivå 0,6 (≈ −4,4 dB). Högst var 20:e sekund. Händelser från bakgrunden ger inget ljud. Genererade med ElevenLabs (`scripts/prowl-generate.ts`); de gamla skriken `jump-scare-1…3` används inte längre (källfilerna finns kvar). |
+| infected-1, -3 och -4 ("ny smittad", 10–12 s) | `zombie_spawned` under matchen (inte zombierna matchen börjar med): någon har just blivit biten | En hel attack på avstånd: kamp, bett, ett långt skrik som övergår i ett omänskligt läte. Skriket kommer först; markören visas 3 s senare och växer fram (`SOUND_RULES.reveal`). Aldrig samma variant två gånger i rad, på nivå 0,6 (≈ −4,4 dB). Högst var 20:e sekund. Händelser från bakgrunden ger inget ljud. Genererade med ElevenLabs (`scripts/prowl-generate.ts`); de gamla skriken `jump-scare-1…3` används inte längre (källfilerna finns kvar). |
 | zombies-approaching ("Zombies approaching!", inspelad röst) | Närmaste zombie inom **200 m**, för både gång och cykel (ut igen bortom 260 m) | En gång per närmande, 45 s cooldown, högst 8 per match. Spelas på röstkanalen som brådskande, precis som nedräkningen. Om zombien dyker upp direkt inom 100 m hörs bara gläfsandet. |
 | position-revealed | Första `zombie_detected` i matchen (jakten börjar, zombierna har positionen) och `off_network: exposed` ("Zombies have found you") | 60 s cooldown. Väntar tills operatörens röst ("Game on") har talat klart, högst 4 s. Det periodiska `reveal`-eventet används inte: med magnetjakt vet zombierna redan var spelaren är, så det vore ett ljud utan innebörd (V2.2-ANALYS 5). |
 | checkpoint-reached | `objective_reached` för ett mål av typen checkpoint | En gång per nådd checkpoint. Hem och B räknas inte, de ger vinstljudet. Den befintliga rösten "Checkpoint" följer efter 1 s. |
@@ -105,9 +105,8 @@ Ersätter hotpulsen med enstaka ljud i stället för en matta. Regeln är `SOUND
 **Efter hela kapitel 1 (2026-12-31):** mer stämningsfull musik, färre upprepade ljud, andningen kvar.
 
 - **Stegen är borttagna** (`prowl-steps-1…6`). Andningen är oförändrad.
-- **Två skrik är borttagna:** `infected-1` (en man som stönar mer än han skriker) och `infected-2` (en kvinna som låter överraskad; den
-  beställdes också som "a sharp cry of surprise"). Kvar är 3 och 4. Mannen är utpekad med ljudklassificering, inte genom lyssning:
-  `infected-1` klassades tydligast som stön (0,82, mot 0,64 och 0,57 för 3 och 4). Källfilerna finns kvar.
+- **Ett skrik är borttaget:** `infected-2` (en kvinna som låter överraskad; beställd som "a sharp cry of surprise"), bekräftat av
+  spelaren efter provlyssning. `infected-1` togs också bort men var fel mansröst och är tillbaka. Kvar är 1, 3 och 4.
 - **Musiken** bär stämningen: kortare tystnad, +2,4 dB, fler lugna stycken (se tabellen Händelser).
 - **Vrålet och kontaktvarningen** kommer mer sällan. Nedräkningen och "Zombies approaching!" är oförändrade, de är spelinformation.
 

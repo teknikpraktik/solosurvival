@@ -234,7 +234,7 @@ describe("match sounds", () => {
     const t = setup();
     t.s.unlock();
     await run(t, 1);
-    expect(AUDIO.infected.some((u) => /infected-[12]\./.test(u))).toBe(false); // the groaning man and the surprised woman
+    expect(AUDIO.infected.some((u) => /infected-2\./.test(u))).toBe(false); // the surprised woman
     const screams = () => t.ctx.sources.filter((x) => AUDIO.infected.includes(x.buffer?.url as never));
     expect(await t.m.onEvent({ type: "infected", stale: false })).toBe("played");
     expect(screams()).toHaveLength(1);
