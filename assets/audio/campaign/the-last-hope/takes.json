@@ -1,0 +1,1024 @@
+{
+  "tlh-m11-box": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 390552839,
+    "text": "Tins. Blankets. A medicine box… Read me the label. … Seven, you carried that. That's from the first run."
+  },
+  "tlh-m11-camp": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3517219525,
+    "text": "Blankets, and no fire. They slept here and kept it dark. … They were being careful. Keep going."
+  },
+  "tlh-m11-close": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 1659952692,
+    "text": "That's the source. There's a treehouse. Stay on the ground, and tell me what you see."
+  },
+  "tlh-m11-first": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 1662636780,
+    "text": "A battery and some wire, taped to a branch. It's only passing the signal on. Somebody up there knew what they were doing."
+  },
+  "tlh-m11-him": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 390558408,
+    "text": "That's him. That's the man from the cellar. … They listen every hour. We have to get to that relay."
+  },
+  "tlh-m11-how": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 390558604,
+    "text": "Just walk, and watch the signal. If it gets stronger, you're going the right way. No hurry this time."
+  },
+  "tlh-m11-late-fail": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 1402970145,
+    "text": "It's gone quiet. They must be saving the battery. Find cover, and we'll try again."
+  },
+  "tlh-m11-loop": {
+    "speaker": "SURVIVOR",
+    "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3517501160,
+    "text": "There are seven of us. We can't stay here. We're making for the farms."
+  },
+  "tlh-m11-loop-two": {
+    "speaker": "SURVIVOR",
+    "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 560812519,
+    "text": "There's a relay station on the ridge. If you can reach it, call us. We listen every hour. … We'll keep listening."
+  },
+  "tlh-m11-start": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 1674953886,
+    "text": "That beacon's still going, Seven. Six people from the cellar, and Elena Voss. I can hear it, but I can't tell where it is."
+  },
+  "tlh-m11-stronger": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 105021384,
+    "text": "That's better. It's getting stronger."
+  },
+  "tlh-m12-call": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3545848641,
+    "text": "This is Watchtower, calling the farms. This is Watchtower. … Please."
+  },
+  "tlh-m12-coming": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 1664437988,
+    "text": "Stay away from the windows. Someone's coming."
+  },
+  "tlh-m12-dead": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.32,
+      "similarityBoost": 0.8,
+      "style": 0.4,
+      "useSpeakerBoost": true,
+      "speed": 1.06
+    },
+    "seed": 3545881927,
+    "text": "The siren's stopped. They've nothing to follow now, except you. Go!"
+  },
+  "tlh-m12-farm": {
+    "speaker": "ELENA VOSS",
+    "voiceId": "VSy05caiuOBJdp42Y45T",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3545938201,
+    "text": "Six, and me. We're in a farmhouse below the ridge. They're all around it. They've been trying the doors since dark."
+  },
+  "tlh-m12-late-fail": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3900986082,
+    "text": "They've reached it. The station's gone off the air. … They listen every hour. We try again."
+  },
+  "tlh-m12-near": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3546179851,
+    "text": "Nearly there. Get to the station and stay close while I connect."
+  },
+  "tlh-m12-one": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 391488803,
+    "text": "One."
+  },
+  "tlh-m12-past": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3546236149,
+    "text": "Look at them. They're not after you, they're going to the noise. Don't get close enough to change their minds."
+  },
+  "tlh-m12-remember": {
+    "speaker": "ELENA VOSS",
+    "voiceId": "VSy05caiuOBJdp42Y45T",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 1880595952,
+    "text": "I remember your voice."
+  },
+  "tlh-m12-should": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 2116110806,
+    "text": "Yes. … I should have listened to yours. How many are you?"
+  },
+  "tlh-m12-someone": {
+    "speaker": "ELENA VOSS",
+    "voiceId": "VSy05caiuOBJdp42Y45T",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 1373009199,
+    "text": "Is someone there?"
+  },
+  "tlh-m12-start": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 2562457567,
+    "text": "Seven, the relay that man told us about. Hear that siren? It's calling every one of them for miles. Be there before they are."
+  },
+  "tlh-m12-voss": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3546428348,
+    "text": "Dr. Voss?"
+  },
+  "tlh-m12-who": {
+    "speaker": "ELENA VOSS",
+    "voiceId": "VSy05caiuOBJdp42Y45T",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 391496315,
+    "text": "How many?"
+  },
+  "tlh-m13-caught": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3394555262,
+    "text": "Raven Two, hold off. … I've lost Seven."
+  },
+  "tlh-m13-data": {
+    "speaker": "ELENA VOSS",
+    "voiceId": "VSy05caiuOBJdp42Y45T",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.38,
+      "similarityBoost": 0.8,
+      "style": 0.3,
+      "useSpeakerBoost": true,
+      "speed": 0.95
+    },
+    "seed": 3574507820,
+    "text": "I have all our data with me. It isn't a cure. But someone out there could use it to start looking for one."
+  },
+  "tlh-m13-delay": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3435671617,
+    "text": "There's a delay on it. Twenty seconds after it's ready, it goes. Be on your way by then."
+  },
+  "tlh-m13-five": {
+    "speaker": "SURVIVOR",
+    "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.38,
+      "similarityBoost": 0.8,
+      "style": 0.3,
+      "useSpeakerBoost": true,
+      "speed": 0.95
+    },
+    "seed": 3574575156,
+    "text": "There's six of us left. The other five held a door, so that we could reach the stairs. I wanted you to hear it from me."
+  },
+  "tlh-m13-hold": {
+    "speaker": "ELENA VOSS",
+    "voiceId": "VSy05caiuOBJdp42Y45T",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3574640193,
+    "text": "This is Voss, at the farm. We've pushed everything we could move against the doors. Take the time you need. … Only, please, not more than that."
+  },
+  "tlh-m13-its-you": {
+    "speaker": "SURVIVOR",
+    "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.38,
+      "similarityBoost": 0.8,
+      "style": 0.3,
+      "useSpeakerBoost": true,
+      "speed": 0.95
+    },
+    "seed": 3722448056,
+    "text": "It's you."
+  },
+  "tlh-m13-late": {
+    "speaker": "ELENA VOSS",
+    "voiceId": "VSy05caiuOBJdp42Y45T",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.38,
+      "similarityBoost": 0.8,
+      "style": 0.3,
+      "useSpeakerBoost": true,
+      "speed": 0.95
+    },
+    "seed": 3574746152,
+    "text": "I tried when it was too late. That isn't the same."
+  },
+  "tlh-m13-late-fail": {
+    "speaker": "RAVEN TWO",
+    "voiceId": "SAxJUlDKRc79XAyeWyMu",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 2104034723,
+    "text": "Raven Two, I can't put down in that. I'm low on fuel. Turning back. We'll have to try again."
+  },
+  "tlh-m13-medicine": {
+    "speaker": "SURVIVOR",
+    "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.38,
+      "similarityBoost": 0.8,
+      "style": 0.3,
+      "useSpeakerBoost": true,
+      "speed": 0.95
+    },
+    "seed": 1305706172,
+    "text": "You're the one who brought us the medicine."
+  },
+  "tlh-m13-quiet": {
+    "speaker": "ELENA VOSS",
+    "voiceId": "VSy05caiuOBJdp42Y45T",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3448151282,
+    "text": "They've gone from the windows. … The others keep asking if it's you out there, the one who brought the medicine. I've told them I don't know."
+  },
+  "tlh-m13-raven": {
+    "speaker": "RAVEN TWO",
+    "voiceId": "SAxJUlDKRc79XAyeWyMu",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3448491470,
+    "text": "Watchtower, Raven Two. Yard's clearing. Two minutes. Have them at the door."
+  },
+  "tlh-m13-seven": {
+    "speaker": "SURVIVOR",
+    "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.38,
+      "similarityBoost": 0.8,
+      "style": 0.3,
+      "useSpeakerBoost": true,
+      "speed": 0.95
+    },
+    "seed": 3449534155,
+    "text": "Seven?"
+  },
+  "tlh-m13-signed": {
+    "speaker": "ELENA VOSS",
+    "voiceId": "VSy05caiuOBJdp42Y45T",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.38,
+      "similarityBoost": 0.8,
+      "style": 0.3,
+      "useSpeakerBoost": true,
+      "speed": 0.95
+    },
+    "seed": 3859599390,
+    "text": "I signed the authorization. You've read that. I knew we were taking risks. I just didn't think the price would be this."
+  },
+  "tlh-m13-start": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3449961248,
+    "text": "They're all at that farmhouse, Seven. Look at your map. We can't clear the yard, but we can give them something louder."
+  },
+  "tlh-m13-tried": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3450832456,
+    "text": "You tried to warn us."
+  },
+  "tlh-m13-turning": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.32,
+      "similarityBoost": 0.8,
+      "style": 0.4,
+      "useSpeakerBoost": true,
+      "speed": 1.06
+    },
+    "seed": 629713283,
+    "text": "It's going. They're turning. They're leaving the house! Keep out of their way, and get to the farm."
+  },
+  "tlh-m14-and-seven": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 1337158422,
+    "text": "And Seven?"
+  },
+  "tlh-m14-back": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3603076872,
+    "text": "Yes. It's back. …"
+  },
+  "tlh-m14-did-it": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 877853466,
+    "text": "You did it, Seven. … God. You actually did it."
+  },
+  "tlh-m14-engine": {
+    "speaker": "ELENA VOSS",
+    "voiceId": "VSy05caiuOBJdp42Y45T",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 911247395,
+    "text": "Voss again. Has she told you where she's sitting? … That engine's very close to her. I asked if she was alright, and she talked about the relays."
+  },
+  "tlh-m14-half": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3603255892,
+    "text": "Half of it's through. …"
+  },
+  "tlh-m14-have-it": {
+    "speaker": "UNKNOWN STATION",
+    "voiceId": "SAz9YHcvj6GT2YYXdXww",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 487901679,
+    "text": "We have it."
+  },
+  "tlh-m14-his-file": {
+    "speaker": "ELENA VOSS",
+    "voiceId": "VSy05caiuOBJdp42Y45T",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 614238328,
+    "text": "It's Voss. I can see it going out. That's his file, the man on the ward. He used to ask me every morning when he could go home."
+  },
+  "tlh-m14-hold": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3603269344,
+    "text": "Don't let go of it. Whatever you hear."
+  },
+  "tlh-m14-integrity": {
+    "speaker": "UNKNOWN STATION",
+    "voiceId": "SAz9YHcvj6GT2YYXdXww",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 2670107084,
+    "text": "Data integrity confirmed."
+  },
+  "tlh-m14-last": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3603375287,
+    "text": "One more. Relay C. … Then you're done."
+  },
+  "tlh-m14-late-fail": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 307083364,
+    "text": "The link's gone. I can't hold it from here. Pull back. I'll have to start over."
+  },
+  "tlh-m14-loud": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3603388787,
+    "text": "I've had to start the big generator for this. It's loud in here. If I don't answer straight away, that's why."
+  },
+  "tlh-m14-nothing": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 1917064716,
+    "text": "It's nothing. Something came loose. I've lost Relay A, Seven. I need it back up."
+  },
+  "tlh-m14-quarter": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 439144683,
+    "text": "That's a quarter. Relay B next."
+  },
+  "tlh-m14-raven": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 41027855,
+    "text": "Raven Two is waiting for you. Get out of there."
+  },
+  "tlh-m14-received": {
+    "speaker": "UNKNOWN STATION",
+    "voiceId": "SAz9YHcvj6GT2YYXdXww",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 1201177474,
+    "text": "Transmission received."
+  },
+  "tlh-m14-sending": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 1767664025,
+    "text": "There you are. Sending. Stay near it."
+  },
+  "tlh-m14-start": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 42497633,
+    "text": "They're safe, Seven. All six. Now let's make it count for something. You keep the link up, and I'll do the sending."
+  },
+  "tlh-m14-thank-you": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 2972632379,
+    "text": "Thank you."
+  },
+  "tlh-m15-aboard": {
+    "speaker": "RAVEN TWO",
+    "voiceId": "SAxJUlDKRc79XAyeWyMu",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 2528689637,
+    "text": "Raven Two. I have two aboard."
+  },
+  "tlh-m15-another": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 1424073795,
+    "text": "I can't lose another one."
+  },
+  "tlh-m15-came-back": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.38,
+      "similarityBoost": 0.8,
+      "style": 0.3,
+      "useSpeakerBoost": true,
+      "speed": 0.95
+    },
+    "seed": 269609758,
+    "text": "You came back."
+  },
+  "tlh-m15-caught": {
+    "speaker": "RAVEN TWO",
+    "voiceId": "SAxJUlDKRc79XAyeWyMu",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 2585208637,
+    "text": "Seven, Raven Two. … Seven, answer her."
+  },
+  "tlh-m15-company": {
+    "speaker": "RAVEN TWO",
+    "voiceId": "SAxJUlDKRc79XAyeWyMu",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3225737661,
+    "text": "And she's got company. That generator's calling them in. Shut it off, and we'll give them something else to chase."
+  },
+  "tlh-m15-contact": {
+    "speaker": "RAVEN TWO",
+    "voiceId": "SAxJUlDKRc79XAyeWyMu",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.32,
+      "similarityBoost": 0.8,
+      "style": 0.4,
+      "useSpeakerBoost": true,
+      "speed": 1.06
+    },
+    "seed": 3226780000,
+    "text": "Seven, get clear of it!"
+  },
+  "tlh-m15-late-fail": {
+    "speaker": "RAVEN TWO",
+    "voiceId": "SAxJUlDKRc79XAyeWyMu",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 2805099301,
+    "text": "We can't hold them any longer. Fall back, Seven. She's still in there. We go again."
+  },
+  "tlh-m15-located": {
+    "speaker": "RAVEN TWO",
+    "voiceId": "SAxJUlDKRc79XAyeWyMu",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 2613672082,
+    "text": "Seven, we've located Watchtower's transmission site. She's still in there."
+  },
+  "tlh-m15-order": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 926250126,
+    "text": "Seven, turn around. That's an order."
+  },
+  "tlh-m15-please": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 2967064234,
+    "text": "Please. … Not you."
+  },
+  "tlh-m15-rotors": {
+    "speaker": "RAVEN TWO",
+    "voiceId": "SAxJUlDKRc79XAyeWyMu",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3027553401,
+    "text": "Her radio's gone. We'll draw them off to the far side. Get to that door."
+  },
+  "tlh-m15-seven": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.38,
+      "similarityBoost": 0.8,
+      "style": 0.3,
+      "useSpeakerBoost": true,
+      "speed": 0.95
+    },
+    "seed": 929574221,
+    "text": "Seven?"
+  },
+  "tlh-m15-what": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3632338308,
+    "text": "Seven? … What are you doing? You're supposed to be on that helicopter."
+  }
+}

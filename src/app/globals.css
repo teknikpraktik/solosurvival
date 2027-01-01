@@ -1060,3 +1060,26 @@ main.page, main.center, .map-shell { animation: screen-in .32s ease-out both; }
 .missioncard[data-best="normal"] { --lvl: #2dd4bf; --lvl-line: #2dd4bf80; --lvl-text: #99f6e4; --lvl-bg: #042f2ee6; }
 .missioncard[data-best="hard"] { --lvl: #fbbf24; --lvl-line: #fbbf2480; --lvl-text: #fde68a; --lvl-bg: #3b2706e6; }
 .recordline.award { color: #fde68a; }
+
+/* Campaign: a mission's closing scene. Dark, almost nothing on it: the sound carries it and the text follows. */
+.finale { position: fixed; inset: 0; z-index: 55; background: #020506; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; animation: finale-in 1.2s ease-out both; }
+.finale-bg { position: absolute; inset: 0; background-size: cover; filter: brightness(.38) saturate(.7); }
+.finale::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0206 0%, #0204 35%, #020506e6 78%); pointer-events: none; }
+.finale-text { position: relative; z-index: 1; min-height: 32vh; padding: 0 24px calc(88px + env(safe-area-inset-bottom)); max-width: 560px; width: 100%; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; }
+.finale-line { margin: 0; display: flex; flex-direction: column; gap: 8px; font: 500 1.3rem/1.45 var(--font-body); color: #f3fbf9; text-shadow: 0 1px 8px #000; animation: rise-in .35s both; }
+.finale-who { font: 700 .78rem var(--font-display); letter-spacing: .3em; color: var(--lime); }
+.finale-caption { margin: 0; font: italic 400 1.05rem/1.45 var(--font-body); color: #b9c8c6; text-shadow: 0 1px 8px #000; animation: rise-in .5s both; }
+.finale[data-source="clean"] .finale-who { color: #f1e6d2; }
+.finale-card { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #020506cc; text-align: center; animation: finale-in 1.6s both; }
+.finale-card b { font: 700 clamp(1.5rem, 7.5vw, 2.6rem)/1.1 var(--font-display); letter-spacing: .2em; margin-right: -.2em; color: #f4eee8; }
+.finale-card b:last-child { font-size: clamp(.95rem, 4.4vw, 1.3rem); color: var(--lime); margin-top: 10px; }
+.finale-skip { position: absolute; z-index: 2; right: 16px; bottom: calc(20px + env(safe-area-inset-bottom)); min-height: 44px; min-width: 88px; padding: 0 18px; background: #0008; border: 1px solid #ffffff38; border-radius: var(--r); color: #dfe9e7; font: 700 .85rem var(--font-display); letter-spacing: .22em; }
+@keyframes finale-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .finale, .finale-line, .finale-caption, .finale-card { animation: none; } }
+.transcript > summary { min-height: 44px; display: flex; align-items: center; font: 700 .78rem var(--font-display); letter-spacing: .2em; color: #b9c8c6; cursor: pointer; }
+.transcript > summary::after { content: "+"; margin-left: 8px; }
+.transcript[open] > summary::after { content: "–"; }
+.sigbars { display: inline-flex; align-items: flex-end; gap: 3px; height: 1em; }
+.sigbars i { width: 5px; background: #ffffff2e; border-radius: 1px; }
+.sigbars i:nth-child(1) { height: 30%; } .sigbars i:nth-child(2) { height: 47%; } .sigbars i:nth-child(3) { height: 64%; } .sigbars i:nth-child(4) { height: 82%; } .sigbars i:nth-child(5) { height: 100%; }
+.sigbars i[data-on] { background: var(--lime); }

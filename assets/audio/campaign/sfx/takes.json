@@ -1,0 +1,98 @@
+{
+  "alarm": {
+    "text": "A dated harsh building alarm buzzer sounding repeatedly inside an empty concrete facility, echoing down the corridors. Realistic film sound effect. No music, no speech.",
+    "durationSeconds": 6,
+    "promptInfluence": 0.6
+  },
+  "breathing": {
+    "text": "One person out of breath after running, breathing fast and shaky close to the microphone in a small dark room, trying to be quiet, slowly calming down. No voice, no moaning. Realistic film sound effect. No music, no speech.",
+    "durationSeconds": 6,
+    "promptInfluence": 0.6
+  },
+  "door-knock": {
+    "text": "A fist knocking urgently on a heavy metal door, three hard knocks, a short pause, then two more. Close, outdoors, the steel door booms slightly. Realistic film sound effect. No music, no speech.",
+    "durationSeconds": 3,
+    "promptInfluence": 0.6
+  },
+  "door-open": {
+    "text": "A heavy metal door slowly opening on old tired hinges, a low creak and scrape, air moving. Realistic film sound effect. No music, no speech.",
+    "durationSeconds": 3.5,
+    "promptInfluence": 0.6
+  },
+  "door-unlock": {
+    "text": "A heavy steel bolt drawn back on a metal door, then a lock turning with a solid clunk. Dry and close. Realistic film sound effect. No music, no speech.",
+    "durationSeconds": 3,
+    "promptInfluence": 0.6
+  },
+  "generator-hum": {
+    "text": "Steady low rumble of a large diesel generator with cooling fans running in the next room, constant, heard through a wall. Realistic film sound effect. No music, no speech.",
+    "durationSeconds": 12,
+    "promptInfluence": 0.6,
+    "loop": true
+  },
+  "generator-start": {
+    "text": "A large old diesel generator being started in a concrete room: the starter motor turns over twice, then the engine catches and settles into a steady rumble. Realistic film sound effect. No music, no speech.",
+    "durationSeconds": 7,
+    "promptInfluence": 0.6
+  },
+  "infected-at-door": {
+    "text": "Several zombies shuffling closer outdoors, dragging feet on asphalt, low guttural throat sounds and snarls getting nearer. No screams. Realistic film sound effect. No music, no speech.",
+    "durationSeconds": 5,
+    "promptInfluence": 0.6
+  },
+  "infected-distant": {
+    "text": "Distant zombie groans and slow shuffling echoing far away in a concrete corridor behind closed doors. Very faint and eerie. Realistic film sound effect. No music, no speech.",
+    "durationSeconds": 8,
+    "promptInfluence": 0.6
+  },
+  "interference": {
+    "text": "Radio static interference swelling up quickly and swallowing a transmission, shortwave radio noise. No squeal. Realistic film sound effect. No music, no speech.",
+    "durationSeconds": 2,
+    "promptInfluence": 0.6
+  },
+  "metal-impact": {
+    "text": "One single heavy body slam against a big steel door, heard from inside a concrete room, deep metallic boom with a short echo. Realistic film sound effect. No music, no speech.",
+    "durationSeconds": 2.5,
+    "promptInfluence": 0.6
+  },
+  "power-down": {
+    "text": "A large diesel generator being shut off, the engine slowing, sputtering and winding down to complete silence. Realistic film sound effect. No music, no speech.",
+    "durationSeconds": 5.5,
+    "promptInfluence": 0.6
+  },
+  "relay-online": {
+    "text": "An old radio relay station powering up: a heavy electrical contactor clunk, a transformer hum settling, then one clean short tone. Realistic film sound effect. No music, no speech.",
+    "durationSeconds": 3.5,
+    "promptInfluence": 0.6
+  },
+  "rotors-far": {
+    "text": "A helicopter far away slowly approaching outdoors at quiet dawn, the rotor beat growing from faint to clear. Realistic film sound effect. No music, no speech.",
+    "durationSeconds": 8,
+    "promptInfluence": 0.6
+  },
+  "signal-lost": {
+    "text": "A walkie talkie signal dropping out: a short burst of static, a click, then silence. Realistic film sound effect. No music, no speech.",
+    "durationSeconds": 1.5,
+    "promptInfluence": 0.6
+  },
+  "signal-ping": {
+    "text": "A single soft electronic radio beacon beep with a short clean tail. One beep only. Realistic film sound effect. No music, no speech.",
+    "durationSeconds": 1.5,
+    "promptInfluence": 0.6
+  },
+  "siren": {
+    "text": "An old damaged hand-cranked civil defence air raid siren wailing in the distance over an open valley, the tone sagging and catching again. Realistic film sound effect. No music, no speech.",
+    "durationSeconds": 10,
+    "promptInfluence": 0.6
+  },
+  "tape-start": {
+    "text": "An old cassette tape recorder play button pressed, a mechanical click followed by low tape hiss. Realistic film sound effect. No music, no speech.",
+    "durationSeconds": 1.5,
+    "promptInfluence": 0.6
+  },
+  "tape-stop": {
+    "text": "An old cassette tape recorder stop button, a firm mechanical click as the tape stops. Realistic film sound effect. No music, no speech.",
+    "durationSeconds": 1.5,
+    "promptInfluence": 0.6
+  }
+}

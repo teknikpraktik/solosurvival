@@ -1,75 +1,24 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import "fake-indexeddb/auto";
 import { IDBFactory } from "fake-indexeddb";
 import { describe, expect, it } from "vitest";
 import { loadProgress, missionStatus, setDifficulty, storyKey, saveProgress, highestAward } from "@/campaign/progress";
 import { REGENESIS } from "@/campaign/stories";
-import { missionParams } from "@/campaign/setup";
 import { THE_FALL } from "@/campaign/the-fall";
-import type { Difficulty } from "@/config/difficulty";
-import { TileStore, type Fetcher } from "@/data/store";
-import { haversineM, type LatLon } from "@/geo/geometry";
+import { make, mission, START, story } from "../helpers/campaign-session";
+import { haversineM } from "@/geo/geometry";
 import { snapToGraph } from "@/geo/graph/graph";
-import type { GeoLike } from "@/gps/provider/provider";
 import { defaultParams } from "@/play/config";
-import { openDb } from "@/play/idb";
-import { PlaySession, type SoundEvent } from "@/play/session";
 import { MatchStorage } from "@/play/storage";
 
-const root = path.join(import.meta.dirname, "..", "..", "..", "public", "data", "v1", "varmland");
-const fsFetch: Fetcher = async (url) => ({ ok: true, status: 200, json: async () => JSON.parse(readFileSync(path.join(root, url.replace(/^\/data\/v1\/varmland\//, "").replace(/\?.*$/, "")), "utf8")) });
-const START: LatLon = { lat: 59.40731, lon: 13.46753 };
 const c = THE_FALL;
-const mission = (id: string) => c.missions.find((m) => m.id === id)!;
-
-function fakeGeo() {
-  let ok: Parameters<GeoLike["watchPosition"]>[0] | null = null;
-  const geo: GeoLike = { watchPosition: (a) => { ok = a; return 1; }, clearWatch: () => { ok = null; } };
-  return { geo, fix: (p: LatLon, acc: number, ts: number) => ok?.({ coords: { latitude: p.lat, longitude: p.lon, accuracy: acc, speed: null, heading: null }, timestamp: ts }) };
-}
-
-async function make(kv = new Map<string, string>(), idb = new IDBFactory()) {
-  const g = fakeGeo();
-  const db = await openDb(idb);
-  let clock = 20_000_000;
-  const timers: (() => void)[] = [];
-  const sounds: SoundEvent[] = [];
-  /** The texts of the cues the game shows (goal reached, zombie near, …). */
-  const cueTexts: string[] = [];
-  const store = { getItem: (k: string) => kv.get(k) ?? null, setItem: (k: string, v: string) => void kv.set(k, v) };
-  const session = new PlaySession({
-    geo: g.geo, db, store: new TileStore("/data/v1/varmland", fsFetch), now: () => clock,
-    setInterval: (fn) => { timers.push(fn); return timers.length; }, clearInterval: () => { timers.length = 0; },
-    onSound: (e) => sounds.push(e), onCue: (_c, text) => cueTexts.push(text), campaignStore: store,
-  });
-  const advance = (ms: number, step = 200) => { for (let i = 0; i < ms; i += step) { clock += step; timers.forEach((t) => t()); } };
-  /** Game seconds with a fresh fix every second at `pos`. */
-  const play = (seconds: number, pos: LatLon = START) => { for (let i = 0; i < seconds && session.getView().stage === "playing"; i++) { g.fix(pos, 6, clock); advance(1000); } };
-  const begin = async (id: string, difficulty: Difficulty = "normal", seed = 3) => {
-    session.startLocating();
-    for (let i = 0; i < 3; i++) { g.fix(START, 6, clock); advance(1000); }
-    const prep = await session.prepare(missionParams(c, mission(id), difficulty, seed));
-    expect(prep?.status).toBe("ok");
-    expect(await session.startMatch()).toBe(true);
-    g.fix(START, 6, clock);
-    expect(session.resume()).toBe(true);
-    return prep!;
-  };
-  const progress = () => loadProgress(store, REGENESIS);
-  /** Keeps every zombie far away, so a test about goals or the clock is not ended by a capture. */
-  const calm = () => { for (const z of session.live!.state.zombies) z.speedMps = 0; session.live!.rules.maxZombies = session.live!.state.zombies.length; };
-  return { g, db, session, advance, play, begin, progress, calm, sounds, cueTexts, kv, idb, now: () => clock, set: (t: number) => (clock = t) };
-}
-const story = (sounds: SoundEvent[]) => sounds.filter((e): e is Extract<SoundEvent, { type: "story" }> => e.type === "story").map((e) => e.id);
 
 describe("campaign missions through the play session (real Värmland data, fake GPS; not field evidence)", () => {
-  it("mission 01: starts from where the player is, runs as the mission, and surviving the 15 minutes wins and unlocks mission 02", async () => {
+  it("mission 01: starts from where the player is, runs as the mission, and reaching the door wins and unlocks mission 02", async () => {
     const t = await make();
     await t.begin("01", "easy");
     const m = t.session.getView().match!;
-    expect(m).toMatchObject({ mode: "survival", activity: "walk", difficulty: "easy", limitS: 900, winOnTimeout: true, extractionOpensAtS: Infinity, objectives: null });
-    expect(m.campaign).toMatchObject({ campaignId: "the-fall", missionId: "01", number: 1, total: 5, title: "FIRST CONTACT", outcome: null });
+    expect(m).toMatchObject({ mode: "survival", activity: "walk", difficulty: "easy", limitS: 1080, winOnTimeout: false, extractionOpensAtS: 660, objectives: null });
+    expect(m.campaign).toMatchObject({ campaignId: "the-fall", missionId: "01", number: 1, total: 5, title: "FIRST CONTACT", outcome: null, exitDoor: true, finalePending: false });
     expect(m.zombieCount).toBe(1);
     expect(t.progress().chapters["the-fall"].missions["01"]).toMatchObject({ attempts: 1, completed: false });
     // The opening line: on screen and sent to the soundscape; the mode's own opening line is not said.
@@ -77,18 +26,25 @@ describe("campaign missions through the play session (real Värmland data, fake 
     expect(t.sounds.find((e) => e.type === "match_started")).toMatchObject({ campaign: true });
     expect(story(t.sounds)).toEqual(["tf-m01-start"]);
     t.calm();
-    t.play(905);
+    t.play(665);
+    expect(t.session.getView().match!.phase).toBe("extraction");
+    expect(t.session.getView().heliNotice).toBeNull(); // a door is no helicopter: no cards, no loop
+    t.play(14);
+    t.play(8, t.session.getView().match!.extraction!);
     const v = t.session.getView();
     expect(v.match!.result).toBe("survived");
+    expect(v.match!.campaign).toMatchObject({ finalePending: true });
     expect(v.match!.campaign!.outcome).toMatchObject({ firstCompletion: true, campaignCompleted: false, nextMissionId: "02", nextTitle: "THE SUPPLY RUN", saved: true });
-    expect(v.match!.campaign!.endLines.map((l) => l.id)).toEqual(["tf-m01-win"]);
+    expect(v.match!.campaign!.endLines).toEqual([]);
     expect(v.heliNotice).toBeNull();
-    expect(t.sounds.find((e) => e.type === "finished")).toMatchObject({ result: "survived", campaign: true, ending: "plain" });
+    expect(t.sounds.find((e) => e.type === "finished")).toMatchObject({ result: "survived", campaign: true, finale: true });
+    t.session.finaleSeen();
+    expect(t.session.getView().match!.campaign!.finalePending).toBe(false);
     const said = story(t.sounds);
-    for (const id of ["tf-m01-signal", "tf-m01-spread", "tf-m01-survivors", "tf-m01-minute", "tf-m01-win"]) expect(said).toContain(id);
+    for (const id of ["tf-m01-signal", "tf-m01-spread", "tf-m01-survivors", "tf-m01-minute", "tf-m01-door"]) expect(said).toContain(id);
     expect(new Set(said).size).toBe(said.length);
     const p = t.progress();
-    expect(p.chapters["the-fall"].missions["01"]).toMatchObject({ completed: true, bestTimeS: 900, bestDifficulty: "easy" });
+    expect(p.chapters["the-fall"].missions["01"]).toMatchObject({ completed: true, bestDifficulty: "easy" });
     expect(p.started).toBe(true);
     expect(missionStatus(REGENESIS, p, "the-fall", "02")).toBe("next");
     expect(missionStatus(REGENESIS, p, "the-fall", "03")).toBe("locked");
@@ -138,7 +94,8 @@ describe("campaign missions through the play session (real Värmland data, fake 
     const v = t.session.getView();
     expect(v.match!.result).toBe("survived");
     expect(v.match!.objectives!.reached).toEqual(order.map((w) => w.id));
-    expect(story(t.sounds).filter((id) => /first|middle|win/.test(id))).toEqual(["tf-m02-first", "tf-m02-middle", "tf-m02-win"]);
+    expect(story(t.sounds).filter((id) => /first|middle|win/.test(id))).toEqual(["tf-m02-first", "tf-m02-middle"]);
+    expect(v.match!.campaign!.finalePending).toBe(true);
     expect(t.sounds.filter((e) => e.type === "checkpoint").every((e) => e.type === "checkpoint" && e.campaign)).toBe(true);
     // The screen speaks of supplies, not of checkpoints; so does the radio.
     expect(t.cueTexts.filter((x) => /collected|checkpoint/i.test(x))).toEqual(["Supplies collected 1/3", "Supplies collected 2/3", "Supplies collected 3/3"]);
@@ -167,7 +124,7 @@ describe("campaign missions through the play session (real Värmland data, fake 
     t.calm();
     t.play(8, route.waypoints[0]);
     expect(t.session.getView().match!.result).toBe("survived");
-    expect(t.sounds.find((e) => e.type === "finished")).toMatchObject({ ending: "safehouse" });
+    expect(t.sounds.find((e) => e.type === "finished")).toMatchObject({ ending: "safehouse", finale: true });
   });
 
   it("mission 04: each relay is a zone to stay in; leaving pauses the signal, coming back resumes it", async () => {
@@ -201,9 +158,8 @@ describe("campaign missions through the play session (real Värmland data, fake 
     t.play(50, relays[2]);
     const v = t.session.getView().match!;
     expect(v.result).toBe("survived");
-    expect(v.campaign!.endLines.map((l) => l.speaker)).toEqual(["WATCHTOWER", "RAVEN TWO"]);
-    const ending = t.sounds.filter((e): e is Extract<SoundEvent, { type: "story" }> => e.type === "story" && e.final);
-    expect(ending.map((e) => [e.id, e.queue])).toEqual([["tf-m04-win", false], ["tf-m04-raven", true]]);
+    expect(v.campaign!.finalePending).toBe(true);
+    expect(t.sounds.some((e) => e.type === "story" && e.final)).toBe(false);
   });
 
   it("mission 05: the helicopter is announced, lands at 22 minutes with a reachable landing zone, and reaching it wins", async () => {
@@ -214,8 +170,8 @@ describe("campaign missions through the play session (real Värmland data, fake 
     t.session.live!.state.elapsedSeconds = 1250;
     t.play(11);
     expect(t.session.getView().heliNotice).toBe("approaching");
-    expect(story(t.sounds)).toContain("tf-m05-inbound");
     t.play(65);
+    expect(story(t.sounds)).toContain("tf-m05-inbound");
     const m = t.session.getView().match!;
     expect(m.phase).toBe("extraction");
     expect(m.extraction).not.toBeNull();
@@ -229,30 +185,32 @@ describe("campaign missions through the play session (real Värmland data, fake 
     const v = t.session.getView().match!;
     expect(v.result).toBe("survived");
     expect(t.sounds.find((e) => e.type === "finished")).toMatchObject({ ending: "heli", campaign: true });
-    expect(v.campaign!.endLines.map((l) => l.id)).toEqual(["tf-m05-win"]);
+    expect(v.campaign!.finalePending).toBe(true);
   });
 
-  it("the whole campaign in order: each win unlocks the next, the last one completes it", async () => {
+  it("the whole chapter in order: each win unlocks the next, the last one completes it and opens the next chapter", async () => {
     const kv = new Map<string, string>();
     for (const id of ["01", "02", "03", "04", "05"]) {
       const t = await make(kv);
       expect(missionStatus(REGENESIS, t.progress(), "the-fall", id)).toBe("next");
       const prep = await t.begin(id, "easy");
       t.calm();
-      if (id === "01") t.play(905);
+      if (id === "01") t.winFirst();
       else if (id === "05") { t.session.live!.state.elapsedSeconds = 1319; t.play(4); t.play(8, t.session.getView().match!.extraction!); }
       else for (const w of prep.proposals[0].waypoints) t.play(id === "04" ? 40 : 8, w);
       const out = t.session.getView().match!.campaign!.outcome!;
       expect(t.session.getView().match!.result).toBe("survived");
-      expect(out).toMatchObject({ firstCompletion: true, campaignCompleted: id === "05", saved: true });
+      expect(out).toMatchObject({ firstCompletion: true, campaignCompleted: id === "05", nextMissionId: String(Number(id) + 1).padStart(2, "0"), saved: true });
     }
     const p = loadProgress({ getItem: (k) => kv.get(k) ?? null, setItem: () => undefined }, REGENESIS);
     expect(c.missions.every((m) => p.chapters["the-fall"].missions[m.id].completed)).toBe(true);
-    expect(p.completedAt).toBeGreaterThan(0);
+    expect(p.chapters["the-fall"].completedAt).toBeGreaterThan(0);
+    expect(p.completedAt).toBeUndefined();
+    expect(missionStatus(REGENESIS, p, "ground-zero", "06")).toBe("next");
     expect(p.difficulty).toBeNull(); // playing on Easy by parameter does not set the saved choice
     // Every win is recorded on the difficulty the match was played on, and the story award follows from them.
     expect(c.missions.every((m) => p.chapters["the-fall"].missions[m.id].bestDifficulty === "easy")).toBe(true);
-    expect(highestAward(p)).toBe("easy");
+    expect(highestAward(p)).toBeNull(); // the award is for the whole story
     expect([...kv.keys()]).toEqual([storyKey("regenesis")]);
   });
 
@@ -260,8 +218,7 @@ describe("campaign missions through the play session (real Värmland data, fake 
     const kv = new Map<string, string>();
     const first = await make(kv);
     await first.begin("01", "easy");
-    first.calm();
-    first.play(905);
+    first.winFirst();
     const t = await make(kv);
     await t.begin("02");
     t.calm();
@@ -389,8 +346,7 @@ describe("campaign missions through the play session (real Värmland data, fake 
     expect(t2.session.getView().match!.difficulty).toBe("easy");
     for (let i = 0; i < 3; i++) { t2.g.fix(START, 6, t2.now()); t2.advance(1000); }
     expect(t2.session.resume()).toBe(true);
-    t2.calm();
-    t2.play(905);
+    t2.winFirst();
     expect(t2.session.getView().match!.result).toBe("survived");
     const p = t2.progress();
     expect(p.chapters["the-fall"].missions["01"]).toMatchObject({ completed: true, bestDifficulty: "easy", attempts: 1 });

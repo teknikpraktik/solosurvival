@@ -88,6 +88,8 @@ export interface GameMapProps {
   /** Startzoom (standard 15). Ändras aldrig automatiskt efteråt. */
   zoom?: number;
   extraction?: LatLon | null;
+  /** The way out is a door (campaign), not a helicopter: another symbol and word. */
+  extractionDoor?: string;
   /** Nästa mål (checkpoint, hem, B eller extraction). Ligger det utanför kartbilden pekar en diskret pil i kanten mot det. */
   pointTo?: LatLon | null;
   /** In the game: the home marker steps back (smaller, faded) while the player stands on it. Off in the preview, where home must stand out. */
@@ -251,11 +253,11 @@ export default function GameMap(props: GameMapProps) {
     const d = document.createElement("div");
     d.className = "goalmark";
     d.setAttribute("role", "img");
-    d.setAttribute("aria-label", "Extraction point (helicopter)");
-    d.innerHTML = `${EXTRACTION_SVG}<span class="goallabel">EXIT</span>`;
+    d.setAttribute("aria-label", props.extractionDoor ?? "Extraction point (helicopter)");
+    d.innerHTML = props.extractionDoor ? `${HOME_SVG}<span class="goallabel">${props.extractionDoor}</span>` : `${EXTRACTION_SVG}<span class="goallabel">EXIT</span>`;
     extractionMarker.current = new Marker({ element: d }).setLngLat([extraction.lon, extraction.lat]).addTo(map);
     return () => { extractionMarker.current?.remove(); extractionMarker.current = null; };
-  }, [loaded, extraction]);
+  }, [loaded, extraction, props.extractionDoor]);
   // Pil mot nästa mål när det ligger utanför bild: placeras i kanten av den fria kartytan (mellan HUD:en och knappraden) på linjen från ytans mitt mot målet.
   useEffect(() => {
     const map = mapRef.current;

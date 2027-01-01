@@ -6,9 +6,11 @@
  * A planned chapter is only a title: it is shown as "coming later" and can never be opened. How many chapters a story has, and how many
  * missions a chapter has, belongs to that story; nothing here assumes five of either.
  *
- * Canon: docs/OUTBREAK_STORY_BIBLE_V2_2.md (OUTBREAK: REGENESIS).
+ * Canon: docs/REGENESIS-STORY-BIBLE.md.
  */
+import { GROUND_ZERO } from "./ground-zero";
 import { THE_FALL } from "./the-fall";
+import { THE_LAST_HOPE } from "./the-last-hope";
 import type { CampaignDef } from "./types";
 
 export type ChapterSlot =
@@ -33,13 +35,11 @@ export const REGENESIS: StoryDef = {
   title: "REGENESIS",
   cover: "/img/hero-v2.jpg",
   coverPosition: "50% 72%",
-  description: "The outbreak, and the long road after it. Five chapters, played on foot wherever you are.",
+  description: "Eleven strangers opened a door and saved your life. Three chapters, played on foot wherever you are.",
   chapters: [
     { kind: "playable", campaign: THE_FALL },
-    { kind: "planned", id: "ground-zero", title: "GROUND ZERO" },
-    { kind: "planned", id: "the-hunt", title: "THE HUNT" },
-    { kind: "planned", id: "no-mans-land", title: "NO MAN'S LAND" },
-    { kind: "planned", id: "the-last-hope", title: "THE LAST HOPE" },
+    { kind: "playable", campaign: GROUND_ZERO },
+    { kind: "playable", campaign: THE_LAST_HOPE },
   ],
 };
 

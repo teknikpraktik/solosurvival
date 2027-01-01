@@ -19,12 +19,13 @@
  * The API key is read from ELEVENLABS_API_KEY by the SDK (never written in code or printed). Needs ffmpeg for step 2.
  */
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { ElevenLabsClient } from "@elevenlabs/elevenlabs-js";
 import { CAMPAIGNS } from "../src/campaign";
 import { chapterNarrations } from "../src/campaign/narration";
-import type { Speaker, StoryBeat } from "../src/campaign/types";
+import { missionLines, type Line } from "../src/campaign/lines";
+import type { Speaker } from "../src/campaign/types";
 
 const root = path.join(import.meta.dirname, "..");
 const args = process.argv.slice(2);
@@ -41,8 +42,10 @@ const CEILING_DBTP = -1.5;
 /** The narrator: steady, a little slower than speech, some colour. */
 const NARRATION_SETTINGS = { stability: 0.5, similarityBoost: 0.8, style: 0.22, useSpeakerBoost: true, speed: 0.94 };
 /** Calm and steady for procedure; less steady and more expressive when the player is about to be caught. */
-function settings(b: StoryBeat) {
-  const urgent = b.trigger.on === "contact" || /!/.test(b.text);
+function settings(b: Line) {
+  // A close, clean voice: lower stability lets it be small and uneven, which is what these lines need.
+  if (b.source === "clean") return { stability: 0.38, similarityBoost: 0.8, style: 0.3, useSpeakerBoost: true, speed: 0.95 };
+  const urgent = b.trigger?.on === "contact" || /!/.test(b.text);
   return urgent
     ? { stability: 0.32, similarityBoost: 0.8, style: 0.4, useSpeakerBoost: true, speed: 1.06 }
     : { stability: 0.55, similarityBoost: 0.8, style: 0.12, useSpeakerBoost: true, speed: 1.0 };
@@ -89,33 +92,59 @@ function loudness(file: string): { I: number; TP: number; duration: number } {
 /** The narrator: no radio. Rumble out, a gentle compressor, a short breath of silence at both ends so it never starts on a click. */
 const NARRATION_FILTER = "[0:a]aresample=48000,aformat=channel_layouts=mono,adelay=150:all=1,apad=pad_dur=0.35,highpass=f=70,acompressor=threshold=0.18:ratio=2.5:attack=8:release=160:makeup=1.5,pan=stereo|c0=c0|c1=c0[m]";
 
-type Chain = Speaker["radio"] | "narration";
-function build(take: string, out: string, kind: Chain): { I: number; TP: number; duration: number; bytes: number } {
+/** An old recording played back: a narrow, slightly unsteady telephone sound with low hiss and no squelch. */
+const RECORDING_FILTER = (durationS: number) => `[0:a]aresample=48000,aformat=channel_layouts=mono,adelay=200:all=1,apad=pad_dur=0.3,highpass=f=300,lowpass=f=3000,vibrato=f=0.7:d=0.02,acompressor=threshold=0.1:ratio=4:attack=5:release=120:makeup=2.5,asoftclip=type=tanh:threshold=0.8[v];anoisesrc=color=pink:duration=${(durationS + 0.5).toFixed(2)}:sample_rate=48000:seed=11,highpass=f=400,lowpass=f=5000,volume=0.014[n];[v][n]amix=inputs=2:duration=shortest:normalize=0,pan=stereo|c0=c0|c1=c0[m]`;
+
+/**
+ * Sounds the voice made where the text only has a pause ("…"), replaced by silence when the game file is built: from and to (s) in the
+ * take, and how long the pause should be. Only for the take with this seed: a new take has other sounds in other places.
+ */
+const PAUSES: Record<string, { seed: number; from: number; to: number; s: number }> = {
+  "gz-m10-caught": { seed: 3559982737, from: 1.19, to: 1.55, s: 0.8 },
+  "tlh-m15-caught": { seed: 2585208637, from: 1.5, to: 2.68, s: 1.1 },
+};
+/** The take with its pause cleaned, as a temporary file; the take itself when it has none. */
+function cleaned(j: Job): string {
+  const p = PAUSES[j.id];
+  if (!p || recordedTake(j)?.seed !== p.seed) return j.take;
+  const tmp = `${j.out}.pause.wav`;
+  execFileSync("ffmpeg", ["-hide_banner", "-v", "error", "-y", "-i", j.take, "-filter_complex",
+    `[0:a]asplit[x][y];[x]atrim=0:${p.from},afade=t=out:st=${p.from - 0.03}:d=0.03,apad=pad_dur=${p.s}[a];[y]atrim=${p.to},asetpts=PTS-STARTPTS,afade=t=in:d=0.02[b];[a][b]concat=n=2:v=0:a=1[o]`,
+    "-map", "[o]", "-c:a", "pcm_s16le", tmp]);
+  return tmp;
+}
+
+type Chain = Speaker["radio"] | "narration" | "recording" | "clean";
+function build(take: string, out: string, kind: Chain, tempo = 1): { I: number; TP: number; duration: number; bytes: number } {
   const tmp = `${out}.tmp.wav`;
-  const dur = loudness(take).duration;
+  const dur = loudness(take).duration / tempo;
+  const slow = tempo === 1 ? "" : `[0:a]rubberband=tempo=${tempo}:transients=smooth:formant=preserved[s];`;
   const target = kind === "narration" ? NARRATION_LUFS : TARGET_LUFS;
-  execFileSync("ffmpeg", ["-hide_banner", "-v", "error", "-y", "-i", take, "-filter_complex", kind === "narration" ? NARRATION_FILTER : radioFilter(kind, dur), "-map", "[m]", "-c:a", "pcm_s16le", tmp]);
-  const encode = (gainDb: number) => execFileSync("ffmpeg", ["-hide_banner", "-v", "error", "-y", "-i", tmp, "-af", `volume=${gainDb.toFixed(2)}dB`, "-c:a", "libmp3lame", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-map_metadata", "-1", "-id3v2_version", "0", "-write_xing", "1", out]);
+  execFileSync("ffmpeg", ["-hide_banner", "-v", "error", "-y", "-i", take, "-filter_complex", slow + (kind === "narration" || kind === "clean" ? NARRATION_FILTER : kind === "recording" ? RECORDING_FILTER(dur) : radioFilter(kind, dur)).replace("[0:a]", slow ? "[s]" : "[0:a]"), "-map", "[m]", "-c:a", "pcm_s16le", tmp]);
+  const encode = (gainDb: number, limiter: boolean) => execFileSync("ffmpeg", ["-hide_banner", "-v", "error", "-y", "-i", tmp, "-af", `volume=${gainDb.toFixed(2)}dB${limiter ? ",alimiter=limit=0.75:attack=3:release=80:level=disabled" : ""}`, "-c:a", "libmp3lame", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-map_metadata", "-1", "-id3v2_version", "0", "-write_xing", "1", out]);
   const m = loudness(tmp);
   const limit = CEILING_DBTP - 0.5 - m.TP;
-  let gain = Math.min(target - m.I, limit);
-  encode(gain);
+  // A take with high peaks would end up quieter than the others: its peaks are limited instead.
+  const limiter = target - m.I > limit + 0.3;
+  let gain = limiter ? target - m.I : Math.min(target - m.I, limit);
+  encode(gain, limiter);
   // The encoded stereo file does not measure exactly like the mono working file: correct once from what actually came out.
   const got = loudness(out);
-  if (Math.abs(target - got.I) > 0.3) { gain = Math.min(gain + (target - got.I), limit); encode(gain); }
+  if (Math.abs(target - got.I) > 0.3) { gain += target - got.I; if (!limiter) gain = Math.min(gain, limit); encode(gain, limiter); }
   execFileSync("rm", ["-f", tmp]);
   return { ...loudness(out), bytes: statSync(out).size };
 }
 
 /** One file to make: a radio line or a narration. `dir`: where its takes.json lives. */
-interface Job { campaign: string; id: string; text: string; voiceId: string | undefined; who: string; settings: Record<string, unknown>; chain: Chain; take: string; out: string; dir: string }
+interface Job { campaign: string; id: string; text: string; voiceId: string | undefined; who: string; settings: Record<string, unknown>; chain: Chain; tempo?: number; take: string; out: string; dir: string }
 const jobs: Job[] = [];
 for (const c of CAMPAIGNS) {
   const takes = path.join(root, "assets", "audio", "campaign", c.id);
-  for (const m of c.missions) for (const b of m.beats) {
+  for (const m of c.missions) for (const b of missionLines(m)) {
+    if (b.recording) continue; // said with another line's recording
     const speaker = c.speakers.find((s) => s.id === b.speaker);
     if (!speaker) throw new Error(`${b.id}: unknown speaker ${b.speaker}`);
-    jobs.push({ campaign: c.id, id: b.id, text: b.text, voiceId: speaker.elevenLabsVoiceId, who: speaker.name, settings: settings(b), chain: speaker.radio, dir: takes,
+    jobs.push({ campaign: c.id, id: b.id, text: b.text, voiceId: speaker.elevenLabsVoiceId, who: speaker.name, settings: settings(b), chain: b.source === "radio" ? speaker.radio : b.source, dir: takes, tempo: speaker.tempo,
       take: path.join(takes, `${b.id}.mp3`), out: path.join(root, "public", "campaign", c.id, "voice", `${b.id}.mp3`) });
   }
   if (!c.narrator) continue;
@@ -126,7 +155,17 @@ for (const c of CAMPAIGNS) {
 }
 if (only) for (const id of only) if (!jobs.some((j) => j.id === id)) throw new Error(`--only: no radio line or narration with the id ${id}`);
 
-const toGenerate = flag("--build") ? [] : jobs.filter((j) => (only ? only.has(j.id) : flag("--force") || !existsSync(j.take)));
+// A narration recorded from another text than the screen shows now is made again.
+function recordedTake(j: Job): { seed?: number; text?: string } | undefined {
+  const f = path.join(j.dir, "takes.json");
+  return existsSync(f) ? (JSON.parse(readFileSync(f, "utf8")) as Record<string, { seed?: number; text?: string }>)[j.id] : undefined;
+}
+const changed = (j: Job) => { const t = recordedTake(j)?.text; return t !== undefined && t !== j.text; };
+const wanted = flag("--build") ? [] : jobs.filter((j) => (only ? only.has(j.id) : flag("--force") || !existsSync(j.take) || changed(j)));
+// A speaker whose voice has not been chosen (speakers.ts) is listed, never guessed.
+const voiceless = wanted.filter((j) => !j.voiceId);
+const toGenerate = wanted.filter((j) => j.voiceId);
+if (voiceless.length) console.log(`${voiceless.length} lines wait for a voice to be chosen (elevenLabsVoiceId in src/campaign/speakers.ts): ${[...new Set(voiceless.map((j) => j.who))].join(", ")} (${voiceless.reduce((n, j) => n + j.text.length, 0)} characters)`);
 const chars = toGenerate.reduce((n, j) => n + j.text.length, 0);
 console.log(`${jobs.length} lines; ${toGenerate.length} to generate (${chars} characters)`);
 if (flag("--dry-run")) { for (const j of toGenerate) console.log(`  ${j.id}  ${j.who}  ${j.text.length} chars`); process.exit(0); }
@@ -134,32 +173,55 @@ if (flag("--dry-run")) { for (const j of toGenerate) console.log(`  ${j.id}  ${j
 if (toGenerate.length) {
   if (!process.env.ELEVENLABS_API_KEY) { console.error("ELEVENLABS_API_KEY is not set (put it in the environment, never in code)."); process.exit(1); }
   const client = new ElevenLabsClient();
-  for (const j of toGenerate) {
-    if (!j.voiceId) throw new Error(`${j.who} has no elevenLabsVoiceId in the campaign definition`);
-    const audio = await collect(await client.textToSpeech.convert(j.voiceId, {
-      text: j.text, modelId: MODEL, outputFormat: OUTPUT, languageCode: "en", voiceSettings: j.settings, seed: seedOf(j.id),
-    }));
-    if (audio.length < 2000 || !(audio[0] === 0xff || audio.subarray(0, 3).toString() === "ID3")) throw new Error(`${j.id}: the service did not return an MP3 (${audio.length} bytes)`);
-    mkdirSync(path.dirname(j.take), { recursive: true });
-    writeFileSync(j.take, audio);
-    console.log(`  take  ${j.id}  ${j.who}  ${audio.length} B`);
-  }
+  // Three at a time. Each take is written down as it arrives, so a stop half-way never leads to paying for a line twice.
+  const queue = [...toGenerate];
+  const errors: string[] = [];
+  await Promise.all([0, 1, 2].map(async () => {
+    for (let j = queue.shift(); j; j = queue.shift()) {
+      try {
+        const seed = nextSeed(j);
+        const audio = await collect(await client.textToSpeech.convert(j.voiceId!, {
+          text: j.text, modelId: MODEL, outputFormat: OUTPUT, languageCode: "en", voiceSettings: j.settings, seed,
+        }));
+        if (audio.length < 2000 || !(audio[0] === 0xff || audio.subarray(0, 3).toString() === "ID3")) throw new Error(`the service did not return an MP3 (${audio.length} bytes)`);
+        mkdirSync(path.dirname(j.take), { recursive: true });
+        writeFileSync(j.take, audio);
+        record(j, seed);
+        console.log(`  take  ${j.id}  ${j.who}  ${audio.length} B`);
+      } catch (e) {
+        errors.push(`${j.id}: ${String(e).slice(0, 300)}`);
+        if (errors.length >= 3) queue.length = 0; // something is wrong with the account or the service: stop asking
+      }
+    }
+  }));
+  if (errors.length) { console.error(`not generated:\n  ${errors.join("\n  ")}`); process.exitCode = 1; }
+}
+
+/** The line's own seed; another one when the same text is asked for again, or the service would return the take that was just turned down. */
+function nextSeed(j: Job): number {
+  const last = recordedTake(j);
+  return last?.seed !== undefined && last.text === j.text ? last.seed + 1 : seedOf(j.id);
+}
+
+/** What a take was made with, next to it (for whoever regenerates a line later). */
+function record(j: Job, seed: number): void {
+  const file = path.join(j.dir, "takes.json");
+  const prev = existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as Record<string, unknown>) : {};
+  prev[j.id] = { speaker: j.who, voiceId: j.voiceId, model: MODEL, settings: j.settings, seed, text: j.text };
+  writeFileSync(file, JSON.stringify(Object.fromEntries(Object.entries(prev).sort(([x], [y]) => x.localeCompare(y))), null, 2) + "\n");
 }
 
 let built = 0;
 for (const j of jobs) {
   if (!existsSync(j.take)) continue;
-  if (only && !only.has(j.id) && existsSync(j.out)) continue;
+  if (changed(j)) { console.log(`  skip  ${j.id}  recorded from an older text`); continue; }
+  // A plain run builds what is missing or new; --build makes every file again.
+  if (existsSync(j.out) && (only ? !only.has(j.id) : !flag("--build") && !toGenerate.includes(j))) continue;
   mkdirSync(path.dirname(j.out), { recursive: true });
-  const r = build(j.take, j.out, j.chain);
+  const take = cleaned(j);
+  const r = build(take, j.out, j.chain, j.tempo);
+  if (take !== j.take) rmSync(take);
   built++;
   console.log(`  built ${j.id.padEnd(22)} ${r.duration.toFixed(1)} s  I ${r.I.toFixed(1)} LUFS  TP ${r.TP.toFixed(1)} dBTP  ${r.bytes} B`);
-}
-// A record of what the takes were made with, next to them (for whoever regenerates a line later).
-for (const dir of new Set(toGenerate.map((j) => j.dir))) {
-  const file = path.join(dir, "takes.json");
-  const prev = existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as Record<string, unknown>) : {};
-  for (const j of toGenerate.filter((x) => x.dir === dir)) prev[j.id] = { speaker: j.who, voiceId: j.voiceId, model: MODEL, settings: j.settings, seed: seedOf(j.id), text: j.text };
-  writeFileSync(file, JSON.stringify(Object.fromEntries(Object.entries(prev).sort(([a], [b]) => a.localeCompare(b))), null, 2) + "\n");
 }
 console.log(`built ${built} game files. Now run: npm run campaign:voice`);

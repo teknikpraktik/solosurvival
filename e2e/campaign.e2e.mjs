@@ -1,8 +1,8 @@
-// Campaign THE FALL in a phone-sized browser against a running server (npm run build && npx next start -p 3100):
+// REGENESIS, chapter 1 THE FALL, in a phone-sized browser against a running server (npm run build && npx next start -p 3100):
 //   BASE_URL=http://localhost:3100 node e2e/campaign.e2e.mjs
 // The main menu, the campaign list, mission cards and locks, difficulty, intro and briefing, a won mission (unlocks the next), a failed
 // mission (retry, nothing lost), and Free Play still reachable. GPS is MOCKED and the game clock is moved forward through the debug
-// handle (window.__outbreak): this checks the flow and the layout, it is not a field test.
+// handle (window.__outbreak): this checks the flow and the layout, it is not a field test. Chapters 2 and 3: e2e/regenesis.e2e.mjs.
 import { chromium } from "playwright-core";
 import { mkdirSync } from "node:fs";
 
@@ -31,7 +31,8 @@ page.on("response", (r) => { const m = /\/campaign\/the-fall\/(?:voice|narration
 page.on("pageerror", (e) => errors.push(String(e)));
 page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
 
-const gps = async (n = 3) => { for (let i = 0; i < n; i++) { await ctx.setGeolocation(START); await page.waitForTimeout(350); } };
+let here = START;
+const gps = async (n = 3) => { for (let i = 0; i < n; i++) { await ctx.setGeolocation(here); await page.waitForTimeout(350); } };
 const shot = (name) => page.screenshot({ path: `${OUT}/${name}.png` });
 const progress = () => page.evaluate(() => JSON.parse(localStorage.getItem("outbreak.story.regenesis") ?? "null"));
 /** One mission's saved progress. */
@@ -101,7 +102,7 @@ try {
   await page.waitForURL("**/campaigns/regenesis");
   await page.locator(".chaptercard").first().waitFor();
   const chapters = await page.locator(".chaptercard").evaluateAll((cs) => cs.map((c) => ({ title: c.querySelector(".campcard-title").textContent, locked: c.dataset.locked === "true", link: c.tagName === "A" })));
-  check("REGENESIS: five chapters in order, THE FALL playable, the other four shown locked", chapters.map((c) => c.title).join("|") === "THE FALL|GROUND ZERO|THE HUNT|NO MAN'S LAND|THE LAST HOPE" && chapters[0].link && !chapters[0].locked && chapters.slice(1).every((c) => c.locked && !c.link), JSON.stringify(chapters));
+  check("REGENESIS: three chapters in order, THE FALL playable, the other two shown locked", chapters.map((c) => c.title).join("|") === "THE FALL|GROUND ZERO|THE LAST HOPE" && chapters[0].link && !chapters[0].locked && chapters.slice(1).every((c) => c.locked && !c.link), JSON.stringify(chapters));
   check("REGENESIS fits the phone", await fits());
   await shot("c02b-regenesis");
   await page.locator(".chaptercard").first().click();
@@ -143,20 +144,34 @@ try {
   check("starting the first mission begins the campaign", (await progress())?.started === true && mp(await progress(), "01")?.attempts === 1);
   await shot("c06-mission-start");
   const v1 = await page.evaluate(() => { const v = window.__outbreak.getView(); return { camp: v.match.campaign?.title, mode: v.match.mode, diff: v.match.difficulty, win: v.match.winOnTimeout, radio: v.radio?.text ?? null, limit: v.match.limitS, zombies: v.match.zombieCount }; });
-  check("mission 01 runs as a campaign survival match on the chosen difficulty", v1.camp === "FIRST CONTACT" && v1.mode === "survival" && v1.diff === "easy" && v1.win === true && v1.limit === 900, JSON.stringify(v1));
+  check("mission 01 runs as a campaign survival match on the chosen difficulty", v1.camp === "FIRST CONTACT" && v1.mode === "survival" && v1.diff === "easy" && !v1.win && v1.limit === 18 * 60, JSON.stringify(v1));
   check("mission 01 opens with a radio line on screen", !!v1.radio && (await page.locator(".radiocard").count()) === 1, v1.radio ?? "");
   check("mission 01's opening line is fetched as its own recorded voice file", [200, 206].includes(voices.get("tf-m01-start")), `status ${voices.get("tf-m01-start")}`);
   check("mission 01 starts with a low threat", v1.zombies <= 2, `${v1.zombies} infected`);
   await page.waitForTimeout(3600);
   await shot("c07-mission-hud");
-  await jumpToEnd(1.5);
+  // The door opens after 11 minutes: a marker on the map, and the player goes there and knocks.
+  await page.evaluate(() => { const s = window.__outbreak.live; s.rules.maxZombies = s.state.zombies.length; for (const z of s.state.zombies) z.speedMps = 0; s.state.elapsedSeconds = 11 * 60 - 1; });
+  for (let i = 0; i < 30 && !(await page.evaluate(() => window.__outbreak.getView().match.extraction)); i++) await gps(1);
+  const door = await page.evaluate(() => window.__outbreak.getView().match.extraction);
+  check("mission 01: the cellar door opens on the map", !!door && (await page.locator("body").innerText()).includes("DOOR"));
+  await shot("c08a-door");
+  here = { latitude: door.lat, longitude: door.lon, accuracy: 6 };
+  for (let i = 0; i < 60 && !(await page.locator(".finale").count()); i++) await gps(1);
+  check("the win opens the closing scene, before any result", (await page.locator(".finale").count()) === 1 && (await page.getByRole("dialog", { name: "MISSION COMPLETE" }).count()) === 0);
+  check("the win is saved before the scene has been seen", mp(await progress(), "01").completed === true);
+  await page.getByText("Who is it?").waitFor({ timeout: 15000 });
+  await page.waitForTimeout(500);
+  await shot("c08b-finale");
+  check("the scene fits the phone", await fits());
+  await page.getByRole("button", { name: "SKIP" }).click();
   await waitDialog("MISSION COMPLETE");
+  here = START;
   await page.waitForTimeout(500);
   await shot("c08-mission-complete");
   const p1 = await progress();
   check("winning mission 01 is saved on EASY and unlocks mission 02", mp(p1, "01").completed === true && mp(p1, "01").bestDifficulty === "easy" && mp(p1, "02").completed === false);
-  check("result in story order: the radio's last line, then what happens after it", (await page.locator(".radiolog + .outcome").count()) === 1
-    && (await page.locator(".outcome").innerText()).includes("The door is barred behind you") && (await page.locator(".radiolog").innerText()).includes("opening the cellar door"));
+  check("the result tells what happens after the scene", (await page.locator(".outcome").innerText()).includes("The door is barred behind you"));
   await page.locator('.modal .narrate[data-state="playing"]').waitFor({ timeout: 15000 }).catch(() => undefined);
   check("the narrator reads what the win achieved", (await page.locator('.narrate[data-state="playing"]').count()) === 1 && [200, 206].includes(voices.get("tf-m01-debrief")), `status ${voices.get("tf-m01-debrief")}`);
   // Looking at the match and coming back: the result is there, but it is not read a second time.
@@ -296,17 +311,17 @@ try {
     localStorage.setItem("outbreak.story.regenesis", JSON.stringify({ v: 2, storyId: "regenesis", difficulty: "hard", started: true, completedAt: 1, chapters: { "the-fall": { missions, completedAt: 1 } }, awards: { easy: award, normal: award } }));
   });
   await page.goto(BASE + "/campaigns");
-  await page.locator(".campcard .cine-k", { hasText: "1 / 5" }).waitFor({ timeout: 15000 });
+  await page.locator(".campcard .cine-k", { hasText: "1 / 3" }).waitFor({ timeout: 15000 });
   const story = await page.locator(".campcard").innerText();
-  check("one finished chapter of five: REGENESIS is in progress, not completed", story.includes("IN PROGRESS") && story.includes("1 / 5 CHAPTERS COMPLETED"), story.replace(/\s+/g, " "));
+  check("one finished chapter of three: REGENESIS is in progress, not completed", story.includes("IN PROGRESS") && story.includes("1 / 3 CHAPTERS COMPLETED"), story.replace(/\s+/g, " "));
   await shot("c13c-one-chapter-done");
   await page.goto(BASE + "/campaigns/regenesis");
   await page.locator('.chaptercard[data-complete]').waitFor({ timeout: 15000 });
-  check("the story page: 1 / 5 chapters, THE FALL completed", (await page.locator(".camphero .campbar-n").innerText()) === "1 / 5 CHAPTERS COMPLETED" && (await page.locator(".chaptercard").first().locator(".campchip").innerText()) === "COMPLETED");
+  check("the story page: 1 / 3 chapters, THE FALL completed", (await page.locator(".camphero .campbar-n").innerText()) === "1 / 3 CHAPTERS COMPLETED" && (await page.locator(".chaptercard").first().locator(".campchip").innerText()) === "COMPLETED");
   await page.goto(BASE + "/campaigns/the-fall");
   await page.locator(".campaward").waitFor({ timeout: 15000 });
   check("the highest award is shown: VETERAN, with LEGEND as the next goal", (await page.locator(".campaward-name").innerText()) === "VETERAN" && (await page.locator(".campaward-sub").innerText()).includes("LEGEND"));
-  check("a finished story has no CONTINUE, and every mission can be replayed", (await page.locator(".campcontinue").count()) === 0 && (await statuses()).every((x) => x === "completed"));
+  check("a finished chapter: CONTINUE leads to the next one, and every mission can be replayed", (await page.locator(".campcontinue").innerText()).includes("BACK INSIDE") && (await statuses()).every((x) => x === "completed"));
   check("overview with award fits the phone", await fits());
   const chip = await page.locator(".missioncard .campchip").evaluateAll((els) => els.map((e) => ({ t: e.textContent, c: getComputedStyle(e).color, b: getComputedStyle(e).backgroundColor })));
   check("EASY, NORMAL and HARD each have their own colour on the mission cards", /HARD/.test(chip[0].t) && /EASY/.test(chip[3].t) && /NORMAL/.test(chip[4].t) && new Set([0, 3, 4].map((i) => chip[i].c)).size === 3 && new Set([0, 3, 4].map((i) => chip[i].b)).size === 3, JSON.stringify(chip.slice(2)));

@@ -1,4 +1,18 @@
 {
+  "tf-m01-afraid": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 661618242,
+    "text": "They're afraid to open. I don't blame them. Give me time to talk to them, and stay close."
+  },
   "tf-m01-caught": {
     "speaker": "WATCHTOWER",
     "voiceId": "Qbw4VpyUrHEG7NigKzty",
@@ -27,6 +41,34 @@
     "seed": 1064863085,
     "text": "Too close! Break away, now!"
   },
+  "tf-m01-door": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 2400783745,
+    "text": "They'll do it. The cellar door is on your map. Get there and knock."
+  },
+  "tf-m01-doubt": {
+    "speaker": "SURVIVOR",
+    "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.38,
+      "similarityBoost": 0.8,
+      "style": 0.3,
+      "useSpeakerBoost": true,
+      "speed": 0.95
+    },
+    "seed": 1409857449,
+    "text": "There are eleven of us in here. If we're wrong…"
+  },
   "tf-m01-hunt": {
     "speaker": "WATCHTOWER",
     "voiceId": "Qbw4VpyUrHEG7NigKzty",
@@ -41,6 +83,34 @@
     "seed": 2400908646,
     "text": "They have seen you. They will not stop. Keep your distance, and pick a way out before you need it."
   },
+  "tf-m01-inside": {
+    "speaker": "SURVIVOR",
+    "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.38,
+      "similarityBoost": 0.8,
+      "style": 0.3,
+      "useSpeakerBoost": true,
+      "speed": 0.95
+    },
+    "seed": 898076943,
+    "text": "In. Come in, quick. Quick!"
+  },
+  "tf-m01-late-fail": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3967115250,
+    "text": "They've barred the door. They waited as long as they dared. Find cover. We try again."
+  },
   "tf-m01-minute": {
     "speaker": "WATCHTOWER",
     "voiceId": "Qbw4VpyUrHEG7NigKzty",
@@ -54,6 +124,48 @@
     },
     "seed": 1007839015,
     "text": "One more minute. The street is almost clear. Keep moving."
+  },
+  "tf-m01-plead": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 1420834905,
+    "text": "This is Watchtower. That's the one who's been drawing them off your street. They're alone out there. They need you to open the door."
+  },
+  "tf-m01-please": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 1096209661,
+    "text": "You're not wrong. Please."
+  },
+  "tf-m01-seven": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 1423413402,
+    "text": "I need a name for my log. One to six are taken. … You're Runner Seven. Get some rest, Seven."
   },
   "tf-m01-signal": {
     "speaker": "WATCHTOWER",
@@ -111,6 +223,20 @@
     "seed": 3463894090,
     "text": "I have survivors on this channel, hiding in a cellar near you. They will open the door for you when the street is clear."
   },
+  "tf-m01-who": {
+    "speaker": "SURVIVOR",
+    "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.38,
+      "similarityBoost": 0.8,
+      "style": 0.3,
+      "useSpeakerBoost": true,
+      "speed": 0.95
+    },
+    "seed": 95335307,
+    "text": "Who is it? … How do we know you're not one of them?"
+  },
   "tf-m01-win": {
     "speaker": "WATCHTOWER",
     "voiceId": "Qbw4VpyUrHEG7NigKzty",
@@ -124,6 +250,20 @@
     },
     "seed": 95335337,
     "text": "That is it. The street is clear and they are opening the cellar door. Get inside. I am logging you as Runner Seven."
+  },
+  "tf-m02-came-back": {
+    "speaker": "SURVIVOR",
+    "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.38,
+      "similarityBoost": 0.8,
+      "style": 0.3,
+      "useSpeakerBoost": true,
+      "speed": 0.95
+    },
+    "seed": 3634674348,
+    "text": "You came back."
   },
   "tf-m02-caught": {
     "speaker": "WATCHTOWER",
@@ -166,6 +306,20 @@
     },
     "seed": 2299027070,
     "text": "Medicine collected. Good. Two to go."
+  },
+  "tf-m02-first-two": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 172228221,
+    "text": "Medicine collected. Good. One to go."
   },
   "tf-m02-late": {
     "speaker": "WATCHTOWER",
@@ -237,6 +391,20 @@
     "seed": 2311344176,
     "text": "Runner Seven, this is Watchtower. The sites are on your map. Look where the infected are before you choose the first one."
   },
+  "tf-m02-thanks": {
+    "speaker": "SURVIVOR",
+    "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.38,
+      "similarityBoost": 0.8,
+      "style": 0.3,
+      "useSpeakerBoost": true,
+      "speed": 0.95
+    },
+    "seed": 2949735611,
+    "text": "Thank you, Seven. You have no idea what this means."
+  },
   "tf-m02-win": {
     "speaker": "WATCHTOWER",
     "voiceId": "Qbw4VpyUrHEG7NigKzty",
@@ -250,6 +418,20 @@
     },
     "seed": 96258858,
     "text": "That is all three. They will make it through the night. … Stand by, Runner. The evacuation routes are closing."
+  },
+  "tf-m02-win-two": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3948709161,
+    "text": "That is everything. They will make it through the night. … Stand by, Runner. The evacuation routes are closing."
   },
   "tf-m03-caught": {
     "speaker": "WATCHTOWER",
@@ -293,6 +475,20 @@
     "seed": 2458147652,
     "text": "Halfway. Do not be predictable."
   },
+  "tf-m03-in": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 1240545398,
+    "text": "You're in. Gate's sealed. … Seven, the group should have called by now. Eleven people, a working radio, and nothing."
+  },
   "tf-m03-intercept": {
     "speaker": "WATCHTOWER",
     "voiceId": "Qbw4VpyUrHEG7NigKzty",
@@ -335,6 +531,34 @@
     "seed": 2458329913,
     "text": "Two hundred metres. They are opening the gate for you."
   },
+  "tf-m03-plan": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 2458396218,
+    "text": "The group's through. They're on the road to NEXAGEN. It's on the official plan, it's been cleared, it's… They'll be fine. You look after yourself."
+  },
+  "tf-m03-relays": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 337865427,
+    "text": "It may only be range. There's an old relay network near you. If we can wake it up, I can reach them."
+  },
   "tf-m03-start": {
     "speaker": "WATCHTOWER",
     "voiceId": "Qbw4VpyUrHEG7NigKzty",
@@ -362,6 +586,34 @@
     },
     "seed": 97182379,
     "text": "You are in. Gate is sealed. … Runner, I have lost the evacuation force. Nothing on any channel. There is an old relay network near you. It may be the last way to reach them."
+  },
+  "tf-m04-call-one": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 2750110247,
+    "text": "NEXAGEN, this is Watchtower. Eleven civilians reached you this afternoon. Confirm, please. … No. Nothing yet."
+  },
+  "tf-m04-call-two": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 2750115341,
+    "text": "Anyone from the cellar. If you can hear me, just press the button. You don't have to talk. … All right."
   },
   "tf-m04-caught": {
     "speaker": "WATCHTOWER",
@@ -391,6 +643,20 @@
     "seed": 232434288,
     "text": "Get out of there, Runner! The signal can wait!"
   },
+  "tf-m04-cordon": {
+    "speaker": "RAVEN TWO",
+    "voiceId": "SAxJUlDKRc79XAyeWyMu",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 1660655021,
+    "text": "Nobody's answering at NEXAGEN. And we can't take anyone out. The whole region's sealed. We fly inside the line. Nothing crosses it."
+  },
   "tf-m04-drawn": {
     "speaker": "WATCHTOWER",
     "voiceId": "Qbw4VpyUrHEG7NigKzty",
@@ -404,6 +670,20 @@
     },
     "seed": 72439290,
     "text": "The transmissions are pulling them in. More infected heading your way."
+  },
+  "tf-m04-eleven": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 1714772465,
+    "text": "Raven Two, I have eleven more at NEXAGEN. Can you take them out?"
   },
   "tf-m04-first": {
     "speaker": "WATCHTOWER",
@@ -475,6 +755,20 @@
     "seed": 86351538,
     "text": "Three relay sites on your map, in order. At each one, stay inside the zone while I push the signal out. If it gets too close, leave. The signal will wait for you."
   },
+  "tf-m04-start-two": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 2610975921,
+    "text": "Two relay sites on your map, in order. At each one, stay inside the zone while I push the signal out. If it gets too close, leave. The signal will wait for you."
+  },
   "tf-m04-tx-paused": {
     "speaker": "WATCHTOWER",
     "voiceId": "Qbw4VpyUrHEG7NigKzty",
@@ -517,6 +811,20 @@
     "seed": 3750760329,
     "text": "Transmitting. Stay inside the zone. You can keep moving."
   },
+  "tf-m04-understood": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3485838427,
+    "text": "Understood. … Get ready, Seven. One of you at least."
+  },
   "tf-m04-win": {
     "speaker": "WATCHTOWER",
     "voiceId": "Qbw4VpyUrHEG7NigKzty",
@@ -558,6 +866,34 @@
     },
     "seed": 2424979825,
     "text": "Runner, break away! Not now, not this close!"
+  },
+  "tf-m05-distress": {
+    "speaker": "SURVIVOR",
+    "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 3016340296,
+    "text": "Watchtower… we're inside NEXAGEN…"
+  },
+  "tf-m05-heard": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 668282311,
+    "text": "Received at oh-six fourteen. … Seven. That was the cellar."
   },
   "tf-m05-inbound": {
     "speaker": "RAVEN TWO",
@@ -657,6 +993,20 @@
     "seed": 677656477,
     "text": "Watchtower, Raven Two. Crossing the river. Ten minutes. We see fires across the whole district."
   },
+  "tf-m05-safe": {
+    "speaker": "SURVIVOR",
+    "voiceId": "8DSrxjsUJ5rkR4qWb9ku",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 2515733468,
+    "text": "You said it was safe."
+  },
   "tf-m05-start": {
     "speaker": "WATCHTOWER",
     "voiceId": "Qbw4VpyUrHEG7NigKzty",
@@ -698,5 +1048,19 @@
     },
     "seed": 99029421,
     "text": "We have Runner Seven. Lifting off. Watchtower, you got one out."
+  },
+  "tf-m05-zone": {
+    "speaker": "WATCHTOWER",
+    "voiceId": "Qbw4VpyUrHEG7NigKzty",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.55,
+      "similarityBoost": 0.8,
+      "style": 0.12,
+      "useSpeakerBoost": true,
+      "speed": 1
+    },
+    "seed": 2515955707,
+    "text": "Copy, Raven Two. … Good. That's good. There's a safety zone at the far end of the line, Seven. Walls. A roof. Try to sleep."
   }
 }

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { MissionStory } from "@/campaign/story";
 import { THE_FALL } from "@/campaign/the-fall";
 import type { GameEvent } from "@/engine/core/types";
-import { radioShowMs } from "@/play/session";
+import { radioShowMs } from "@/campaign/dialogue";
 
 const c = THE_FALL;
 const mission = (id: string) => c.missions.find((m) => m.id === id)!;
@@ -10,18 +10,20 @@ const ids = (xs: { id: string }[]) => xs.map((x) => x.id);
 const tick = (elapsedS: number, durationS: number, goalM: number | null = null, goalFromStartM: number | null = null, finished = false) => ({ elapsedS, durationS, goalM, goalFromStartM, finished });
 
 describe("mission story: which radio line is said when", () => {
-  it("mission 01: opening, timed lines once each at their moment, the last-minute call, the win", () => {
-    const s = new MissionStory(c, mission("01"), 900);
+  it("mission 01: opening, timed lines once each at their moment, the last-minute call, the door", () => {
+    const s = new MissionStory(c, mission("01"), 1000);
     expect(ids(s.start())).toEqual(["tf-m01-start"]);
     expect(s.start()).toEqual([]);
-    expect(s.onTick(tick(10, 900))).toEqual([]);
-    expect(ids(s.onTick(tick(50, 900)))).toEqual(["tf-m01-signal"]);
-    expect(s.onTick(tick(51, 900))).toEqual([]);
-    expect(ids(s.onTick(tick(225, 900)))).toEqual(["tf-m01-survivors"]);
-    expect(ids(s.onTick(tick(450, 900)))).toEqual(["tf-m01-spread"]);
-    expect(ids(s.onTick(tick(840, 900)))).toEqual(["tf-m01-minute"]);
-    const end = s.onEvents([{ type: "finished", result: "survived" }], 900, 0);
-    expect(end).toMatchObject([{ id: "tf-m01-win", final: true, speaker: "WATCHTOWER", campaignId: "the-fall", fallbackVoice: undefined }]);
+    expect(s.onTick(tick(10, 1000))).toEqual([]);
+    expect(ids(s.onTick(tick(50, 1000)))).toEqual(["tf-m01-signal"]);
+    expect(s.onTick(tick(51, 1000))).toEqual([]);
+    expect(ids(s.onTick(tick(250, 1000)))).toEqual(["tf-m01-survivors"]);
+    expect(ids(s.onTick(tick(380, 1000)))).toEqual(["tf-m01-afraid"]);
+    expect(ids(s.onTick(tick(500, 1000)))).toEqual(["tf-m01-spread"]);
+    expect(ids(s.onTick(tick(600, 1000)))).toEqual(["tf-m01-minute"]);
+    expect(ids(s.onEvents([{ type: "extraction_opened", nodeId: "n1" }], 660, 0))).toEqual(["tf-m01-door"]);
+    // The win is told by the closing scene, not by a line over the map.
+    expect(s.onEvents([{ type: "finished", result: "survived" }], 900, 0)).toEqual([]);
   });
 
   it("the hunt and the contact line are said the first time only", () => {
@@ -34,25 +36,26 @@ describe("mission story: which radio line is said when", () => {
     expect(ids(s.onEvents([{ type: "finished", result: "infected" }], 210, 0))).toEqual(["tf-m01-caught"]);
   });
 
-  it("mission 02: first, middle and last goal; the last one is the ending", () => {
-    const s = new MissionStory(c, mission("02"), 1800);
+  it("mission 02: the first and the middle goal; the last one is told by the closing scene", () => {
+    const s = new MissionStory(c, mission("02"), 1800, undefined, 3);
     expect(s.onEvents([{ type: "objective_reached", targetId: "C2", index: 0 }], 300, 3)).toMatchObject([{ id: "tf-m02-first", final: false, fallbackVoice: undefined }]); // no "Checkpoint secured" stand-in: a supply is not a checkpoint
     expect(ids(s.onEvents([{ type: "objective_reached", targetId: "C1", index: 1 }], 600, 3))).toEqual(["tf-m02-middle"]);
     const end = s.onEvents([{ type: "objective_reached", targetId: "C3", index: 2 }, { type: "finished", result: "survived" }], 900, 3);
-    expect(end).toMatchObject([{ id: "tf-m02-win", final: true }]);
+    expect(end).toEqual([]);
   });
 
-  it("with two goals (a small network) the story still has a first and a last", () => {
-    const s = new MissionStory(c, mission("02"), 1800);
-    expect(ids(s.onEvents([{ type: "objective_reached", targetId: "C1", index: 0 }], 300, 2))).toEqual(["tf-m02-first"]);
-    expect(ids(s.onEvents([{ type: "objective_reached", targetId: "C2", index: 1 }, { type: "finished", result: "survived" }], 600, 2))).toEqual(["tf-m02-win"]);
+  it("with two goals (a small network) the lines that count them have their own words", () => {
+    const s = new MissionStory(c, mission("02"), 1800, undefined, 2);
+    expect(ids(s.onEvents([{ type: "objective_reached", targetId: "C1", index: 0 }], 300, 2))).toEqual(["tf-m02-first-two"]);
+    expect(ids(s.onEvents([{ type: "objective_reached", targetId: "C2", index: 1 }, { type: "finished", result: "survived" }], 600, 2))).toEqual([]);
   });
 
   it("mission 03: the interception warning once, halfway and 200 m from the distance to the goal", () => {
     const s = new MissionStory(c, mission("03"), 1500);
     expect(ids(s.onEvents([{ type: "zombie_intercept", zombieId: "z3" }], 100, 1))).toEqual(["tf-m03-intercept"]);
     expect(s.onEvents([{ type: "zombie_intercept", zombieId: "z4" }], 130, 1)).toEqual([]);
-    expect(s.onTick(tick(200, 1500, 800, 1000))).toEqual([]);
+    expect(s.onTick(tick(60, 1500, 950, 1000))).toEqual([]);
+    expect(s.onTick(tick(200, 1500, 800, 1000))).toMatchObject([{ id: "tf-m03-plan", priority: "story" }]);
     expect(ids(s.onTick(tick(400, 1500, 500, 1000)))).toEqual(["tf-m03-half"]);
     expect(ids(s.onTick(tick(700, 1500, 190, 1000)))).toEqual(["tf-m03-near"]);
     expect(s.onTick(tick(701, 1500, 150, 1000))).toEqual([]);
@@ -70,9 +73,9 @@ describe("mission story: which radio line is said when", () => {
     expect(hold("paused", 130)).toEqual(["tf-m04-tx-paused"]);
     // The next relay's transmission is announced again.
     expect(hold("started", 400)).toEqual(["tf-m04-tx-start"]);
-    // The last relay: Watchtower, then the helicopter answers; both belong to the ending, in that order.
+    // The last relay is told by the closing scene.
     const end = s.onEvents([{ type: "objective_reached", targetId: "C3", index: 2 }, { type: "finished", result: "survived" }], 900, 3);
-    expect(end.map((m) => [m.id, m.speaker, m.final])).toEqual([["tf-m04-win", "WATCHTOWER", true], ["tf-m04-raven", "RAVEN TWO", true]]);
+    expect(end).toEqual([]);
   });
 
   it("mission 05: helicopter inbound and landed, each once", () => {

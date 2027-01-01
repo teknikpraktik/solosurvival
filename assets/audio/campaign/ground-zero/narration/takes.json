@@ -1,0 +1,142 @@
+{
+  "gz-m06-briefing": {
+    "speaker": "NARRATOR",
+    "voiceId": "Vep3bcB7LhKa3wfjMiI6",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarityBoost": 0.8,
+      "style": 0.22,
+      "useSpeakerBoost": true,
+      "speed": 0.94
+    },
+    "seed": 3081698869,
+    "text": "Mission six. Back Inside. Two days in the safety zone. There are more calls for help than there are crews. Watchtower has tried NEXAGEN every hour since you heard them. No one answers. The Waystation fell the night you left it. But its recorder kept every call on the emergency channel, by itself, for as long as it had power. If the eleven called for help, it may have heard them. Your objective. Go back to the Waystation and find the recorder. The infected do not know you are there: keep your distance, and keep it that way."
+  },
+  "gz-m06-debrief": {
+    "speaker": "NARRATOR",
+    "voiceId": "Vep3bcB7LhKa3wfjMiI6",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarityBoost": 0.8,
+      "style": 0.22,
+      "useSpeakerBoost": true,
+      "speed": 0.94
+    },
+    "seed": 1911805420,
+    "text": "One recording, two days old. The eleven reached NEXAGEN, and it was not empty. Earlier on the same tape someone reads aloud from a patient's wristband. One word. REGENESIS."
+  },
+  "gz-m07-briefing": {
+    "speaker": "NARRATOR",
+    "voiceId": "Vep3bcB7LhKa3wfjMiI6",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarityBoost": 0.8,
+      "style": 0.22,
+      "useSpeakerBoost": true,
+      "speed": 0.94
+    },
+    "seed": 2885185364,
+    "text": "Mission seven. The Research Logs. On the recording, a voice reads a word from a patient's wristband. REGENESIS. Watchtower has never heard it. It is not in the evacuation plan, or in anything else she was given. NEXAGEN had three offices in this district. They were left in a hurry. Your objective. Search NEXAGEN's three offices, in any order. The infected stay close to them: watch how they move, and go in when there is a gap."
+  },
+  "gz-m07-debrief": {
+    "speaker": "NARRATOR",
+    "voiceId": "Vep3bcB7LhKa3wfjMiI6",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarityBoost": 0.8,
+      "style": 0.22,
+      "useSpeakerBoost": true,
+      "speed": 0.94
+    },
+    "seed": 104350957,
+    "text": "They stopped it. Then someone signed a paper, and it went on. The last page of the file is a receipt for a storage unit: every measurement NEXAGEN made in the week before the outbreak."
+  },
+  "gz-m08-briefing": {
+    "speaker": "NARRATOR",
+    "voiceId": "Vep3bcB7LhKa3wfjMiI6",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarityBoost": 0.8,
+      "style": 0.22,
+      "useSpeakerBoost": true,
+      "speed": 0.94
+    },
+    "seed": 2688671859,
+    "text": "Mission eight. The Pursuit. NEXAGEN's measurements from the last week before the outbreak are on a single storage unit, left behind in a transport box. There is one machine in the district that can still read it: in the Bunker, an old shelter with its own power. A large group of infected has been moving through the area since dawn. Your objective. Collect the storage unit, then carry it to the Bunker. The horde will follow: keep moving, and keep them behind you."
+  },
+  "gz-m08-debrief": {
+    "speaker": "NARRATOR",
+    "voiceId": "Vep3bcB7LhKa3wfjMiI6",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarityBoost": 0.8,
+      "style": 0.22,
+      "useSpeakerBoost": true,
+      "speed": 0.94
+    },
+    "seed": 2591863790,
+    "text": "NEXAGEN knew for two days, and kept it inside the building. The Bunker reads on through the unit, file by file. Watchtower has gone quiet. Then the lights begin to dim."
+  },
+  "gz-m09-briefing": {
+    "speaker": "NARRATOR",
+    "voiceId": "Vep3bcB7LhKa3wfjMiI6",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarityBoost": 0.8,
+      "style": 0.22,
+      "useSpeakerBoost": true,
+      "speed": 0.94
+    },
+    "seed": 2492158354,
+    "text": "Mission nine. The Blockade. The Bunker is running out of power, and the infected have closed every road away from it. Three emergency generators stand in the ground around the shelter. With all of them running the doors will hold. The old systems will wake up too. Everything that was ever said on this channel is stored down there. Your objective. Start the three emergency generators, one after the other. Stay near each one while it starts. The noise will draw the infected, so leave as soon as it runs."
+  },
+  "gz-m09-debrief": {
+    "speaker": "NARRATOR",
+    "voiceId": "Vep3bcB7LhKa3wfjMiI6",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarityBoost": 0.8,
+      "style": 0.22,
+      "useSpeakerBoost": true,
+      "speed": 0.94
+    },
+    "seed": 784409327,
+    "text": "The lights stay on. The channel is open, and nobody is speaking on it. The eleven went to NEXAGEN because they were told to. You are the only one left who can go and see what happened to them."
+  },
+  "gz-m10-briefing": {
+    "speaker": "NARRATOR",
+    "voiceId": "Vep3bcB7LhKa3wfjMiI6",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarityBoost": 0.8,
+      "style": 0.22,
+      "useSpeakerBoost": true,
+      "speed": 0.94
+    },
+    "seed": 2463828540,
+    "text": "Mission ten. Patient Zero. Neither of you has said anything about the recording. NEXAGEN's gates stand open. There is no one in the yard, and the emergency lighting is still on. Eleven people walked in here on the second day, because a voice they trusted told them it was safe. Your objective. Search NEXAGEN for any trace of the group. The infected do not know you are there. If that changes, get out."
+  },
+  "gz-m10-debrief": {
+    "speaker": "NARRATOR",
+    "voiceId": "Vep3bcB7LhKa3wfjMiI6",
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarityBoost": 0.8,
+      "style": 0.22,
+      "useSpeakerBoost": true,
+      "speed": 0.94
+    },
+    "seed": 3970084101,
+    "text": "Eleven people went into NEXAGEN. Five of them are still there. Six walked out through the loading dock, with the woman who signed the paper. Somewhere in the forest, a signal repeats every ten seconds. Someone is alive to send it."
+  }
+}

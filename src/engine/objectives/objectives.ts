@@ -24,6 +24,28 @@ export interface ObjectiveTarget {
    * way out (TRANSMIT_EXIT_MARGIN_M) so GPS noise at the edge does not flicker between holding and paused.
    */
   keepProgress?: boolean;
+  /** Short label for the game screen ("Archive"). Missing = the mission's own. */
+  label?: string;
+  /** What the screen says while a long hold counts ("SEARCHING"). Missing = the signal transmission's words. */
+  holdLabel?: string;
+  /** Signal tracking: the place is not shown until the signal is at its strongest (SIGNAL_LEVELS_M); the player is given its strength. */
+  track?: boolean;
+}
+
+/** Signal strength 2, 3, 4 and 5 from this distance (m) to the source; farther away it is 1. At 5 the source is found and shown. */
+export const SIGNAL_LEVELS_M = [500, 350, 220, 120] as const;
+/** At strengths 1–4: the radius (m) of the area on the map the source is somewhere inside. It tightens as the signal gets stronger. */
+export const SIGNAL_AREA_M = [420, 320, 220, 140] as const;
+
+export const signalLevel = (distanceM: number): number => 1 + SIGNAL_LEVELS_M.filter((m) => distanceM <= m).length;
+
+/** The area to search at a strength: the source is always inside it, never in the middle (the offset follows from the target's id). */
+export function signalArea(t: Pick<ObjectiveTarget, "id" | "lat" | "lon">, level: number): { center: LatLon; radiusM: number } | null {
+  const radiusM = SIGNAL_AREA_M[level - 1];
+  if (!radiusM) return null;
+  const a = ([...t.id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, Math.round(Math.abs(t.lat * 1e5 + t.lon * 1e5)) % 360) * Math.PI) / 180;
+  const off = radiusM * 0.5;
+  return { center: { lat: t.lat + (off * Math.sin(a)) / 111_320, lon: t.lon + (off * Math.cos(a)) / (111_320 * Math.cos((t.lat * Math.PI) / 180)) }, radiusM };
 }
 
 /** A player holding a `keepProgress` target counts as inside until this far beyond its radius (m). */
@@ -48,6 +70,8 @@ export interface ObjectiveSet {
   anyOrder?: boolean;
   /** The player is inside the active `keepProgress` target's zone and the hold is counting (or waiting for reliable GPS). */
   holding?: boolean;
+  /** Signal tracking: the strongest signal (1–5) heard from the active target. */
+  signal?: number;
 }
 
 /** Minsta antal olika GPS-fixar under bekräftelsen, så att en enstaka (dålig) fix aldrig kan registrera ett mål. */
@@ -66,6 +90,8 @@ export interface ObjectiveUpdate {
   completed: boolean;
   /** A `keepProgress` target only: the hold began, was paused (the player left the zone) or resumed. */
   hold?: "started" | "paused" | "resumed";
+  /** A `track` target only: a new strongest signal. */
+  signal?: number;
 }
 
 /** Seconds needed inside the zone of a target. */
@@ -107,13 +133,18 @@ export function updateObjectives(o: ObjectiveSet, pos: LatLon, quality: GpsQuali
   const shrink = quality === "verify" && fix.accuracyM !== undefined ? Math.max(0, fix.accuracyM - VERIFY_OK_ACCURACY_M) : 0;
   const radius = t.radiusM ?? o.radiusM;
   const d = haversineM(pos, t);
+  let signal: number | undefined;
+  if (t.track) {
+    const level = signalLevel(d);
+    if (level > (o.signal ?? 0)) o.signal = signal = level;
+  }
   if (t.keepProgress) {
     // Signal transmission: inside counts with the same care as any target; once holding, the player stays "inside" a little beyond the edge.
     const inside = o.holding ? d <= radius + TRANSMIT_EXIT_MARGIN_M : d <= radius - shrink;
     if (!inside) {
-      if (!o.holding) return { completed: false };
+      if (!o.holding) return { completed: false, signal };
       o.holding = false;
-      return { completed: false, hold: "paused" };
+      return { completed: false, signal, hold: "paused" };
     }
     let hold: ObjectiveUpdate["hold"];
     if (!o.holding) { o.holding = true; hold = o.holdS > 0 ? "resumed" : "started"; }
@@ -122,28 +153,29 @@ export function updateObjectives(o: ObjectiveSet, pos: LatLon, quality: GpsQuali
       o.holdFixes = (o.holdFixes ?? 0) + 1;
     }
     o.holdS += dtS;
-    if (o.holdS < holdNeedS(t) - 1e-9) return { completed: false, hold };
-    if (fix.fixSeq !== undefined && (o.holdFixes ?? 0) < OBJECTIVE_MIN_FIXES) return { completed: false, hold };
+    if (o.holdS < holdNeedS(t) - 1e-9) return { completed: false, hold, signal };
+    if (fix.fixSeq !== undefined && (o.holdFixes ?? 0) < OBJECTIVE_MIN_FIXES) return { completed: false, hold, signal };
     o.holding = false;
   } else {
     if (d > radius - shrink) {
       o.holdS = 0;
       o.holdFixes = 0;
-      return { completed: false };
+      return { completed: false, signal };
     }
     if (fix.fixSeq !== undefined && fix.fixSeq !== o.lastFixSeq) {
       o.lastFixSeq = fix.fixSeq;
       o.holdFixes = (o.holdFixes ?? 0) + 1;
     }
     o.holdS += dtS;
-    if (o.holdS < holdNeedS(t) - 1e-9) return { completed: false };
-    if (fix.fixSeq !== undefined && (o.holdFixes ?? 0) < OBJECTIVE_MIN_FIXES) return { completed: false };
+    if (o.holdS < holdNeedS(t) - 1e-9) return { completed: false, signal };
+    if (fix.fixSeq !== undefined && (o.holdFixes ?? 0) < OBJECTIVE_MIN_FIXES) return { completed: false, signal };
   }
   o.holdS = 0;
   o.holdFixes = 0;
   o.index++;
+  o.signal = undefined;
   o.reachedAtS.push(nowS);
-  return { reached: t, completed: o.index >= o.targets.length };
+  return { reached: t, signal, completed: o.index >= o.targets.length };
 }
 
 /**

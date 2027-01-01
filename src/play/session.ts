@@ -27,9 +27,11 @@ import { MatchStorage, type HistoryRecord } from "./storage";
 import { findMission, storyOfChapter } from "@/campaign";
 import { prepareMission } from "@/campaign/prepare";
 import { loadProgress, recordResult, recordStart, saveProgress, type MissionResult, type StoryProgress } from "@/campaign/progress";
-import { MissionStory, type RadioMessage } from "@/campaign/story";
-import type { MissionDef } from "@/campaign/types";
-import { holdNeedS } from "@/engine/objectives/objectives";
+import { DialogueQueue, lineMs, type RadioMessage } from "@/campaign/dialogue";
+import { MissionStory } from "@/campaign/story";
+import type { LineSfx, MissionDef, VoiceSource } from "@/campaign/types";
+import { SIGNAL_LEVELS_M, holdNeedS, signalArea } from "@/engine/objectives/objectives";
+
 
 export type Cue = "danger" | "alert" | "goal" | "info" | "end" | "zombie" | "captured" | "jump" | "tension" | "sprint";
 
@@ -68,6 +70,10 @@ const CUE_MSG_MS = 6_000;
 export const HELI_APPROACH_LEAD_S = 60;
 /** How long a helicopter card stays (ms on the session clock). */
 export const HELI_NOTICE_MS = 3_000;
+/** Campaign: an infected this near (m) leaves no time for a story line. */
+export const RADIO_DANGER_M = 50;
+/** Signal tracking: seconds between two beacon tones at strength 1–4. */
+const SIGNAL_PING_S = [10, 8, 6, 4] as const;
 export type HeliNotice = "approaching" | "landed";
 
 /**
@@ -91,24 +97,23 @@ export type SoundEvent =
   | { type: "heli_approach"; stale: boolean; campaign?: boolean }
   | { type: "heli_landed"; stale: boolean; campaign?: boolean }
   /**
+   * `finale`: a scene follows (campaign/types.ts, MissionDef.finale) that has the ending's sounds and lines; the soundscape stays out of it.
    * `campaign`: a mission match. Its radio lines come as `story` events, so the mode's own lines (opening, checkpoint, helicopter, win)
    * are not said; `ending` says how a win sounds (the helicopter, the safe-house door, or nothing but the radio).
    */
-  | { type: "finished"; result: string; mode: MatchParams["mode"]; stale: boolean; campaign?: boolean; ending?: MissionDef["ending"] }
+  | { type: "finished"; result: string; mode: MatchParams["mode"]; stale: boolean; campaign?: boolean; ending?: MissionDef["ending"]; finale?: boolean }
   /** A campaign radio line (see campaign/story.ts). `queue`: it follows the line before it instead of replacing it. */
-  | { type: "story"; id: string; campaignId: string; final: boolean; queue: boolean; fallbackVoice?: string; stale: boolean };
+  | { type: "story"; id: string; campaignId: string; final: boolean; queue: boolean; fallbackVoice?: string; stale: boolean; recording?: string; sfx?: LineSfx }
+  /** The line being said is cut off (danger, or its moment is over): stop it. */
+  | { type: "story_cut" }
+  /** Signal tracking: the beacon is heard (strength 1–5); more often as it gets stronger. */
+  | { type: "signal"; level: number };
 
 /** Where campaign progress is kept (localStorage in the app). */
 export type CampaignStore = Pick<Storage, "getItem" | "setItem">;
 
 /** A radio line on screen. */
-export interface RadioView { id: string; speaker: string; text: string }
-
-/** How long a radio line stays on screen (ms): time to read it at a glance while moving, within limits. */
-export function radioShowMs(text: string): number {
-  const words = text.trim().split(/\s+/).length;
-  return Math.max(4500, Math.min(12_000, 2500 + words * 420));
-}
+export interface RadioView { id: string; speaker: string; text: string; source?: VoiceSource }
 
 /** The campaign side of a match, for the game screen. */
 export interface CampaignMatchView {
@@ -123,7 +128,13 @@ export interface CampaignMatchView {
   objective: string;
   success: string;
   ending: MissionDef["ending"];
-  /** The radio lines of the ending (for the result). */
+  /** Set when the match is won and the mission has a closing scene the player has not seen or skipped yet: it is shown before the result. */
+  finalePending: boolean;
+  /** The result keeps quiet (MissionDef.quiet). */
+  quiet: boolean;
+  /** The mission's way out is a door, not a helicopter. */
+  exitDoor: boolean;
+  /** The radio lines of the ending (for the result), and essential lines the player never got to hear. */
   endLines: RadioView[];
   /**
    * Set when the match is over: what the result did to the story. `campaignCompleted`: the chapter was completed for the first time.
@@ -246,6 +257,10 @@ export interface MatchView {
     anyOrder: boolean;
     /** The active goal: seconds needed in its zone, the zone's radius (m), whether it is a signal transmission and whether it is counting now. */
     needS: number; radiusM: number; transmit: boolean; holding: boolean;
+    /** The active goal's own label and what to say while its time counts (campaign stages); null = the mode's or mission's. */
+    label: string | null; holdLabel: string | null;
+    /** Signal tracking: strength 1–5 and the area to search (null once found). `next` is then the area's centre, never the hidden place itself. */
+    signal: { level: number; area: { center: LatLon; radiusM: number } | null } | null;
   } | null;
   /** Game time (s) at which extraction opens; Infinity when the match has none. */
   extractionOpensAtS: number;
@@ -331,8 +346,13 @@ export class PlaySession {
   private cueMsgs: { text: string; until: number }[] = [];
   /** Campaign mission: its story, the radio lines waiting to be shown and the one showing, the ending's lines and what the result did. */
   private story: MissionStory | null = null;
+  private dialogue = new DialogueQueue();
+  /** An ending line on screen (they are shown one after another when the match is over). */
   private radioQueue: RadioMessage[] = [];
   private radioNow: { msg: RadioMessage; until: number } | null = null;
+  /** The mission's closing scene has been played or skipped (kept while the player looks at SHOW MATCH and comes back). */
+  private finaleDone = false;
+  private nextPingMs = 0;
   private endLines: RadioView[] = [];
   private campaignOutcome: CampaignMatchView["outcome"] = null;
   /** Alla skrivningar till lagringen går i kö, så en pågående sparning aldrig kan skriva efter att matchen avslutats (och lämna en föräldralös post). */
@@ -556,10 +576,12 @@ export class PlaySession {
     this.startAnnounced = !fresh && live.state.elapsedSeconds >= 0.5;
     this.armHeli(live, params);
     const cm = findMission(params.campaign);
-    this.story = cm ? new MissionStory(cm.campaign, cm.mission, live.state.config.durationSeconds, fresh ? undefined : live.state.elapsedSeconds) : null;
-    this.radioQueue = [];
-    this.radioNow = null;
-    this.endLines = [];
+    this.story = cm ? new MissionStory(cm.campaign, cm.mission, live.state.config.durationSeconds, fresh ? undefined : live.state.elapsedSeconds, live.state.objectives?.targets.length ?? 0) : null;
+    this.clearRadio();
+    if (this.story && !fresh && live.state.objectives) {
+      const o = live.state.objectives;
+      this.radio(this.story.afterRestore(o.targets.slice(0, o.index).map((x, i) => ({ id: x.id, atS: o.reachedAtS[i] }))));
+    }
     this.campaignOutcome = null;
     if (cm && fresh) this.updateCampaign((p) => recordStart(p, cm.campaign.id, cm.mission.id));
     this.recorder = fresh || !this.resumeRecap ? RecapRecorder.fresh(live, params, this.startedAt) : this.resumeRecap;
@@ -625,6 +647,8 @@ export class PlaySession {
     if (hidden) {
       void this.releaseWakeLock();
       if (live && !live.finished && !live.state.paused) {
+        // The sound stops with the app: a story line that was being said is said again on return.
+        this.dialogue.cut(t);
         live.enterBackground(t);
         this.log?.add(t, "background");
         void this.persist(); // om webbläsaren avslutar sidan i bakgrunden kan matchen återställas
@@ -708,7 +732,7 @@ export class PlaySession {
     this.updateHeli(live, t);
     if (!live.finished) this.recorder?.tick(live);
     if (this.stage === "playing" && !live.state.paused && t - this.lastCheckMs >= CHECK_MS) { this.lastCheckMs = t; this.checkZombies(live, t); this.checkScare(live, t); this.storyTick(live); }
-    this.advanceRadio(t);
+    this.advanceRadio(t, live);
     if (this.stage === "playing" && t - this.lastSaveMs > SAVE_EVERY_MS) void this.persist();
     // React-vyn uppdateras ungefär 2 gånger per sekund; kartan ritar själv från live-objektet.
     if (events.length || t - this.lastEmitMs >= 500) this.emit();
@@ -756,10 +780,10 @@ export class PlaySession {
         case "spawn_skipped": this.log?.add(t, "spawn_skipped", { n: live.state.zombies.length, atS: Math.round(live.state.elapsedSeconds) }); break;
         // The helicopter has landed and every zombie rushes (EXTRACTION_RUSH_FACTOR): the sprint shriek and "Run!" say so without a look at the screen.
         case "extraction_opened":
-          this.cue("sprint", "Extraction open – run!");
+          this.cue("sprint", this.exitDoor() ? "The door is open – run!" : "Extraction open – run!");
           this.log?.add(t, "extraction_opened");
           // The helicopter has landed: its card wins over (and replaces) the approaching one.
-          if (!this.heliShown.landed && this.params?.mode === "survival") {
+          if (!this.heliShown.landed && this.params?.mode === "survival" && !this.exitDoor()) {
             this.heliShown = { approaching: true, landed: true };
             this.heliNow = { kind: "landed", until: t + HELI_NOTICE_MS };
             this.sound({ type: "heli_landed", stale: this.replaying, ...this.campaignSound() });
@@ -776,13 +800,14 @@ export class PlaySession {
           finished = true;
           this.log?.add(t, "finished", { result: e.result });
           // At once, with the scare or result picture (the spoken/vibrating "end" cue still waits for the result to be saved).
-          if (this.params) this.sound({ type: "finished", result: e.result, mode: this.params.mode, stale: this.replaying, ...this.campaignSound(), ...(this.story ? { ending: findMission(this.params.campaign)?.mission.ending } : {}) });
+          if (this.params) this.sound({ type: "finished", result: e.result, mode: this.params.mode, stale: this.replaying, ...this.campaignSound(), ...(this.story ? { ending: findMission(this.params.campaign)?.mission.ending, ...(this.hasFinale(e.result) ? { finale: true } : {}) } : {}) });
           // Campaign progress is saved at once (not with the match history), so closing the app on the result screen loses nothing.
           this.campaignResult(live, e.result);
           break;
         default: break;
       }
     }
+    if (this.story && finished) this.closeRadio();
     if (this.story) this.radio(this.story.onEvents(events, live.state.elapsedSeconds, live.state.objectives?.targets.length ?? 0));
     if (finished || live.finished) {
       // Match over: a helicopter card that is showing goes at once (not when the result has been saved).
@@ -845,7 +870,10 @@ export class PlaySession {
     if (!o) return "Objective reached";
     const target = o.targets[index];
     const p = objectiveProgress(o);
-    const own = findMission(this.params?.campaign)?.mission.goalReached;
+    const mission = findMission(this.params?.campaign)?.mission;
+    const stage = mission?.layout.kind === "stages" && !mission.layout.anyOrder ? mission.layout.stages.find((s) => s.id === target?.id) : undefined;
+    if (stage) return stage.done;
+    const own = mission?.goalReached;
     if (target?.kind === "checkpoint" && own && p.stage !== "home") return `${own} ${p.primaryReached}/${p.primaryTotal}`;
     if (target?.kind === "checkpoint") return p.stage === "home" ? "All checkpoints found – now head home!" : `Checkpoint ${p.primaryReached}/${p.primaryTotal}`;
     return p.stage === "done" ? "Final objective reached" : "Objective reached";
@@ -859,7 +887,7 @@ export class PlaySession {
   private armHeli(live: LiveGame, params: MatchParams): void {
     const s = live.state;
     const opens = live.rules.extractionOpensAtS;
-    const survival = params.mode === "survival";
+    const survival = params.mode === "survival" && !this.exitDoor(params);
     this.heliShown = {
       approaching: !survival || s.elapsedSeconds >= opens - HELI_APPROACH_LEAD_S,
       landed: !survival || s.phase === "extraction" || s.phase === "finished" || !!s.extractionNodeId || s.elapsedSeconds >= opens,
@@ -897,30 +925,101 @@ export class PlaySession {
     const goal = s.objectives && s.objectives.index < s.objectives.targets.length ? s.objectives.targets[s.objectives.index] : null;
     this.radio(this.story.onTick({
       elapsedS: s.elapsedSeconds, durationS: s.config.durationSeconds, finished: live.finished,
+      goalId: goal?.id ?? null,
       goalM: goal ? live.distanceTo(goal) : null,
-      goalFromStartM: goal && s.startPos ? haversineM(s.startPos, goal) : null,
+      goalFromStartM: goal && s.startPos ? haversineM(s.objectives!.index > 0 ? s.objectives!.targets[s.objectives!.index - 1] : s.startPos, goal) : null,
     }));
+    const signal = goal?.track ? (s.objectives!.signal ?? 1) : null;
+    const t = this.now();
+    if (signal !== null && signal <= SIGNAL_LEVELS_M.length && t >= this.nextPingMs && !this.dialogue.current(t)) {
+      this.nextPingMs = t + SIGNAL_PING_S[signal - 1] * 1000;
+      this.sound({ type: "signal", level: signal });
+    }
   }
 
-  /** Radio lines to say: shown as text one after another, and sent to the soundscape (a recording, a stand-in line, or a chime). */
+  private exitDoor(params: MatchParams | null = this.params): boolean {
+    const l = findMission(params?.campaign)?.mission.layout;
+    return l?.kind === "extraction" && l.exit === "door";
+  }
+
+  private hasFinale(result: string | undefined): boolean {
+    return result === "survived" && !!findMission(this.params?.campaign)?.mission.finale;
+  }
+
+  /** The closing scene has been played to its end or skipped: the result may be shown. */
+  finaleSeen(): void {
+    if (this.finaleDone) return;
+    this.finaleDone = true;
+    this.cached = null;
+    this.emit();
+  }
+
+  private clearRadio(): void {
+    this.dialogue = new DialogueQueue();
+    this.radioQueue = [];
+    this.radioNow = null;
+    this.endLines = [];
+    this.finaleDone = false;
+    this.nextPingMs = 0;
+  }
+
+  /**
+   * Radio lines to say. During the match they wait for the channel (campaign/dialogue.ts): each is shown, and sent to the soundscape, when
+   * its turn comes. Lines of the ending replace whatever was waiting and follow each other.
+   */
   private radio(msgs: RadioMessage[]): void {
-    msgs.forEach((m, i) => {
-      // An ending line replaces whatever was waiting; the lines of one moment follow each other.
-      if (m.final && i === 0) { this.radioQueue = []; this.radioNow = null; }
-      if (m.final) this.endLines.push({ id: m.id, speaker: m.speaker, text: m.text });
+    if (!msgs.length) return;
+    const t = this.now();
+    const final = msgs.filter((m) => m.final);
+    const said = this.dialogue.current(t);
+    this.dialogue.push(msgs.filter((m) => !m.final).map((m) => ({ ...m, stale: this.replaying })), t);
+    if (said && !this.dialogue.current(t)) this.sound({ type: "story_cut" });
+    final.forEach((m, i) => {
+      if (i === 0) { this.radioQueue = []; this.radioNow = null; }
+      this.endLines.push({ id: m.id, speaker: m.speaker, text: m.text });
       this.radioQueue.push(m);
-      this.log?.add(this.now(), "radio", { id: m.id });
-      this.sound({ type: "story", id: m.id, campaignId: m.campaignId, final: m.final, queue: i > 0, fallbackVoice: m.fallbackVoice, stale: this.replaying });
+      this.sendLine(m, i > 0, this.replaying);
     });
-    if (msgs.length) { this.advanceRadio(this.now()); this.cached = null; }
+    this.advanceRadio(t, this.live);
+    this.cached = null;
   }
 
-  private advanceRadio(t: number): void {
-    if (this.radioNow && this.radioNow.until > t) return;
-    const next = this.radioQueue.shift();
-    const had = this.radioNow !== null;
-    this.radioNow = next ? { msg: next, until: t + radioShowMs(next.text) } : null;
-    if (next || had) this.cached = null;
+  /** The channel is closed when the match ends; what the player must not miss and never heard is kept as text for the result. */
+  private closeRadio(): void {
+    const t = this.now();
+    if (this.dialogue.current(t)) this.sound({ type: "story_cut" });
+    const missed = this.dialogue.close(t);
+    this.endLines.unshift(...missed.map((m) => ({ id: m.id, speaker: m.speaker, text: m.text })));
+    this.cached = null;
+  }
+
+  private sendLine(m: RadioMessage, queue: boolean, stale: boolean): void {
+    this.log?.add(this.now(), "radio", { id: m.id });
+    this.sound({ type: "story", id: m.id, campaignId: m.campaignId, final: m.final, queue, fallbackVoice: m.fallbackVoice, stale, ...(m.recording ? { recording: m.recording } : {}), ...(m.sfx ? { sfx: m.sfx } : {}) });
+  }
+
+  private advanceRadio(t: number, live: LiveGame | null): void {
+    if (live?.finished) {
+      if (this.radioNow && this.radioNow.until > t) return;
+      const next = this.radioQueue.shift();
+      const had = this.radioNow !== null;
+      this.radioNow = next ? { msg: next, until: t + lineMs(next.text) } : null;
+      if (next || had) this.cached = null;
+      return;
+    }
+    if (!live || live.state.paused || this.hidden) return;
+    const pos = live.filter.position ?? live.state.player.position;
+    const near = live.state.zombies.some((z) => haversineM(zombieLatLon(live.g, z), pos) <= RADIO_DANGER_M);
+    const was = this.dialogue.current(t - 1);
+    const next = this.dialogue.step(t, { danger: near, contact: live.state.infectionProgressSeconds > 0 });
+    // A story line missed while the app was away is still said; anything else from that time is only shown.
+    if (next) this.sendLine(next, false, !!next.stale && next.priority !== "story");
+    if (next || was) this.cached = null;
+  }
+
+  private radioView(t: number): RadioView | null {
+    const m = this.radioNow && this.radioNow.until > t ? this.radioNow.msg : this.live?.finished ? null : this.dialogue.current(t);
+    return m ? { id: m.id, speaker: m.speaker, text: m.text, source: m.source } : null;
   }
 
   private updateCampaign(fn: (p: StoryProgress) => StoryProgress): boolean {
@@ -1123,9 +1222,7 @@ export class PlaySession {
     this.scareShown = false;
     this.heliNow = null;
     this.story = null;
-    this.radioQueue = [];
-    this.radioNow = null;
-    this.endLines = [];
+    this.clearRadio();
     this.campaignOutcome = null;
     this.proposal = null;
     this.log = null;
@@ -1179,7 +1276,7 @@ export class PlaySession {
       storageWarning: this.storageWarning,
       scareNonce: this.scareNonce,
       heliNotice: live && !live.finished && !live.state.paused && this.heliNow && this.heliNow.until > t ? this.heliNow.kind : null,
-      radio: live && this.radioNow && this.radioNow.until > t ? { id: this.radioNow.msg.id, speaker: this.radioNow.msg.speaker, text: this.radioNow.msg.text } : null,
+      radio: live ? this.radioView(t) : null,
       messages: [...this.cueMsgs.filter((m) => m.until > t).map((m) => m.text), ...this.messages],
     };
   }
@@ -1197,6 +1294,8 @@ export class PlaySession {
       .sort((a, b) => a.distanceM - b.distanceM);
     const o = s.objectives;
     const next = o && o.index < o.targets.length ? o.targets[o.index] : null;
+    const level = o?.signal ?? 1;
+    const area = next?.track ? signalArea(next, level) : null;
     const st = live.status(t);
     const cm = findMission(this.params?.campaign);
     return {
@@ -1218,9 +1317,10 @@ export class PlaySession {
       nearestZombieM: zs.length ? zs[0].distanceM : null,
       infection: s.infectionProgressSeconds,
       objectives: o ? {
-        index: o.index, total: o.targets.length, holdS: o.holdS, next: next ? { id: next.id, kind: next.kind, lat: next.lat, lon: next.lon } : null, progress: objectiveProgress(o),
+        index: o.index, total: o.targets.length, holdS: o.holdS, next: next ? { id: next.id, kind: next.kind, lat: area ? area.center.lat : next.lat, lon: area ? area.center.lon : next.lon } : null, progress: objectiveProgress(o),
         reached: o.targets.slice(0, o.index).map((x) => x.id), anyOrder: !!o.anyOrder,
         needS: next ? holdNeedS(next) : 0, radiusM: next?.radiusM ?? o.radiusM, transmit: !!next?.keepProgress, holding: !!o.holding,
+        label: next?.label ?? null, holdLabel: next?.holdLabel ?? null, signal: next?.track ? { level, area } : null,
       } : null,
       extractionOpensAtS: live.rules.extractionOpensAtS,
       winOnTimeout: !!live.rules.winOnTimeout,
@@ -1228,6 +1328,7 @@ export class PlaySession {
         campaignId: cm.campaign.id, campaignTitle: cm.campaign.title, missionId: cm.mission.id, number: cm.index + 1, total: cm.campaign.missions.length,
         title: cm.mission.title, hud: cm.mission.hud, objective: cm.mission.objective, success: cm.mission.success, ending: cm.mission.ending,
         endLines: this.endLines, outcome: this.campaignOutcome,
+        finalePending: this.hasFinale(s.result) && !this.finaleDone, quiet: !!cm.mission.quiet, exitDoor: this.exitDoor(),
       } : null,
       extraction: s.extractionNodeId ? (live.g.nodes.get(s.extractionNodeId) ?? null) : null,
       gpsLost: st.quality === "unavailable" || st.quality === "warning",

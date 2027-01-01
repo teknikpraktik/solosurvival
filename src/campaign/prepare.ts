@@ -12,7 +12,7 @@ import type { MatchParams } from "@/play/config";
 import { prepareMatch, type PrepareOptions, type Prepared } from "@/play/prepare";
 import { analyzeNetwork } from "@/routes/analysis";
 import type { RouteProposal } from "@/routes/types";
-import type { MissionDef } from "./types";
+import type { MissionDef, MissionLayout } from "./types";
 
 /**
  * A checkpoint mission's course from the generator's loop: the first `count` checkpoints, no return home (a mission ends at its last
@@ -24,6 +24,28 @@ export function trimCourse(p: RouteProposal, start: LatLon, count: number, minCo
   const pts: LatLon[] = [start, ...cps.map((w) => ({ lat: w.lat, lon: w.lon }))];
   const lengthM = pts.reduce((s, q, i) => s + (i ? haversineM(pts[i - 1], q) : 0), 0);
   return { ...p, type: "point-to-point", waypoints: cps, geometry: pts, lengthM, deviation: 0, withinTolerance: true };
+}
+
+/**
+ * A `stages` mission's course: every stage at its place on the generator's loop, in stage order. With fewer places than the stages ask for
+ * the places are counted round, never the same place twice in a row (in any order: a place is used once, and a stage without one is left
+ * out). A waypoint's id is its stage's id. Null when there are fewer than `minPlaces` places.
+ */
+export function layStages(p: RouteProposal, start: LatLon, l: Extract<MissionLayout, { kind: "stages" }>): RouteProposal | null {
+  const places = p.waypoints.filter((w) => w.kind === "checkpoint");
+  const n = places.length;
+  if (n < Math.max(2, l.minPlaces)) return null;
+  const used: number[] = [];
+  const waypoints = l.stages.flatMap((s) => {
+    let i = s.place % n;
+    if (l.anyOrder && used.includes(i)) return [];
+    if (i === used[used.length - 1]) i = (i + 1) % n;
+    used.push(i);
+    return [{ ...places[i], id: s.id }];
+  });
+  const pts: LatLon[] = [start, ...waypoints.map((w) => ({ lat: w.lat, lon: w.lon }))];
+  const lengthM = pts.reduce((s, q, i) => s + (i ? haversineM(pts[i - 1], q) : 0), 0);
+  return { ...p, type: "point-to-point", waypoints, geometry: pts, lengthM, deviation: 0, withinTolerance: true };
 }
 
 /** Distances (as shares of the wanted route length) a destination is looked for in, best first: the wanted distance, then wider, then anything walkable. */
@@ -75,9 +97,9 @@ export async function prepareMission(store: WayStore, start: LatLon, m: MissionD
     return r.proposals.length > 1 ? { ...r, proposals: r.proposals.slice(0, 1) } : r;
   }
   const r = await prepareMatch(store, start, p, opts);
-  if (l.kind !== "checkpoints") return r;
+  if (l.kind !== "checkpoints" && l.kind !== "stages") return r;
   if ((r.status !== "ok" && r.status !== "alternative") || !r.proposals.length) return r;
-  const course = trimCourse(r.proposals[0], start, l.count, l.minCount);
+  const course = l.kind === "stages" ? layStages(r.proposals[0], start, l) : trimCourse(r.proposals[0], start, l.count, l.minCount);
   if (!course) return { ...r, status: "no_route", proposals: [], message: "Too few reachable places around you for this mission. Move to an area with more connected paths and try again." };
   return { ...r, status: "ok", message: undefined, proposals: [course] };
 }

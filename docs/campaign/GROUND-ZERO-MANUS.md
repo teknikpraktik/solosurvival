@@ -1,5 +1,7 @@
 # GROUND ZERO – manus, utkast 1
 
+> **ERSATT 2027-01-01.** Utkastet byggdes aldrig och innehåller Shepherd, som är borttagen. Gällande manus: [`../REGENESIS-COMPLETE-SCRIPT.md`](../REGENESIS-COMPLETE-SCRIPT.md).
+
 Kapitel 2 i REGENESIS. Dag 2–4, fem uppdrag till fots. Inget är inspelat eller byggt. Ändra fritt; först när texten är godkänd blir
 replik-id:n permanenta.
 

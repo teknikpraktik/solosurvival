@@ -20,6 +20,9 @@ import { findMission } from "@/campaign";
 import { debriefNarration } from "@/campaign/narration";
 import { NarrationControl } from "../_client/NarrationControl";
 import { narrator } from "../_client/narration";
+import { Finale } from "../_client/Finale";
+import { effectiveImage } from "@/campaign/art";
+import { sceneSteps } from "@/campaign/scene";
 import { MatchStorage } from "@/play/storage";
 import { Scare } from "../_client/Scare";
 import { JumpScare } from "../_client/JumpScare";
@@ -30,10 +33,10 @@ import type { MapMarker } from "../_client/GameMap";
 const fmtDist = (m: number): string => (m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(1)} km`);
 
 /** A won mission's debrief, read by the narrator once the ending's own sounds (door, helicopter, the operator's last line) are over. */
-function DebriefNarration({ campaignId, id, matchId }: { campaignId: string; id: string; matchId: string }) {
+function DebriefNarration({ campaignId, id, matchId, quiet }: { campaignId: string; id: string; matchId: string; quiet: boolean }) {
   const [endDone, setEndDone] = useState(() => matchAudio().endSequenceDone);
   useEffect(() => matchAudio().onEndSequence(setEndDone), []);
-  return <NarrationControl campaignId={campaignId} id={id} occasion={`${id}:${matchId}`} autoplay={endDone} />;
+  return <NarrationControl campaignId={campaignId} id={id} occasion={`${id}:${matchId}`} autoplay={endDone && !quiet} />;
 }
 
 const GameMap = dynamic(() => import("../_client/GameMap"), { ssr: false });
@@ -54,10 +57,11 @@ function ResultBackdrop({ pic }: { pic: ResultPicture }) {
 }
 
 /** The HUD's goal label: the mission's own word in a campaign ("Supplies 2/3", "Safe zone"), the mode's otherwise. */
-function goalLabel(m: { objectives: { progress: Parameters<typeof objectiveLabel>[0] } | null; campaign: { hud: string } | null }): string {
+function goalLabel(m: { objectives: { progress: Parameters<typeof objectiveLabel>[0]; label: string | null; anyOrder: boolean } | null; campaign: { hud: string } | null }): string {
   const p = m.objectives?.progress;
   if (!p) return "";
   if (!m.campaign) return objectiveLabel(p);
+  if (m.objectives?.label && !m.objectives.anyOrder) return m.objectives.label;
   return p.stage === "checkpoint" ? `${m.campaign.hud} ${p.primaryReached + 1}/${p.primaryTotal}` : m.campaign.hud;
 }
 
@@ -130,7 +134,7 @@ export default function Play() {
   // The match's soundscape (close-zombie warnings, helicopter) follows what the HUD shows. Leaving the game screen ends it.
   const finishedNow = !m || view?.stage === "finished" || m.phase === "finished";
   useEffect(() => {
-    matchAudio().update(m ? { id: m.id, mode: m.mode, activity: m.activity, phase: m.phase, paused: m.paused, finished: finishedNow, nearestM: m.nearestZombieM } : null);
+    matchAudio().update(m ? { id: m.id, mode: m.mode, activity: m.activity, phase: m.phase, paused: m.paused, finished: finishedNow, nearestM: m.nearestZombieM, exitDoor: m.campaign?.exitDoor } : null);
   }, [m?.id, m?.mode, m?.activity, m?.phase, m?.paused, finishedNow, m?.nearestZombieM]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => matchAudio().end(), []);
   // Goal near: auto zoom also closes in when the next checkpoint (or home, B, extraction) is near, and widens again once it is taken. No sound.
@@ -163,13 +167,17 @@ export default function Play() {
     // By id, not by place in the list: with goals in any order the engine's order is the order they are taken in.
     const reached = new Set(m.objectives.reached);
     const nextId = m.objectives.next?.id;
-    return o.waypoints.map((w, i): MapMarker => ({
+    // Campaign stages are shown one at a time (the next one, and those already done elsewhere); a tracked signal's source only once found.
+    const staged = m.campaign && m.objectives.label && !m.objectives.anyOrder;
+    const at = o.waypoints.find((w) => w.id === nextId);
+    const shown = !staged ? o.waypoints : o.waypoints.filter((w) => (w.id === nextId ? !m.objectives!.signal?.area : reached.has(w.id) && !(at && at.lat === w.lat && at.lon === w.lon)));
+    return shown.map((w): MapMarker => { const i = o.waypoints.indexOf(w); return ({
       id: w.id, label: w.kind === "destination" ? "B" : w.kind === "home" ? "" : String(i + 1), lat: w.lat, lon: w.lon,
       icon: w.kind === "home" ? "home" : undefined,
       // Any order: every remaining goal is open, so they all look like the next one.
       tone: reached.has(w.id) ? "done" : w.id === nextId || m.objectives!.anyOrder ? "next" : "todo",
-    }));
-  }, [m?.proposal, m?.objectives?.index, m?.objectives?.next?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+    }); });
+  }, [m?.proposal, m?.objectives?.index, m?.objectives?.next?.id, !!m?.objectives?.signal?.area]); // eslint-disable-line react-hooks/exhaustive-deps
   // A TO B: any route counts, so only a faint straight line from A to B is drawn. Mission: a thin goal-coloured line joins
   // start → 1 → 2 → … → home, a hint of the direction of the next checkpoint (straight lines, not a route to follow).
   const route = useMemo(() => {
@@ -179,12 +187,13 @@ export default function Play() {
       const b = pr.waypoints[0];
       return [{ points: [pr.geometry[0], { lat: b.lat, lon: b.lon }], selected: false, faint: true }];
     }
-    if (m?.mode === "mission" && pr.waypoints.length && !m.objectives?.anyOrder) return [{ points: [pr.geometry[0], ...pr.waypoints.map((w) => ({ lat: w.lat, lon: w.lon }))], selected: false, hint: true }];
+    if (m?.mode === "mission" && pr.waypoints.length && !m.objectives?.anyOrder && !m.objectives?.label) return [{ points: [pr.geometry[0], ...pr.waypoints.map((w) => ({ lat: w.lat, lon: w.lon }))], selected: false, hint: true }];
     return [];
-  }, [m?.proposal, m?.mode, m?.objectives?.anyOrder]);
+  }, [m?.proposal, m?.mode, m?.objectives?.anyOrder, !!m?.objectives?.label]);
   // Signal transmission: the zone to stay inside, round the active goal.
   const tx = m?.objectives?.transmit && m.objectives.next && m.phase !== "finished" ? m.objectives : null;
-  const zone = useMemo(() => (tx?.next ? { center: { lat: tx.next.lat, lon: tx.next.lon }, radiusM: tx.radiusM, active: tx.holding } : null), [tx?.next?.id, tx?.radiusM, tx?.holding]); // eslint-disable-line react-hooks/exhaustive-deps
+  const area = m?.objectives?.signal?.area ?? null;
+  const zone = useMemo(() => (area ? { ...area, active: false } : tx?.next ? { center: { lat: tx.next.lat, lon: tx.next.lon }, radiusM: tx.radiusM, active: tx.holding } : null), [tx?.next?.id, tx?.radiusM, tx?.holding, area?.radiusM, area?.center.lat]); // eslint-disable-line react-hooks/exhaustive-deps
   const zombies = useMemo(() => (m?.zombiesNear ?? []).map(zombieTarget), [m?.zombiesNear]);
   useEffect(() => { if (m && !m.paused) setPauseDismissed(false); }, [m?.paused]); // eslint-disable-line react-hooks/exhaustive-deps
   // A new match started with START GAME begins by itself as soon as the location is fresh: no "Ready to start" dialog in between.
@@ -224,7 +233,8 @@ export default function Play() {
   // Captured: a short scary full-screen image (with the scream sound) before the result dialog.
   const scare = finished && m.result === "infected" && !scareDone;
   const home = m.objectives?.next;
-  const dHome = home && view.position ? Math.round(live?.distanceTo(home) ?? 0) : null;
+  const signal = m.objectives?.signal ?? null;
+  const dHome = home && view.position && !signal?.area ? Math.round(live?.distanceTo(home) ?? 0) : null;
   const dExtraction = m.extraction ? (live?.distanceTo(m.extraction) ?? null) : null;
   const remaining = Math.max(0, m.limitS - m.elapsedS);
   const ready = m.elapsedS < 0.5;
@@ -232,9 +242,13 @@ export default function Play() {
   // The picture behind the result, chosen from how the match ended and its mode.
   const camp = m.campaign;
   const missionDef = camp ? findMission({ id: camp.campaignId, mission: camp.missionId })?.mission : undefined;
-  const resultPic = finished && !scare ? resultPicture(m.result, m.mode, missionDef ? { ending: missionDef.ending, image: missionDef.image, position: missionDef.imagePosition } : undefined) : null;
+  const resultPic = finished && !scare ? resultPicture(m.result, m.mode, missionDef ? { ending: missionDef.ending, image: effectiveImage(missionDef.image, missionDef.art), art: !!missionDef.art, position: missionDef.imagePosition } : undefined) : null;
+  // A won mission's closing scene plays before anything else is shown (the result is already saved).
+  const finale = finished && !scare && camp?.finalePending && missionDef?.finale ? missionDef.finale : null;
   const opensInS = Math.max(0, m.extractionOpensAtS - m.elapsedS);
   const C = t().campaign;
+  const txWord = m.objectives?.holdLabel ?? C.transmit.transmitting;
+  const txPaused = m.objectives?.holdLabel ? C.holdPaused : C.transmit.paused;
   const campaignUrl = camp ? `/campaigns/${camp.campaignId}` : "/";
   // How much the screen itself shows the threat (0–1): nothing beyond 300 m on foot / 600 m by bike (≈ 100 s of closing), full at 40 m.
   const threatOn = m.activity === "mtb" ? 600 : 300;
@@ -257,6 +271,7 @@ export default function Play() {
         trackUp={auto}
         zoom={16}
         extraction={m.extraction}
+        extractionDoor={camp?.exitDoor ? C.door.label : undefined}
         zone={zone}
         pointTo={!finished ? (m.objectives?.next ?? m.extraction) : null}
         homeStepsBack
@@ -293,12 +308,12 @@ export default function Play() {
         <div className="hudgrid">
           <div className="hudrow main">
             {m.objectives ? (
-              <span className="pill goal hcell" aria-label={`${goalLabel(m)}${dHome !== null ? `, ${dHome} m` : ""}`}>
+              <span className="pill goal hcell" aria-label={`${goalLabel(m)}${signal?.area ? `, ${C.signal(signal.level)}` : dHome !== null ? `, ${dHome} m` : ""}`}>
                 <span className="tl" aria-hidden="true">{goalLabel(m).split(" · ")[0]}{m.objectives.holdS > 0 && !m.objectives.transmit ? ` · HOLD ${m.objectives.holdS.toFixed(0)}s` : ""}</span>
-                <span className="hval" aria-hidden="true">{dHome !== null ? fmtDist(dHome) : "–"}</span>
+                <span className="hval" aria-hidden="true">{signal?.area ? <span className="sigbars" data-level={signal.level}>{[1, 2, 3, 4, 5].map((n) => <i key={n} data-on={n <= signal.level || undefined} />)}</span> : dHome !== null ? fmtDist(dHome) : "–"}</span>
               </span>
             ) : m.extraction ? (
-              <span className="pill goal hcell"><span className="tl">Extraction open</span><span className="hval">{dExtraction !== null ? fmtDist(dExtraction) : "–"}</span></span>
+              <span className="pill goal hcell"><span className="tl">{camp?.exitDoor ? C.door.open : "Extraction open"}</span><span className="hval">{dExtraction !== null ? fmtDist(dExtraction) : "–"}</span></span>
             ) : m.winOnTimeout ? (
               // Hold out until the clock runs down: how many infected are out there (the time is in its own cell).
               <span className="pill goal hcell" aria-label={`${C.infected}: ${m.zombieCount}`}><span className="tl" aria-hidden="true">{C.infected}</span><span className="hval" aria-hidden="true">{m.zombieCount}</span></span>
@@ -306,8 +321,8 @@ export default function Play() {
               <span className="pill goal hcell"><span className="tl">Head start</span><span className="hval">{fmtTime(m.headStartLeftS)}</span></span>
             ) : (
               // Countdown to extraction: a helicopter and the time.
-              <span className="pill goal heli hcell" aria-label={`Extraction in ${fmtTime(opensInS)}`}>
-                <span className="tl" aria-hidden="true"><span className="heliicon" dangerouslySetInnerHTML={{ __html: HELI_SVG }} />Extraction in</span>
+              <span className="pill goal heli hcell" aria-label={`${camp?.exitDoor ? C.door.opensIn : "Extraction in"} ${fmtTime(opensInS)}`}>
+                <span className="tl" aria-hidden="true">{camp?.exitDoor ? C.door.opensIn : <><span className="heliicon" dangerouslySetInnerHTML={{ __html: HELI_SVG }} />Extraction in</>}</span>
                 <span className="hval" aria-hidden="true">{fmtTime(opensInS)}</span>
               </span>
             )}
@@ -337,8 +352,8 @@ export default function Play() {
         )}
         {/* Signal transmission: how far it has come, and plainly when it is paused (leaving the zone never loses it). */}
         {tx && !finished && (tx.holding || tx.holdS > 0) && (
-          <div className={`txwrap${tx.holding ? "" : " paused"}`} role="status" aria-live="polite" aria-label={tx.holding ? `${C.transmit.transmitting} ${Math.floor(tx.holdS)} of ${tx.needS} seconds` : C.transmit.paused}>
-            <span className="txlabel" aria-hidden="true">{tx.holding ? `${C.transmit.transmitting} · ${Math.floor(tx.holdS)} / ${tx.needS} s` : C.transmit.paused}</span>
+          <div className={`txwrap${tx.holding ? "" : " paused"}`} role="status" aria-live="polite" aria-label={tx.holding ? `${txWord} ${Math.floor(tx.holdS)} of ${tx.needS} seconds` : txPaused}>
+            <span className="txlabel" aria-hidden="true">{tx.holding ? `${txWord} · ${Math.floor(tx.holdS)} / ${tx.needS} s` : txPaused}</span>
             <div className="txbar" aria-hidden="true"><div style={{ width: `${Math.min(100, (tx.holdS / Math.max(1, tx.needS)) * 100)}%` }} /></div>
           </div>
         )}
@@ -419,7 +434,7 @@ export default function Play() {
       {/* Campaign: what the radio says, as text. One short line at a time, above the controls, never in the way of a touch. */}
       {camp && view.radio && !finished && !m.paused && (
         <div className={`radiocard${heliNotice ? " raised" : ""}`} key={view.radio.id} role="status" aria-live="polite">
-          <span className="radiocard-who">{view.radio.speaker}</span>
+          <span className="radiocard-who">{view.radio.speaker}{view.radio.source === "recording" ? ` · ${C.scene.recording}` : ""}</span>
           <span className="radiocard-text">{view.radio.text}</span>
         </div>
       )}
@@ -440,8 +455,12 @@ export default function Play() {
       {scare && <Scare onDone={() => { session.scareShown = true; setScareDone(true); }} />}
       {/* The ending's picture behind the result dialog (captured: after the scare, the same picture, still). */}
       {resultPic && <ResultBackdrop pic={resultPic} />}
+      {finale && camp && missionDef && (
+        <Finale campaignId={camp.campaignId} scene={finale} goals={m.objectives?.total ?? 0} speakers={findMission({ id: camp.campaignId, mission: camp.missionId })!.campaign.speakers}
+          image={finale.image ?? effectiveImage(missionDef.image, missionDef.art)} position={missionDef.imagePosition} onDone={() => session.finaleSeen()} />
+      )}
       {/* Match over is a mandatory decision: no X, the player chooses where to go. */}
-      {finished && !scare && (() => {
+      {finished && !scare && !finale && (() => {
         const R = t().result;
         const res = m.result ?? "incomplete";
         const won = res === "survived";
@@ -480,7 +499,7 @@ export default function Play() {
           const missionHref = (chapter: string, id: string) => `/campaigns/${chapter}?mission=${id}`;
           return (
             <Modal
-              title={epilogue ? epilogue.title : won ? R2.complete : lost ? R2.failed : R2.aborted}
+              title={epilogue ? epilogue.title : won && camp.quiet ? camp.title : won ? R2.complete : lost ? R2.failed : R2.aborted}
               actions={
                 <>
                   {won && out?.nextMissionId && <Link replace className="btn primary cta camp-cta" href={missionHref(out.nextChapterId ?? camp.campaignId, out.nextMissionId)} onClick={leaveToNext}>{R2.next(out.nextTitle ?? "")}</Link>}
@@ -491,15 +510,15 @@ export default function Play() {
               }
             >
               <div className="missionres-k">{camp.campaignTitle} · {C.mission(camp.missionId)} · {camp.title}</div>
-              {debrief && <DebriefNarration campaignId={camp.campaignId} id={debrief.id} matchId={m.id} />}
+              {debrief && <DebriefNarration campaignId={camp.campaignId} id={debrief.id} matchId={m.id} quiet={camp.quiet} />}
               {/* In story order: what was said on the radio as the mission ended, then what happens after it (the success line may move time on). */}
               {camp.endLines.length > 0 && (
                 <div className="radiolog" aria-label="Radio">
                   {camp.endLines.map((l) => <p key={l.id}><b>{l.speaker}</b> {l.text}</p>)}
                 </div>
               )}
-              <div className={`outcome ${tone}`} role="status">
-                <span className="outcomeicon" aria-hidden="true">{tone === "won" ? "✓" : tone === "lost" ? "✕" : tone === "late" ? "⏱" : "■"}</span>
+              <div className={`outcome ${won && camp.quiet ? "neutral" : tone}`} role="status">
+                <span className="outcomeicon" aria-hidden="true">{won && camp.quiet ? "–" : tone === "won" ? "✓" : tone === "lost" ? "✕" : tone === "late" ? "⏱" : "■"}</span>
                 <p>{won ? camp.success : res === "infected" ? R2.caught : res === "failed" ? R2.outOfTime : ""}</p>
               </div>
               {epilogue && <div className="epilogue inres">{epilogue.lines.map((l, i) => <p key={i}>{l}</p>)}</div>}
@@ -513,6 +532,14 @@ export default function Play() {
                   <div><dt>{R.distance}</dt><dd>{fmtKm(m.distanceM)}</dd></div>
                   <div><dt>{R.avgSpeed}</dt><dd>{avg}</dd></div>
                 </dl>
+              )}
+              {won && missionDef?.finale && (
+                <details className="transcript">
+                  <summary>{C.scene.transcript}</summary>
+                  <div className="radiolog">
+                    {sceneSteps(missionDef.finale, m.objectives?.total ?? 0).map((s, i) => (s.kind === "line" ? <p key={i}><b>{found?.campaign.speakers.find((x) => x.id === s.speaker)?.name}</b> {s.text}</p> : s.kind === "sfx" ? <p key={i} className="muted">{s.caption}</p> : null))}
+                  </div>
+                </details>
               )}
               {((out && !out.saved) || view.storageWarning) && <div className="muted">{R2.notSaved}</div>}
             </Modal>

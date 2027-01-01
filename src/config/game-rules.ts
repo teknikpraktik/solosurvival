@@ -1,5 +1,6 @@
 import { ACTIVITIES, type Activity } from "./activities";
 import { DIFFICULTIES, type Difficulty } from "./difficulty";
+import type { WorldEvent } from "@/engine/world/world";
 import { ZOMBIE_AI, type ZombieAiModel } from "./zombie-ai";
 
 export const RULES_VERSION = "2.7.0";
@@ -147,6 +148,10 @@ export interface Rules {
   transmitSpawn?: number;
   /** Extraction opened but no landing point could be chosen: try again every 15 s instead of leaving the match without one. */
   extractionRetry?: boolean;
+  /** Timed and goal-driven events on the map: hordes, sound sources that draw the infected, the end of stealth (engine/world/world.ts). */
+  world?: WorldEvent[];
+  /** The infected do not know where the player is until an `alert` world event: they notice a player who comes near, and the periodic reveal. */
+  stealth?: boolean;
 }
 
 /** The director's zombie speed factor at game time `t` (1 without a director). */

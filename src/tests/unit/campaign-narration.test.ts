@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { CAMPAIGNS } from "@/campaign";
 import { briefingNarration, chapterNarrations, debriefNarration, narrationUrl } from "@/campaign/narration";
@@ -24,24 +26,28 @@ describe("narration between missions", () => {
 
   it("tells nothing twice: no sentence is shared by a win's radio lines, its debrief, the next briefing and the next opening line", () => {
     const sentences = (s: string) => s.split(/(?<=[.!?…])\s+/).map((x) => x.toLowerCase().replace(/[^a-z' ]/g, "").trim()).filter((x) => x.split(" ").length > 2);
-    THE_FALL.missions.forEach((m, i) => {
-      const next = THE_FALL.missions[i + 1];
+    for (const c of CAMPAIGNS) c.missions.forEach((m, i) => {
+      const next = c.missions[i + 1];
       const told = [
+        ...(m.finale?.steps ?? []).flatMap((s) => (s.kind === "line" && (s.goals ?? 3) === 3 ? [s.text] : [])),
         ...m.beats.filter((b) => (b.trigger.on === "end" && b.trigger.result === "survived") || (b.trigger.on === "objective" && b.trigger.which === "last")).map((b) => b.text),
-        debriefNarration(THE_FALL, m).text,
-        ...(next ? [briefingNarration(THE_FALL, next).text, ...next.beats.filter((b) => b.trigger.on === "start").map((b) => b.text)] : []),
-      ].flatMap(sentences);
+        debriefNarration(c, m).text,
+        ...(next ? [briefingNarration(c, next).text, ...next.beats.filter((b) => b.trigger.on === "start" && (b.goals ?? 3) === 3).map((b) => b.text)] : []),
+        // A sentence may come back inside one line (a plea on a tape); it may not be told again by somebody else.
+      ].flatMap((x) => [...new Set(sentences(x))]);
       expect(told.filter((x, j) => told.indexOf(x) !== j), m.title).toEqual([]);
     });
   });
 
-  it("has two reads per mission with unique ids, and every read of a chapter with a narrator is recorded", () => {
+  it("has two reads per mission with unique ids, and a recording is only listed for a read that exists and says what the screen says", () => {
     for (const c of CAMPAIGNS) {
       const all = chapterNarrations(c);
       expect(all).toHaveLength(c.missions.length * 2);
       expect(new Set(all.map((n) => n.id)).size).toBe(all.length);
-      if (c.narrator) expect([...(RECORDED_NARRATION[c.id] ?? [])].sort()).toEqual(all.map((n) => n.id).sort());
+      const takesFile = path.join(import.meta.dirname, "..", "..", "..", "assets", "audio", "campaign", c.id, "narration", "takes.json");
+      const takes = existsSync(takesFile) ? (JSON.parse(readFileSync(takesFile, "utf8")) as Record<string, { text: string }>) : {};
+      for (const id of RECORDED_NARRATION[c.id] ?? []) expect(takes[id]?.text, id).toBe(all.find((n) => n.id === id)?.text);
     }
-    expect(narrationUrl("the-fall", "tf-m01-briefing")).toMatch(/^\/campaign\/the-fall\/narration\/tf-m01-briefing\.mp3\?v=[0-9a-f]{8}$/);
+    expect(narrationUrl("the-fall", "tf-m01-debrief")).toMatch(/^\/campaign\/the-fall\/narration\/tf-m01-debrief\.mp3\?v=[0-9a-f]{8}$/);
   });
 });

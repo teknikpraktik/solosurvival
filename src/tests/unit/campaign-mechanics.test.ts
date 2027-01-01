@@ -177,7 +177,7 @@ describe("mission rules and difficulty", () => {
   it("a mission match gets the mission's rules; an unknown campaign falls back to the mode's", () => {
     const r = resolveMatchRules({ mode: "survival", activity: "walk", difficulty: "normal", campaign: { id: "the-fall", mission: "01" } }, 900);
     expect(r).toEqual(missionRules(mission("01"), "normal", 900));
-    expect(r.winOnTimeout).toBe(true);
+    expect(r).toMatchObject({ extractionOpensAtS: 660, extractionRetry: true });
     expect(resolveMatchRules({ mode: "survival", activity: "walk", difficulty: "normal", campaign: { id: "gone", mission: "01" } }, 900)).toEqual(resolveModeRules("survival", "walk", "normal", 900));
   });
 
@@ -243,7 +243,8 @@ describe("mission rules and difficulty", () => {
 
   it("mission layouts: what each one switches on", () => {
     const [m1, m2, m3, m4, m5] = c.missions.map((m) => missionRules(m, "normal", m.aboutMin * 60, 1000));
-    expect(m1).toMatchObject({ winOnTimeout: true, extractionOpensAtS: Infinity });
+    expect(m1).toMatchObject({ extractionOpensAtS: 11 * 60, extractionRetry: true, extractionRushFactor: 1.1 });
+    expect(m1.winOnTimeout).toBeUndefined();
     expect(m2).toMatchObject({ extractionOpensAtS: Infinity, spreadStart: true, startMinDistanceM: 250 });
     expect(m2.winOnTimeout).toBeUndefined();
     expect(m3.extractionOpensAtS).toBe(Infinity);
@@ -262,7 +263,7 @@ describe("mission rules and difficulty", () => {
     for (const m of c.missions) for (const d of LEVELS) {
       expect(missionParams(c, m, d, 7)).toMatchObject({ activity: "walk", difficulty: d, mode: m.mode, seed: 7, campaign: { id: "the-fall", mission: m.id } });
     }
-    expect(missionParams(c, mission("01"), "easy", 1).durationS).toBe(900);
+    expect(missionParams(c, mission("01"), "easy", 1).durationS).toBe(1080);
     expect(missionParams(c, mission("05"), "easy", 1).durationS).toBe(1800);
   });
 });
@@ -296,7 +297,7 @@ describe("laying out a mission on the network", () => {
 
   it("time limits: fixed for survival missions, from the course otherwise, with room for the transmissions", () => {
     const course = trimCourse(generateCourse(g, { start, activity: "walk", targetLengthM: 2000, seed: 3, count: 3 }).proposals[0], start, 3, 2)!;
-    expect(missionDurationS(mission("01"), { difficulty: "hard", durationS: 1 }, null)).toBe(900);
+    expect(missionDurationS(mission("01"), { difficulty: "hard", durationS: 1 }, null)).toBe(1080);
     expect(missionDurationS(mission("05"), { difficulty: "easy", durationS: 1 }, null)).toBe(1800);
     const plain = missionDurationS(mission("02"), { difficulty: "normal", durationS: 1 }, course);
     const withTx = missionDurationS(mission("04"), { difficulty: "normal", durationS: 1 }, course);

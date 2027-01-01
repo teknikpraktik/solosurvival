@@ -3,9 +3,10 @@
 Kapitel 1 i storyn **REGENESIS** och det första spelbara kapitlet under CAMPAIGN. Fem uppdrag till fots, vart och ett en egen session som läggs ut runt den plats där spelaren startar.
 Kampanjer är huvudprodukten; de tre fristående lägena ligger under FREE PLAY och är oförändrade.
 
-Berättelsen (roller, tidslinje, kommande kapitel) styrs av den kanoniska Story Bible: [`OUTBREAK_STORY_BIBLE_V2_2.md`](OUTBREAK_STORY_BIBLE_V2_2.md).
-Detta dokument beskriver den tekniska implementationen. Kampanjens text är **Story v1.1** (THE WAYSTATION i uppdrag 3, epilogens
-fragment från evakueringsstyrkan).
+> **Uppdaterat 2027-01-01.** Berättelsen styrs av [`REGENESIS-STORY-BIBLE.md`](REGENESIS-STORY-BIBLE.md) och alla repliker finns i
+> [`REGENESIS-COMPLETE-SCRIPT.md`](REGENESIS-COMPLETE-SCRIPT.md). Det som skiljer från texten nedan: uppdrag 1 slutar vid en dörr (inte när klockan går ut), alla fem
+> uppdrag har en slutscen, Shepherd finns inte, och kampanjen har tre spelbara kapitel. Mekaniken i kapitel 2 och 3 beskrivs i
+> [`REGENESIS-MISSION-DESIGN.md`](REGENESIS-MISSION-DESIGN.md). Avsnitten om teknik, fart och genskjutning gäller fortfarande; simuleringstabellen är från före ändringen av uppdrag 1.
 
 ## 1. Hur det hänger ihop
 

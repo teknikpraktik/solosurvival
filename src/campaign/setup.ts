@@ -11,9 +11,10 @@ import type { MatchParams } from "@/play/config";
 import { COURSE_DETOUR_FACTOR } from "@/routes/course";
 import { estimateTimeLimitS } from "@/routes/timing";
 import type { RouteProposal } from "@/routes/types";
+import type { WorldEvent } from "@/engine/world/world";
 import type { CampaignDef, MissionDef } from "./types";
 
-/** Campaign missions are played on foot (THE FALL v1 has no bike missions). */
+/** Campaign missions are played on foot (there are no bike missions). */
 export const CAMPAIGN_ACTIVITY = "walk" as const;
 
 /**
@@ -37,11 +38,23 @@ export function missionParams(c: CampaignDef, m: MissionDef, difficulty: Difficu
     mode: m.mode,
     activity: CAMPAIGN_ACTIVITY,
     difficulty,
-    targetLengthM: l.kind === "checkpoints" ? l.courseLengthM : l.kind === "destination" ? l.routeLengthM : 0,
+    targetLengthM: l.kind === "checkpoints" || l.kind === "stages" ? l.courseLengthM : l.kind === "destination" ? l.routeLengthM : 0,
     durationS: l.kind === "survive" || l.kind === "extraction" ? l.durationS : m.aboutMin * 60,
     seed,
     campaign: { id: c.id, mission: m.id },
   };
+}
+
+/** An infected this near the player (m) leaves the sound it follows and hunts. */
+export const LURE_NOTICE_M: Record<Difficulty, number> = { easy: 35, normal: 45, hard: 60 };
+
+/** The mission's world events for a difficulty and a time limit. */
+function worldEvents(m: MissionDef, difficulty: Difficulty, durationS: number): WorldEvent[] | undefined {
+  return m.world?.map((e) => ({
+    id: e.id,
+    at: "atFrac" in e.at ? { atS: e.at.atFrac * durationS } : e.at,
+    do: e.do.map((a) => (a.kind === "horde" ? { ...a, count: a.count[difficulty] } : a.kind === "lure" ? { ...a, noticeM: LURE_NOTICE_M[difficulty] } : a)),
+  }));
 }
 
 /**
@@ -74,12 +87,15 @@ export function missionRules(m: MissionDef, difficulty: Difficulty, durationS: n
     extractionRetry: l.kind === "extraction" ? true : undefined,
     winOnTimeout: l.kind === "survive" ? true : undefined,
     transmitSpawn: l.kind === "checkpoints" && l.transmit ? l.transmit.spawn[difficulty] : undefined,
+    world: worldEvents(m, difficulty, durationS),
+    stealth: t.stealth || undefined,
   };
 }
 
-/** Seconds of signal transmission in a mission (all goals), 0 without transmissions. */
+/** Seconds to spend inside zones in a mission (all goals), 0 without any. */
 function transmitTotalS(m: MissionDef, difficulty: Difficulty, goals: number): number {
   const l = m.layout;
+  if (l.kind === "stages") return l.stages.reduce((s, x) => s + (x.holdS?.[difficulty] ?? 0), 0);
   if (l.kind !== "checkpoints" || !l.transmit || goals <= 0) return 0;
   return (goals - 1) * l.transmit.holdS[difficulty] + l.transmit.lastHoldS[difficulty];
 }
@@ -101,6 +117,16 @@ export function missionObjectives(m: MissionDef, proposal: RouteProposal | null,
   const l = m.layout;
   if (!proposal || l.kind === "survive" || l.kind === "extraction") return undefined;
   const n = proposal.waypoints.length;
+  if (l.kind === "stages") {
+    const o = createObjectives(proposal.waypoints.flatMap((w) => {
+      const s = l.stages.find((x) => x.id === w.id);
+      if (!s) return [];
+      const hold = s.holdS ? { holdS: s.holdS[difficulty], radiusM: s.radiusM?.[difficulty], keepProgress: true, holdLabel: s.holdLabel } : {};
+      return [{ id: w.id, kind: w.kind, lat: w.lat, lon: w.lon, nodeId: w.nodeId, label: s.hud, ...(s.track ? { track: true } : {}), ...hold }];
+    }));
+    if (l.anyOrder) o.anyOrder = true;
+    return o;
+  }
   const o = createObjectives(proposal.waypoints.map((w, i) => {
     const t = { id: w.id, kind: w.kind, lat: w.lat, lon: w.lon, nodeId: w.nodeId };
     if (l.kind !== "checkpoints" || !l.transmit) return t;

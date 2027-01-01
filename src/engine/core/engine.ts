@@ -26,6 +26,7 @@ import { roleForIndex } from "@/config/zombie-ai";
 import { advanceZombie, zombieLatLon } from "./movement";
 import { rand } from "./rng";
 import { OBJECTIVE_MIN_FIXES, OBJECTIVE_SPAWN_EXCLUSION_M, VERIFY_OK_ACCURACY_M, updateObjectives, type ObjectiveSet } from "../objectives/objectives";
+import { followLure, leaveLure, lureFor, stepWorld } from "../world/world";
 import type { GameConfig, GameEvent, GamePhase, GameResult, GameState, Observation, Zombie } from "./types";
 
 export interface StepInput {
@@ -312,8 +313,12 @@ export function stepGame(g: TrailGraph, s: GameState, rules: Rules, input: StepI
     }
   }
 
+  // Campaign: world events (hordes, sounds that draw the infected), before the infected decide where to go.
+  stepWorld(g, s, rules, t, events);
+  const magnetic = rules.magnetic && !(rules.stealth && !s.world?.alert);
+
   // Magnet-jakt: en gemensam, ungefär sekundfärsk observation av spelaren som alla zombier jagar mot.
-  if (hunting && rules.magnetic && detection) {
+  if (hunting && magnetic && detection) {
     const m = s.player.magnetObservation;
     if (!m || t - m.observedAtS >= 1) s.player.magnetObservation = makeObservation(g, input.position, t, s.component, m ?? s.player.lastObservation) ?? m;
     // Interception model "track": a sparse trail of those positions, the only thing the interceptors estimate the player's direction from.
@@ -350,6 +355,10 @@ export function stepGame(g: TrailGraph, s: GameState, rules: Rules, input: StepI
       const rush = s.phase === "extraction" ? (rules.extractionRushFactor ?? 1) : 1;
       const speed = z.speedMps * zombieSpeedFactor(rules, z, t) * (offTrail ? rules.offTrailFactor : 1) * rush * director;
       const arrived = advanceZombie(g, z, speed * STEP_S, s);
+      // A sound that draws them (campaign): this one walks there instead of after the player.
+      const lure = s.world ? lureFor(g, s, z, input.position) : null;
+      if (lure) { followLure(g, s, rules, z, lure, t); continue; }
+      if (z.lureId) leaveLure(z, t);
       updateZombieAI(
         {
           g,
@@ -358,7 +367,7 @@ export function stepGame(g: TrailGraph, s: GameState, rules: Rules, input: StepI
           timeS: t,
           playerPos: input.position,
           playerObservation: s.player.lastObservation ?? null,
-          magnetObservation: rules.magnetic && detection ? (s.player.magnetObservation ?? null) : null,
+          magnetObservation: magnetic && detection ? (s.player.magnetObservation ?? null) : null,
           track: rules.interceptModel === "track" || rules.zombieAi === "roles" ? s.player.track : undefined,
           zombies: s.zombies,
           component: s.component,
@@ -432,6 +441,7 @@ export function stepGame(g: TrailGraph, s: GameState, rules: Rules, input: StepI
       // The transmission is heard: more infected head for the area (they appear at the usual safe distance, never on top of the player).
       if (u.hold === "started" && rules.transmitSpawn) { s.bonusZombies = (s.bonusZombies ?? 0) + rules.transmitSpawn; s.nextSpawnTryAtS = Math.min(s.nextSpawnTryAtS, t); }
     }
+    if (u.signal) events.push({ type: "signal", targetId: s.objectives.targets[s.objectives.index].id, level: u.signal });
     if (u.reached) events.push({ type: "objective_reached", targetId: u.reached.id, index: s.objectives.index - 1 });
     if (u.completed) {
       finish(s, "survived", events);

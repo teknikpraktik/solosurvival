@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { findMission, findStory } from "@/campaign";
-import { chapterCompletedCount, chaptersDone, isChapterComplete, nextMission, type StoryProgress } from "@/campaign/progress";
-import { chapterId, type ChapterSlot } from "@/campaign/stories";
+import { canPlay, chapterCompletedCount, chaptersDone, isChapterComplete, nextMission, type StoryProgress } from "@/campaign/progress";
+import { effectiveImage } from "@/campaign/art";
+import { chapterId, chapterTitle, type ChapterSlot, type StoryDef } from "@/campaign/stories";
 import { useStoryProgress } from "../../_client/campaignStore";
 import { unlockAudio } from "../../_client/cues";
 import { PageHeader } from "../../_client/Modal";
@@ -13,14 +14,17 @@ import { t } from "../../_client/strings";
  * A story (REGENESIS): its chapters in order. A playable chapter is a picture card that opens its missions; a chapter still to come is
  * shown in its place, locked, so the whole story can be seen from the start. CONTINUE goes straight to the next mission.
  */
-function ChapterCard({ slot, n, progress, ready }: { slot: ChapterSlot; n: number; progress: StoryProgress; ready: boolean }) {
+function ChapterCard({ story, slot, n, progress, ready }: { story: StoryDef; slot: ChapterSlot; n: number; progress: StoryProgress; ready: boolean }) {
   const S = t().campaign;
-  if (slot.kind === "planned") {
+  // A chapter whose first mission is still locked shows its name only: what it is about would tell how the chapter before it ends.
+  const locked = slot.kind === "playable" && !slot.campaign.missions.some((m) => canPlay(story, progress, slot.campaign.id, m.id));
+  if (slot.kind === "planned" || locked) {
+    const title = chapterTitle(slot);
     return (
-      <div className="campcard chaptercard" data-locked="true" aria-label={`${S.chapter(n)}: ${slot.title}. ${S.chapterLocked}`}>
+      <div className="campcard chaptercard" data-locked="true" aria-label={`${S.chapter(n)}: ${title}. ${S.chapterLocked}`}>
         <span className="campcard-body" aria-hidden="true">
           <span className="chaptercard-top"><span className="cine-k">{S.chapter(n)}</span><span className="campchip" data-state="locked">🔒 {S.chapterLocked}</span></span>
-          <b className="campcard-title">{slot.title}</b>
+          <b className="campcard-title">{title}</b>
         </span>
       </div>
     );
@@ -32,7 +36,7 @@ function ChapterCard({ slot, n, progress, ready }: { slot: ChapterSlot; n: numbe
   const state = complete ? S.completed : started ? S.inProgress : S.notStarted;
   return (
     <Link className="campcard chaptercard" href={`/campaigns/${c.id}`} data-complete={complete || undefined} aria-label={`${S.chapter(n)}: ${c.title}. ${S.missions(done, c.missions.length)}. ${state}`}>
-      <span className="campcard-bg" aria-hidden="true" style={{ backgroundImage: `url(${c.cover})`, backgroundPosition: c.coverPosition }} />
+      <span className="campcard-bg" aria-hidden="true" style={{ backgroundImage: `url(${effectiveImage(c.cover, c.coverArt)})`, backgroundPosition: c.coverPosition }} />
       <span className="campcard-body" aria-hidden="true">
         <span className="chaptercard-top"><span className="cine-k">{S.chapter(n)}</span><span className="campchip" data-state={state}>{state}</span></span>
         <b className="campcard-title">{c.title}</b>
@@ -65,7 +69,7 @@ export default function StoryView({ id }: { id: string }) {
         </Link>
       )}
       <div className="camplist">
-        {story.chapters.map((slot, i) => <ChapterCard key={chapterId(slot)} slot={slot} n={i + 1} progress={progress} ready={ready} />)}
+        {story.chapters.map((slot, i) => <ChapterCard key={chapterId(slot)} story={story} slot={slot} n={i + 1} progress={progress} ready={ready} />)}
       </div>
     </main>
   );
