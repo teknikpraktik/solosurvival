@@ -127,7 +127,7 @@ const theRace: MissionDef = {
   success: "Seven people in a farmhouse, and the infected at every door. Raven Two is starting its engine.",
   beats: [
     { id: "tlh-m12-start", speaker: "watchtower", trigger: { on: "start" }, priority: "story", fallbackVoice: "keepMoving", sfx: { before: "siren" }, direction: "Urgent, clear. She has a clock in front of her.",
-      text: "Seven, the relay that man told us about. Hear that siren? It's calling every one of them for miles. Be there before they are." },
+      text: "Runner Seven, the relay that man told us about. Hear that siren? It's calling every one of them for miles. Be there before they are." },
     { id: "tlh-m12-past", speaker: "watchtower", trigger: { on: "time", atS: 60 }, direction: "Watching her board, surprised.",
       text: "Look at them. They're not after you, they're going to the noise. Don't get close enough to change their minds." },
     { id: "tlh-m12-dead", speaker: "watchtower", trigger: { on: "world", id: "siren-dead" }, sfx: { before: "signalLost" }, direction: "A breath of silence where the siren was. Then fast.",

@@ -711,7 +711,7 @@ Chapter 2, GROUND ZERO. Intensity 8 of 10. About 25 minutes.
 **WATCHTOWER:** More of them. Don't count, just keep going.  
 <sub>`gz-m08-wave` · world event "second-wave" · *Short.* · radio · 4 mission information · interruptible: yes · recorded</sub>
 
-**WATCHTOWER:** Seven, the unit's sending me its index. There's an emergency report. It's dated two days before the first siren. Two days. They knew.  
+**WATCHTOWER:** Runner Seven, the unit's sending me its index. There's an emergency report. It's dated two days before the first siren. Two days. They knew.  
 <sub>`gz-m08-dates` · 45 % of the way to the goal "bunker" · *Reading as it comes in. Disbelief, controlled.* · radio · 3 essential story · interruptible: yes, and then said again from the start · recorded</sub>
 
 **WATCHTOWER:** Two hundred metres. The shutter's open. Straight in.  
@@ -1106,7 +1106,7 @@ Chapter 3, THE LAST HOPE. Intensity 8 of 10. About 20 minutes.
 
 ### Opening radio
 
-**WATCHTOWER:** Seven, the relay that man told us about. Hear that siren? It's calling every one of them for miles. Be there before they are.  
+**WATCHTOWER:** Runner Seven, the relay that man told us about. Hear that siren? It's calling every one of them for miles. Be there before they are.  
 <sub>`tlh-m12-start` · mission start · *Urgent, clear. She has a clock in front of her.* · radio · 3 essential story · interruptible: yes, and then said again from the start · before it: siren · recorded</sub>
 
 ### During the mission
