@@ -224,7 +224,7 @@ is replaced by its caption until it exists.
 | gz-m08-start | 08 | `ground-zero/voice/gz-m08-start.mp3` | That page with the signature, I'm still working on it. First I need what's on that storage unit. Pick it up, then run for the Bunker. |
 | gz-m08-unit | 08 | `ground-zero/voice/gz-m08-unit.mp3` | Got it? Good. There's a whole crowd of them behind you. Bunker's on your map. Go. |
 | gz-m08-wave | 08 | `ground-zero/voice/gz-m08-wave.mp3` | More of them. Don't count, just keep going. |
-| gz-m08-dates | 08 | `ground-zero/voice/gz-m08-dates.mp3` | Seven, the unit's sending me its index. There's an emergency report. It's dated two days before the first siren. Two days. They knew. |
+| gz-m08-dates | 08 | `ground-zero/voice/gz-m08-dates.mp3` | Runner Seven, the unit's sending me its index. There's an emergency report. It's dated two days before the first siren. Two days. They knew. |
 | gz-m08-near | 08 | `ground-zero/voice/gz-m08-near.mp3` | Two hundred metres. The shutter's open. Straight in. |
 | gz-m08-contact | 08 | `the-fall/voice/tf-m02-contact.mp3` | Runner, move! It is right on you! |
 | gz-m08-late-fail | 08 | `ground-zero/voice/gz-m08-late-fail.mp3` | The Bunker's cut off. You can't get through now. Find cover. We try again. |
@@ -280,7 +280,7 @@ is replaced by its caption until it exists.
 | tlh-m11-loop | 11 | `the-last-hope/voice/tlh-m11-loop.mp3` | There are seven of us. We can't stay here. We're making for the farms. |
 | tlh-m11-loop-two | 11 | `the-last-hope/voice/tlh-m11-loop-two.mp3` | There's a relay station on the ridge. If you can reach it, call us. We listen every hour. … We'll keep listening. |
 | tlh-m11-him | 11 | `the-last-hope/voice/tlh-m11-him.mp3` | That's him. That's the man from the cellar. … They listen every hour. We have to get to that relay. |
-| tlh-m12-start | 12 | `the-last-hope/voice/tlh-m12-start.mp3` | Seven, the relay that man told us about. Hear that siren? It's calling every one of them for miles. Be there before they are. |
+| tlh-m12-start | 12 | `the-last-hope/voice/tlh-m12-start.mp3` | Runner Seven, the relay that man told us about. Hear that siren? It's calling every one of them for miles. Be there before they are. |
 | tlh-m12-past | 12 | `the-last-hope/voice/tlh-m12-past.mp3` | Look at them. They're not after you, they're going to the noise. Don't get close enough to change their minds. |
 | tlh-m12-dead | 12 | `the-last-hope/voice/tlh-m12-dead.mp3` | The siren's stopped. They've nothing to follow now, except you. Go! |
 | tlh-m12-near | 12 | `the-last-hope/voice/tlh-m12-near.mp3` | Nearly there. Get to the station and stay close while I connect. |

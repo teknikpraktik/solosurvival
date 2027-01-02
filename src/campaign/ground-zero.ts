@@ -206,7 +206,7 @@ const thePursuit: MissionDef = {
     { id: "gz-m08-wave", speaker: "watchtower", trigger: { on: "world", id: "second-wave" }, direction: "Short.",
       text: "More of them. Don't count, just keep going." },
     { id: "gz-m08-dates", speaker: "watchtower", trigger: { on: "goal", covered: 0.45, goal: "bunker" }, priority: "story", direction: "Reading as it comes in. Disbelief, controlled.",
-      text: "Seven, the unit's sending me its index. There's an emergency report. It's dated two days before the first siren. Two days. They knew." },
+      text: "Runner Seven, the unit's sending me its index. There's an emergency report. It's dated two days before the first siren. Two days. They knew." },
     { id: "gz-m08-near", speaker: "watchtower", trigger: { on: "goal", withinM: 200, goal: "bunker" }, direction: "Short, urgent, practical.",
       text: "Two hundred metres. The shutter's open. Straight in." },
     { id: "gz-m08-contact", speaker: "watchtower", trigger: { on: "contact" }, recording: "the-fall/tf-m02-contact", text: "Runner, move! It is right on you!" },

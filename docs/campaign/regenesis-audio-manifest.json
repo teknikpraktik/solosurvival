@@ -2691,7 +2691,7 @@
       "mission": "08",
       "speaker": "WATCHTOWER",
       "voiceId": "Qbw4VpyUrHEG7NigKzty",
-      "text": "Seven, the unit's sending me its index. There's an emergency report. It's dated two days before the first siren. Two days. They knew.",
+      "text": "Runner Seven, the unit's sending me its index. There's an emergency report. It's dated two days before the first siren. Two days. They knew.",
       "direction": "Reading as it comes in. Disbelief, controlled.",
       "source": "radio",
       "processing": "radio: ground",
@@ -2705,8 +2705,8 @@
       "delayS": 0,
       "sfx": {},
       "onlyWithGoals": null,
-      "seconds": 9.3,
-      "characters": 133,
+      "seconds": 9.7,
+      "characters": 140,
       "status": "REUSE"
     },
     {
@@ -4112,7 +4112,7 @@
       "mission": "12",
       "speaker": "WATCHTOWER",
       "voiceId": "Qbw4VpyUrHEG7NigKzty",
-      "text": "Seven, the relay that man told us about. Hear that siren? It's calling every one of them for miles. Be there before they are.",
+      "text": "Runner Seven, the relay that man told us about. Hear that siren? It's calling every one of them for miles. Be there before they are.",
       "direction": "Urgent, clear. She has a clock in front of her.",
       "source": "radio",
       "processing": "radio: ground",
@@ -4128,8 +4128,8 @@
         "before": "siren"
       },
       "onlyWithGoals": null,
-      "seconds": 8.7,
-      "characters": 125,
+      "seconds": 9.2,
+      "characters": 132,
       "status": "REUSE"
     },
     {
