@@ -1931,7 +1931,7 @@
       "mission": "06",
       "speaker": "WATCHTOWER",
       "voiceId": "Qbw4VpyUrHEG7NigKzty",
-      "text": "Seven, this is Watchtower. You got out. You've already done more than anyone had a right to ask of you.",
+      "text": "Runner Seven, this is Watchtower. You got out. You've already done more than anyone had a right to ask of you.",
       "direction": "Formal start, then she drops it. She has rehearsed this and it still comes out badly.",
       "source": "radio",
       "processing": "radio: ground",
@@ -1945,8 +1945,8 @@
       "delayS": 0,
       "sfx": {},
       "onlyWithGoals": null,
-      "seconds": 7.3,
-      "characters": 103,
+      "seconds": 7.7,
+      "characters": 110,
       "status": "REUSE"
     },
     {
@@ -2893,7 +2893,7 @@
       "mission": "09",
       "speaker": "WATCHTOWER",
       "voiceId": "Qbw4VpyUrHEG7NigKzty",
-      "text": "Seven. The Bunker's nearly out. Three generators, in order. They're loud. Start one, and then be somewhere else.",
+      "text": "Runner Seven. The Bunker's nearly out. Three generators, in order. They're loud. Start one, and then be somewhere else.",
       "direction": "She has not slept. Correct, a little formal with you.",
       "source": "radio",
       "processing": "radio: ground",
@@ -2907,8 +2907,8 @@
       "delayS": 0,
       "sfx": {},
       "onlyWithGoals": null,
-      "seconds": 7.9,
-      "characters": 112,
+      "seconds": 8.3,
+      "characters": 119,
       "status": "REUSE"
     },
     {

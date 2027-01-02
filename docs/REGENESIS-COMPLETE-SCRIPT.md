@@ -519,7 +519,7 @@ Chapter 2, GROUND ZERO. Intensity 4 of 10. About 25 minutes.
 
 ### Opening radio
 
-**WATCHTOWER:** Seven, this is Watchtower. You got out. You've already done more than anyone had a right to ask of you.  
+**WATCHTOWER:** Runner Seven, this is Watchtower. You got out. You've already done more than anyone had a right to ask of you.  
 <sub>`gz-m06-start` · mission start · *Formal start, then she drops it. She has rehearsed this and it still comes out badly.* · radio · 3 essential story · interruptible: yes, and then said again from the start · recorded</sub>
 
 **WATCHTOWER:** But they opened that door for you, Seven. Eleven people in a cellar. And I don't have anyone else I can send.  
@@ -787,7 +787,7 @@ Chapter 2, GROUND ZERO. Intensity 6 of 10. About 25 minutes.
 
 ### Opening radio
 
-**WATCHTOWER:** Seven. The Bunker's nearly out. Three generators, in order. They're loud. Start one, and then be somewhere else.  
+**WATCHTOWER:** Runner Seven. The Bunker's nearly out. Three generators, in order. They're loud. Start one, and then be somewhere else.  
 <sub>`gz-m09-start` · mission start · *She has not slept. Correct, a little formal with you.* · radio · 4 mission information · interruptible: yes · recorded</sub>
 
 ### During the mission
