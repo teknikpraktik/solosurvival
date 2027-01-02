@@ -194,7 +194,7 @@ is replaced by its caption until it exists.
 | tf-m05-distress | 05 | `the-fall/voice/tf-m05-distress.mp3` | Watchtower… we're inside NEXAGEN… |
 | tf-m05-safe | 05 | `the-fall/voice/tf-m05-safe.mp3` | You said it was safe. |
 | tf-m05-heard | 05 | `the-fall/voice/tf-m05-heard.mp3` | Received at oh-six fourteen. … Seven. That was the cellar. |
-| gz-m06-start | 06 | `ground-zero/voice/gz-m06-start.mp3` | Seven, this is Watchtower. You got out. You've already done more than anyone had a right to ask of you. |
+| gz-m06-start | 06 | `ground-zero/voice/gz-m06-start.mp3` | Runner Seven, this is Watchtower. You got out. You've already done more than anyone had a right to ask of you. |
 | gz-m06-ask | 06 | `ground-zero/voice/gz-m06-ask.mp3` | But they opened that door for you, Seven. Eleven people in a cellar. And I don't have anyone else I can send. |
 | gz-m06-quiet | 06 | `ground-zero/voice/gz-m06-quiet.mp3` | They haven't noticed you. Keep wide of them. If one turns towards you, give it room. |
 | gz-m06-near | 06 | `ground-zero/voice/gz-m06-near.mp3` | You're close to the Waystation. I can't raise anyone in there. |
@@ -232,7 +232,7 @@ is replaced by its caption until it exists.
 | gz-m08-in | 08 | `ground-zero/voice/gz-m08-in.mp3` | You're in. Sit down for a minute. |
 | gz-m08-list | 08 | `ground-zero/voice/gz-m08-list.mp3` | There's a call list in here. Everyone who got a call from that building on the first day. One of these numbers is… |
 | gz-m08-later | 08 | `ground-zero/voice/gz-m08-later.mp3` | It's nothing. It's late. Let it finish reading, and we'll go through it in the morning. |
-| gz-m09-start | 09 | `ground-zero/voice/gz-m09-start.mp3` | Seven. The Bunker's nearly out. Three generators, in order. They're loud. Start one, and then be somewhere else. |
+| gz-m09-start | 09 | `ground-zero/voice/gz-m09-start.mp3` | Runner Seven. The Bunker's nearly out. Three generators, in order. They're loud. Start one, and then be somewhere else. |
 | gz-m09-hold | 09 | `ground-zero/voice/gz-m09-hold.mp3` | It's turning over. Stay near it. Walk in circles if you have to. |
 | gz-m09-one | 09 | `ground-zero/voice/gz-m09-one.mp3` | They can hear the first one. They're going to it, not to you. Use that. |
 | gz-m09-before | 09 | `ground-zero/voice/gz-m09-before.mp3` | When the power's back, the old logs will open. Before they do, there's something I should… Finish this first. Then we'll talk. |

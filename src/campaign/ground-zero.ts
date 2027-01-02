@@ -58,7 +58,7 @@ const backInside: MissionDef = {
   success: "One recording, two days old. The eleven reached NEXAGEN, and it was not empty. Earlier on the same tape someone reads aloud from a patient's wristband. One word. REGENESIS.",
   beats: [
     { id: "gz-m06-start", speaker: "watchtower", trigger: { on: "start" }, priority: "story", fallbackVoice: "checkpointStart", direction: "Formal start, then she drops it. She has rehearsed this and it still comes out badly.",
-      text: "Seven, this is Watchtower. You got out. You've already done more than anyone had a right to ask of you." },
+      text: "Runner Seven, this is Watchtower. You got out. You've already done more than anyone had a right to ask of you." },
     { id: "gz-m06-ask", speaker: "watchtower", trigger: { on: "start" }, priority: "story", pauseS: 1, direction: "Simple. No pressure in it, and she knows that is a kind of pressure.",
       text: "But they opened that door for you, Seven. Eleven people in a cellar. And I don't have anyone else I can send." },
     { id: "gz-m06-quiet", speaker: "watchtower", trigger: { on: "time", atS: 55 }, direction: "Practical. Quieter than in chapter 1.",
@@ -272,7 +272,7 @@ const theBlockade: MissionDef = {
   success: "The lights stay on. The channel is open, and nobody is speaking on it. The eleven went to NEXAGEN because they were told to. You are the only one left who can go and see what happened to them.",
   beats: [
     { id: "gz-m09-start", speaker: "watchtower", trigger: { on: "start" }, fallbackVoice: "checkpointStart", direction: "She has not slept. Correct, a little formal with you.",
-      text: "Seven. The Bunker's nearly out. Three generators, in order. They're loud. Start one, and then be somewhere else." },
+      text: "Runner Seven. The Bunker's nearly out. Three generators, in order. They're loud. Start one, and then be somewhere else." },
     { id: "gz-m09-hold", speaker: "watchtower", trigger: { on: "transmit", change: "started" }, repeatAfterS: 240, direction: "Short.",
       text: "It's turning over. Stay near it. Walk in circles if you have to." },
     { id: "gz-m09-one", speaker: "watchtower", trigger: { on: "world", id: "one-loud" }, direction: "Thinking ahead for you.",
